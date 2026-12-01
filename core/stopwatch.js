@@ -1,0 +1,109 @@
+    const Stopwatch = {
+      STORAGE_KEY: 'orbita_v2_stopwatch',
+      elapsedMs: 0,
+      running: false,
+      lastStartTimestamp: null,
+      intervalId: null,
+
+      init() {
+        try {
+          const raw = localStorage.getItem(this.STORAGE_KEY);
+          if (raw) {
+            const saved = JSON.parse(raw);
+            this.elapsedMs = Number(saved.elapsedMs) || 0;
+            this.running = !!saved.running;
+            this.lastStartTimestamp = saved.lastStartTimestamp ? Number(saved.lastStartTimestamp) : null;
+          }
+        } catch (e) {
+          console.warn('Erro ao restaurar cronômetro:', e);
+        }
+
+        if (this.running && this.lastStartTimestamp) {
+          this.startTicker();
+        }
+        this.render();
+      },
+
+      save() {
+        localStorage.setItem(this.STORAGE_KEY, JSON.stringify({
+          elapsedMs: this.elapsedMs,
+          running: this.running,
+          lastStartTimestamp: this.lastStartTimestamp
+        }));
+      },
+
+      getCurrentMs() {
+        if (this.running && this.lastStartTimestamp) {
+          return this.elapsedMs + (Date.now() - this.lastStartTimestamp);
+        }
+        return this.elapsedMs;
+      },
+
+      formatTime(ms) {
+        const totalSec = Math.floor(ms / 1000);
+        const h = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+        const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+        const s = String(totalSec % 60).padStart(2, '0');
+        return `${h}:${m}:${s}`;
+      },
+
+      startTicker() {
+        if (this.intervalId) clearInterval(this.intervalId);
+        this.intervalId = setInterval(() => this.render(), 250);
+      },
+
+      stopTicker() {
+        if (this.intervalId) {
+          clearInterval(this.intervalId);
+          this.intervalId = null;
+        }
+      },
+
+      toggle() {
+        if (this.running) {
+          if (this.lastStartTimestamp) {
+            this.elapsedMs += (Date.now() - this.lastStartTimestamp);
+          }
+          this.running = false;
+          this.lastStartTimestamp = null;
+          this.stopTicker();
+          UI.toast('Cronômetro pausado.', 'info');
+        } else {
+          this.running = true;
+          this.lastStartTimestamp = Date.now();
+          this.startTicker();
+          UI.toast('Cronômetro em execução!', 'success');
+        }
+        this.save();
+        this.render();
+      },
+
+      reset() {
+        this.running = false;
+        this.elapsedMs = 0;
+        this.lastStartTimestamp = null;
+        this.stopTicker();
+        this.save();
+        this.render();
+        UI.toast('Cronômetro zerado.', 'info');
+      },
+
+      render() {
+        const display = document.getElementById('swDisplay');
+        const btn = document.getElementById('swToggleBtn');
+        const pill = document.getElementById('globalStopwatchPill');
+        if (!display || !btn || !pill) return;
+
+        display.textContent = this.formatTime(this.getCurrentMs());
+        if (this.running) {
+          pill.classList.add('running');
+          btn.textContent = '⏸';
+          btn.title = 'Pausar Cronômetro';
+        } else {
+          pill.classList.remove('running');
+          btn.textContent = '▶';
+          btn.title = this.elapsedMs > 0 ? 'Despausar Cronômetro' : 'Iniciar Cronômetro';
+        }
+      }
+    };
+

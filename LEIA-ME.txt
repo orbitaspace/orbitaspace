@@ -1,0 +1,16 @@
+ÓRBITA SPACE 3.0 — FASE 01 / PRÉVIA TÉCNICA
+
+Instalação: extraia todo o ZIP em uma pasta. Abra index.html no navegador (ou sirva a pasta por HTTP local, por exemplo python -m http.server 8000). Não mova os arquivos individualmente.
+Antes de testar, exporte um backup ZIP completo na versão anterior e guarde-o separadamente. Dados IndexedDB dependem da origem do navegador; a nova pasta ou endereço pode iniciar vazio. Importe somente uma cópia do backup em ambiente de teste. A restauração substitui dados existentes.
+
+Alterações: CSS e 12 componentes JavaScript separados em arquivos, mantendo scripts clássicos e ordem original; esquema de dados 2.2 e nome do banco preservados; indicação honesta de integração Drive pendente; mensagem de diagnóstico limitada às verificações existentes.
+
+Auditoria: restauração atual não é atômica e pode substituir dados antes de detectar erros; exportação ZIP depende de JSZip externo; PDF.js e fontes dependem de CDN; não há PWA nem sincronização real; diagnóstico cobre apenas parte dos vínculos. Esses pontos serão tratados em etapas posteriores. Não há garantia de migração automática entre origens.
+
+Validação realizada: node --check em todos os 12 scripts. Não foram realizados testes de navegador, dispositivos físicos, importação real ou OAuth. Esta é uma prévia, não substitua sua versão de produção ainda.
+
+Checklist manual: abrir painel; alternar tema; criar semestre, disciplina e conteúdo; vincular livros; abrir PDF e salvar progresso; criar nota, avaliação, frequência e projeto; concluir revisão; exportar JSON e ZIP; restaurar em ambiente separado; conferir menu e leitura no celular/tablet; verificar que Drive não indica conexão falsa.
+
+FASE 02 — SEGURANÇA E INTEGRIDADE
+Mantém banco e formato 2.2. A restauração valida coleções e IDs antes de escrever, pede confirmação e substitui todas as coleções em uma transação IndexedDB. ZIP com PDF obrigatório ausente é recusado. JSON preserva apenas PDFs locais com IDs correspondentes; não substitui backup completo. Vínculos inconsistentes são avisados, não reparados automaticamente. Exporte ZIP antes de restaurar. Teste em cópia separada.
+Validação: sintaxe dos 12 scripts aprovada. Teste automatizado em Chromium bloqueado pela política do ambiente (arquivo local e HTTP); incluído em tests/test_browser.py para execução em ambiente compatível com Playwright e Chromium, com servidor HTTP na porta 8765. Não houve validação real de rollback, ZIP ou dispositivos. Google Drive e PWA continuam pendentes. Não há suporte declarado a backups de esquema diferente de 2.2.
