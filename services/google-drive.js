@@ -195,8 +195,8 @@ const GoogleDrive = (() => {
     } catch(e){UI.toast(e.message||'Falha na transferência do PDF.','warning');}
     finally{syncBusy=false;render();}
   }
-  // Conservative academic sync: immutable versions, explicit inbound application.
-  const autoKey='orbita-auto0373';
+  // Bidirectional academic sync: immutable versions, guarded inbound application.
+  const autoKey='orbita-auto0374'; // Novo consentimento para recebimento automático.
   let autoRoot=null;
   try { autoRoot=sessionStorage.getItem(autoKey)||null; } catch {}
   let auto=!!autoRoot, syncStatus='Não verificado', retryAt=0, failures=0, lastCheck=null;
@@ -213,11 +213,11 @@ const GoogleDrive = (() => {
   function toggleAuto(){
     if(auto){saveAuto(null);retryAt=0;failures=0;render();return;}
     if(!connected()||!storage)return;
-    if(!confirm('Ativar envio automático nesta aba, inclusive após recarregar e reconectar à mesma pasta? PDFs não serão enviados. Alterações remotas exigem confirmação.'))return;
+    if(!confirm('Ativar envio e recebimento automático nesta aba, inclusive após recarregar e reconectar à mesma pasta? Alterações remotas sem conflito serão aplicadas automaticamente. PDFs continuam individuais.'))return;
     saveAuto(storage.root.id);retryAt=0;failures=0;render();reconcile('check',false);
   }
   async function reconcile(mode='check',manual=true){
-    if(!connected()||!storage||storageBusy||syncBusy){if(manual)setStatus('Conecte o Drive e prepare o armazenamento.',true);return;} if(!navigator.onLine){setStatus('Sem internet. Dados locais preservados; envio automático aguardando conexão.',manual);return;}
+    if(!connected()||!storage||storageBusy||syncBusy){if(manual)setStatus('Conecte o Drive e prepare o armazenamento.',true);return;} if(!navigator.onLine){setStatus('Sem internet. Dados locais preservados; sincronização automática aguardando conexão.',manual);return;}
     const session=generation,access=token,folders=storage,key='orbita-sync37:'+folders.root.id;
     const active=()=>session===generation&&connected()&&token===access&&storage===folders;
     const api='https://www.googleapis.com/drive/v3/';syncBusy=true;lastCheck=new Date().toLocaleString();
@@ -236,11 +236,15 @@ const GoogleDrive = (() => {
       const sameRemote=base&&base.id===(latest?.id||null), sameLocal=base&&base.hash===hash;
       if(latest&&!sameRemote&&!sameLocal)throw Error('Conflito ou primeira conexão com dados diferentes. Baixe as cópias e compare antes de restaurar.');
       if(latest&&!sameRemote&&sameLocal){
-        if(mode!=='pull')return setStatus('Nova versão remota disponível. Use Aplicar versão remota.',manual);
-        if(!confirm('Aplicar versão remota? Guarde um ZIP antes. PDFs locais serão preservados; a operação será bloqueada se houver PDFs sem cadastro.'))return;
+        const automatic=!manual&&auto&&autoRoot===folders.root.id;
+        if(mode!=='pull'&&!automatic)return setStatus('Nova versão remota disponível. Use Aplicar versão remota.',manual);
+        const editing=()=>document.getElementById('genericModal')?.classList.contains('active')||BackupManager.restoring||document.activeElement?.matches('input, textarea, select, [contenteditable=true]');
+        if(automatic&&editing())return setStatus('Versão remota disponível. Aguardando finalizar a edição.',false);
+        if(!automatic&&!confirm('Aplicar versão remota? Guarde um ZIP antes. PDFs locais serão preservados; a operação será bloqueada se houver PDFs sem cadastro.'))return;
+        const rechecked=await heads();if(rechecked[0]?.id!==latest.id)throw Error('Drive mudou durante a operação. Tente novamente.');
         const expected=normalized(local), ids=new Set(remote.books.map(b=>b.id));
         if(!active())throw Error('Sessão encerrada.');
-        await new Promise((resolve,reject)=>{const tx=DB.db.transaction(DB.STORES,'readwrite'), current={};let pending=DB.STORES.length;tx.oncomplete=resolve;tx.onabort=()=>reject(Error('Aplicação bloqueada: dados locais mudaram, PDF sem cadastro ou transação cancelada.'));for(const n of DB.STORES){const r=tx.objectStore(n).getAll();r.onsuccess=()=>{current[n]=r.result;if(--pending)return;try{if(!active()||normalized(current)!==expected||current.bookBlobs.some(b=>!ids.has(b.id)))return tx.abort();const blobs=new Map(current.bookBlobs.map(b=>[b.id,b]));const prepared={...remote,bookBlobs:current.bookBlobs,books:remote.books.map(b=>({...b,hasBinary:blobs.has(b.id),fileSize:blobs.get(b.id)?.blob?.size||0}))};if(BackupManager.inspect(prepared).length)return tx.abort();for(const name of DB.STORES.filter(n=>n!=='bookBlobs')){const st=tx.objectStore(name);st.clear();for(const item of prepared[name])st.put(item);}}catch{tx.abort();}};}});
+        await new Promise((resolve,reject)=>{const tx=DB.db.transaction(DB.STORES,'readwrite'), current={};let pending=DB.STORES.length;tx.oncomplete=resolve;tx.onabort=()=>reject(Error('Aplicação bloqueada: dados locais mudaram, PDF sem cadastro ou transação cancelada.'));for(const n of DB.STORES){const r=tx.objectStore(n).getAll();r.onsuccess=()=>{current[n]=r.result;if(--pending)return;try{if(!active()||(automatic&&(!auto||autoRoot!==folders.root.id||editing()))||normalized(current)!==expected||current.bookBlobs.some(b=>!ids.has(b.id)))return tx.abort();const blobs=new Map(current.bookBlobs.map(b=>[b.id,b]));const prepared={...remote,bookBlobs:current.bookBlobs,books:remote.books.map(b=>({...b,hasBinary:blobs.has(b.id),fileSize:blobs.get(b.id)?.blob?.size||0}))};if(BackupManager.inspect(prepared).length)return tx.abort();for(const name of DB.STORES.filter(n=>n!=='bookBlobs')){const st=tx.objectStore(name);st.clear();for(const item of prepared[name])st.put(item);}}catch{tx.abort();}};}});
         remember(latest.id,rhash);await State.reloadAll();App.renderCurrentView();return setStatus('Versão remota aplicada.',manual);
       }
       if(mode==='pull')return setStatus('Não há versão remota segura para aplicar.',manual);
@@ -267,7 +271,7 @@ const GoogleDrive = (() => {
   setInterval(tick,15000);
   const retryVisible=()=>{retryAt=0;tick();};
   window.addEventListener('online',retryVisible);
-  window.addEventListener('offline',()=>{if(auto)setStatus('Sem internet. Envio automático aguardando conexão; dados locais preservados.',false);});
+  window.addEventListener('offline',()=>{if(auto)setStatus('Sem internet. Sincronização automática aguardando conexão; dados locais preservados.',false);});
   window.addEventListener('pageshow',retryVisible);
   window.addEventListener('focus',retryVisible);
   document.addEventListener('visibilitychange',retryVisible);

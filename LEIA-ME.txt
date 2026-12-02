@@ -10,3 +10,5 @@ Fase 03.7.1: retentativa após falha transitória, retorno à página e compatib
 Fase 03.7.2: erros não desativam a preferência automática durante a sessão válida; retentativas progressivas e eventos de retorno. Conflitos continuam bloqueando envios. Autorização expirada ou desconexão encerra a sessão. Sem fila persistente, sem execução em segundo plano garantida. Testar em dispositivos reais.
 
 Fase 03.7.3: preferência automática guardada em sessionStorage por aba e pasta raiz. Expiração pausa sem apagar preferência; desconexão explícita desativa. Após recarregar, reconectar e preparar a mesma pasta. Outra pasta exige novo consentimento. Nenhum token persistido. Testar no tablet.
+
+Fase 03.7.4: sincronização acadêmica bidirecional opcional. Ative novamente em cada aba para consentir com recebimento automático. Base comum obrigatória; primeira conexão divergente exige comparação e restauração manual. Recebimento automático aguarda edição aberta e verifica dados locais na transação; PDFs locais órfãos bloqueiam aplicação. Sem mesclagem, sem garantia de exclusão mútua entre dispositivos, sem sincronização com página fechada. Teste com dados fictícios e backup ZIP.
