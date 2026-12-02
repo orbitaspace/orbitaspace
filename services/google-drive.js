@@ -42,7 +42,7 @@ const GoogleDrive = (() => {
   }
   // Only app-created folders, identified by an app-specific marker. No sharing permissions are added.
   async function prepareStorage() {
-    if (!connected() || storageBusy) return;
+    if (!connected() || storageBusy || syncBusy) return;
     const session = generation, access = token;
     storageBusy = true; storage = null; render();
     const active = () => session === generation && connected() && token === access;
@@ -128,5 +128,67 @@ const GoogleDrive = (() => {
     } catch(err) { UI.toast(err.message || 'Falha na transferência. Confira o Drive antes de repetir.','warning'); }
     finally {syncBusy=false;render();}
   }
-  return {connected, connect, disconnect, prepareStorage, sync, get syncBusy(){return syncBusy;}, get storage(){return storage;}, get storageBusy(){return storageBusy;}, get busy(){return busy;}};
+  // Individual immutable PDFs, matched by stable book ID and SHA-256.
+  async function pdf(mode) {
+    if (!connected() || !storage || storageBusy || syncBusy) return;
+    const id = document.getElementById('drivePdfBook')?.value;
+    if (!id) return UI.toast('Selecione um livro.','warning');
+    const session = generation, access = token, folders = storage;
+    const active = () => session === generation && connected() && token === access;
+    const api = 'https://www.googleapis.com/drive/v3/';
+    const limit = 100*1024*1024;
+    const hash = async b => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await b.arrayBuffer())), x=>x.toString(16).padStart(2,'0')).join('');
+    const valid = async b => b instanceof Blob && b.size > 5 && b.size <= limit && (await b.slice(0,1024).text()).includes('%PDF-');
+    async function request(url, options={}) {
+      if (!active()) throw new Error('Sessão encerrada.');
+      const r=await fetch(url,{...options,headers:{Authorization:'Bearer '+access,...options.headers},cache:'no-store',signal:AbortSignal.timeout(180000)});
+      if (!active()) throw new Error('Sessão encerrada.');
+      if (!r.ok) throw new Error('Google Drive: HTTP '+r.status);
+      return r;
+    }
+    syncBusy=true; render();
+    try {
+      const book=await DB.get('books',id);
+      if (!book) throw new Error('Livro não encontrado.');
+      for (const folder of [folders.root,folders.pdfs]) {
+        const f=await (await request(api+'files/'+encodeURIComponent(folder.id)+'?fields=id,shared,trashed')).json();
+        if(f.shared!==false || f.trashed) throw new Error('Pasta não privada ou indisponível.');
+      }
+      const quote=x=>String(x).replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+      const q="trashed = false and '"+quote(folders.pdfs.id)+"' in parents and appProperties has { key='orbitaBook' and value='"+quote(id)+"' }";
+      const params=new URLSearchParams({q,fields:'nextPageToken,files(id,name,shared,size,mimeType,appProperties,createdTime)',orderBy:'createdTime desc',pageSize:'100'});
+      const files=[];
+      do {const r=await (await request(api+'files?'+params)).json(); files.push(...(r.files||[])); if(!r.nextPageToken) break; params.set('pageToken',r.nextPageToken);} while(true);
+      if(mode==='send') {
+        const local=await DB.get('bookBlobs',id);
+        if(!await valid(local?.blob)) throw new Error('PDF local ausente, inválido ou acima de 100 MB.');
+        const digest=await hash(local.blob);
+        if(files.some(f=>f.shared===false && f.appProperties?.sha256===digest && Number(f.size)===local.blob.size)) return UI.toast('Esta versão do PDF já está no Drive.','info');
+        if(!confirm('Enviar PDF de '+book.title+' ao Drive?')) return;
+        const boundary='orbita_'+crypto.randomUUID();
+        const metadata={name:(book.title||'Livro').slice(0,150)+'.pdf',mimeType:'application/pdf',parents:[folders.pdfs.id],appProperties:{orbitaBook:id,sha256:digest}};
+        const body=new Blob(['--'+boundary+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n',JSON.stringify(metadata),'\r\n--'+boundary+'\r\nContent-Type: application/pdf\r\n\r\n',local.blob,'\r\n--'+boundary+'--\r\n']);
+        const f=await (await request('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,shared,size',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+boundary},body})).json();
+        if(!f.id || f.shared!==false || Number(f.size)!==local.blob.size) throw new Error('Envio não confirmado. Verifique o Drive.');
+        UI.toast('PDF enviado.','success');
+      } else {
+        const f=files[0];
+        if(!f || f.shared!==false || f.mimeType!=='application/pdf' || !f.appProperties?.sha256 || !(Number(f.size)>5 && Number(f.size)<=limit)) throw new Error('PDF remoto ausente, inválido, compartilhado ou acima de 100 MB.');
+        if(await DB.get('bookBlobs',id)) throw new Error('Já existe PDF local. Nenhum arquivo será substituído.');
+        if(!confirm('Recuperar PDF de '+book.title+' para este dispositivo?')) return;
+        const blob=await (await request(api+'files/'+encodeURIComponent(f.id)+'?alt=media')).blob();
+        if(!await valid(blob) || blob.size!==Number(f.size) || await hash(blob)!==f.appProperties.sha256) throw new Error('Integridade do PDF não confirmada.');
+        if(!active()) throw new Error('Sessão encerrada.');
+        await new Promise((resolve,reject)=>{
+          const tx=DB.db.transaction(['books','bookBlobs'],'readwrite');
+          const books=tx.objectStore('books'), blobs=tx.objectStore('bookBlobs');
+          tx.oncomplete=resolve; tx.onabort=()=>reject(tx.error||new Error('Livro alterado ou PDF local existente.'));
+          const r=books.get(id); r.onsuccess=()=>{if(!r.result){tx.abort();return;} const b=blobs.get(id); b.onsuccess=()=>{if(b.result){tx.abort();return;} blobs.add({id,blob:new Blob([blob],{type:'application/pdf'}),fileName:f.name}); books.put({...r.result,hasBinary:true,fileSize:blob.size});};};
+        });
+        await State.reloadAll(); UI.toast('PDF recuperado na biblioteca.','success');
+      }
+    } catch(e){UI.toast(e.message||'Falha na transferência do PDF.','warning');}
+    finally{syncBusy=false;render();}
+  }
+  return {connected, connect, disconnect, prepareStorage, sync, pdf, get syncBusy(){return syncBusy;}, get storage(){return storage;}, get storageBusy(){return storageBusy;}, get busy(){return busy;}};
 })();

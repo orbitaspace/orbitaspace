@@ -1,2 +1,4 @@
 Órbita Space 3.0 — Fase 03.5
 Atualize os arquivos na raiz do GitHub. Exporte um ZIP antes. Conecte o Google, prepare armazenamento, envie uma cópia acadêmica e baixe a última cópia em outro dispositivo. O download não modifica o banco. Para aplicar, use a restauração JSON existente, que substitui registros e mantém somente PDFs locais com IDs correspondentes. Teste com dados fictícios. Cada envio cria um arquivo novo; não há mesclagem, sincronização automática ou envio de PDFs. Não envie backups pessoais ao GitHub.
+
+Fase 03.6: PDF individual via Google Drive. Faça backup ZIP antes de atualizar. Restaure primeiro os metadados acadêmicos no destino. Selecione o livro nas configurações e envie ou recupere o PDF. Limite 100 MB; sem sobrescrita local ou exclusão remota.

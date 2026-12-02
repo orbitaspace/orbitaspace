@@ -737,7 +737,7 @@
                   <span class="badge ${isSynced ? 'badge-success' : 'badge-neutral'}">${isSynced ? 'Acesso autorizado' : 'Desconectado'}</span>
                 </div>
                 <p style="font-size:0.78rem;color:var(--text-muted);">
-                  Prepare uma pasta privada no seu Drive. Envie ou baixe cópias acadêmicas manualmente. PDFs ainda não são enviados. A conexão expira e precisa ser renovada.
+                  Prepare uma pasta privada no seu Drive. Envie ou baixe cópias acadêmicas manualmente. PDFs podem ser transferidos individualmente. A conexão expira e precisa ser renovada.
                 </p>
                 <div>
                   <button class="btn ${isSynced ? 'btn-secondary' : 'btn-primary'}" onclick="BackupManager.toggleGoogleDriveSync()" ${GoogleDrive.busy ? 'disabled' : ''}>
@@ -751,7 +751,11 @@
                   ${GoogleDrive.storage ? `<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;">
                     <button class="btn btn-primary" onclick="GoogleDrive.sync('send')" ${GoogleDrive.syncBusy ? 'disabled' : ''}>Enviar cópia acadêmica</button>
                     <button class="btn btn-secondary" onclick="GoogleDrive.sync('download')" ${GoogleDrive.syncBusy ? 'disabled' : ''}>Baixar última cópia</button>
-                    <p style="font-size:0.78rem;">Cada envio cria uma nova versão. Baixar não altera dados locais. Para aplicar a cópia, exporte antes um ZIP e use Restaurar Backup (JSON). PDFs não são transferidos.</p>
+                    <p style="font-size:0.78rem;">Cada envio cria uma nova versão. Baixar não altera dados locais. Para aplicar a cópia, exporte antes um ZIP e use Restaurar Backup (JSON). PDFs não são transferidos na cópia acadêmica.</p>
+                    <div style="width:100%"><label for="drivePdfBook">PDF individual — selecione um livro</label><select id="drivePdfBook" class="form-control">${State.books.map(b=>`<option value="${Utils.escapeHTML(b.id)}">${Utils.escapeHTML(b.title)}</option>`).join('')}</select></div>
+                    <button class="btn btn-primary" onclick="GoogleDrive.pdf('send')" ${GoogleDrive.syncBusy ? 'disabled' : ''}>Enviar PDF selecionado</button>
+                    <button class="btn btn-secondary" onclick="GoogleDrive.pdf('download')" ${GoogleDrive.syncBusy ? 'disabled' : ''}>Recuperar PDF selecionado</button>
+                    <p>Limite de 100 MB por PDF. A recuperação não substitui arquivos locais.</p>
                   </div>` : ''}
                 </div>` : ''}
               </div>
