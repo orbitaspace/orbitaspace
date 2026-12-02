@@ -5,3 +5,4 @@ Fase 03.6: PDF individual via Google Drive. Faça backup ZIP antes de atualizar.
 
 FASE 03.7 — sincronização acadêmica conservadora
 Faça ZIP antes de testar. Sincronizar agora estabelece uma base quando os dados coincidem ou o Drive está vazio. Se houver diferenças sem base, compare e restaure manualmente após backup. Envio automático opcional por sessão, página visível, a cada minuto. Aplicar versão remota exige confirmação e bloqueia PDFs órfãos. Conflitos bloqueiam, não mesclam. PDFs continuam individuais. Não há sincronização com página fechada. Não há garantia de exclusão mútua entre dispositivos; versões concorrentes são preservadas. Teste real OAuth pendente.
+Fase 03.7.1: retentativa após falha transitória, retorno à página e compatibilidade de timeout; painel visível com pré-requisitos. Testar em dispositivos reais. Não altera o banco.

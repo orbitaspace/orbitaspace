@@ -1,6 +1,11 @@
 // OAuth browser token model. No tokens are persisted or included in backups.
 const GoogleDrive = (() => {
   const clientId = '599627562350-jd5mvd3v9v19oddepgdklajipebvabaj.apps.googleusercontent.com';
+  // Safari/older mobile browsers may lack AbortSignal.timeout.
+  function timeoutSignal(ms) {
+    if (typeof AbortSignal.timeout === 'function') return AbortSignal.timeout(ms);
+    const controller = new AbortController(); setTimeout(() => controller.abort(), ms); return controller.signal;
+  }
   const scope = 'https://www.googleapis.com/auth/drive.file';
   let storage = null, storageBusy = false;
   let token = null, expires = 0, busy = false, timer, generation = 0;
@@ -22,7 +27,7 @@ const GoogleDrive = (() => {
           const seconds = Number(response.expires_in);
           if (!Number.isFinite(seconds) || seconds <= 0) return finish('Autorização sem validade reconhecida.');
           try {
-            const result = await fetch('https://www.googleapis.com/drive/v3/about?fields=user(displayName)', {headers:{Authorization:'Bearer '+response.access_token},cache:'no-store',signal:AbortSignal.timeout(15000)});
+            const result = await fetch('https://www.googleapis.com/drive/v3/about?fields=user(displayName)', {headers:{Authorization:'Bearer '+response.access_token},cache:'no-store',signal:timeoutSignal(15000)});
             if (attempt !== generation) return;
             if (!result.ok) return finish('Google Drive não confirmou o acesso (HTTP '+result.status+').');
             token = response.access_token; expires = Date.now()+Math.max(0,seconds-20)*1000;
@@ -50,7 +55,7 @@ const GoogleDrive = (() => {
       if (!active()) throw new Error('Sessão encerrada.');
       const response = await fetch('https://www.googleapis.com/drive/v3/' + path, {
         ...options, headers: {Authorization: 'Bearer ' + access, ...(options.headers || {})},
-        cache: 'no-store', signal: AbortSignal.timeout(20000)
+        cache: 'no-store', signal: timeoutSignal(20000)
       });
       if (!active()) throw new Error('Sessão encerrada.');
       if (response.status === 401) { clear(); render(); throw new Error('Autorização expirada. Reconecte sua conta.'); }
@@ -90,7 +95,7 @@ const GoogleDrive = (() => {
     syncBusy = true; render();
     async function request(url, options = {}) {
       if (!active()) throw new Error('Sessão encerrada.');
-      const r = await fetch(url, {...options, headers:{Authorization:'Bearer '+access,...(options.headers||{})},cache:'no-store',signal:AbortSignal.timeout(30000)});
+      const r = await fetch(url, {...options, headers:{Authorization:'Bearer '+access,...(options.headers||{})},cache:'no-store',signal:timeoutSignal(30000)});
       if (!active()) throw new Error('Sessão encerrada.');
       if (!r.ok) throw new Error('Google Drive: HTTP '+r.status);
       return r;
@@ -141,7 +146,7 @@ const GoogleDrive = (() => {
     const valid = async b => b instanceof Blob && b.size > 5 && b.size <= limit && (await b.slice(0,1024).text()).includes('%PDF-');
     async function request(url, options={}) {
       if (!active()) throw new Error('Sessão encerrada.');
-      const r=await fetch(url,{...options,headers:{Authorization:'Bearer '+access,...options.headers},cache:'no-store',signal:AbortSignal.timeout(180000)});
+      const r=await fetch(url,{...options,headers:{Authorization:'Bearer '+access,...options.headers},cache:'no-store',signal:timeoutSignal(180000)});
       if (!active()) throw new Error('Sessão encerrada.');
       if (!r.ok) throw new Error('Google Drive: HTTP '+r.status);
       return r;
@@ -202,11 +207,11 @@ const GoogleDrive = (() => {
   function setStatus(message,manual){syncStatus=message;const el=document.getElementById('driveSyncStatus');if(el)el.textContent=message;if(manual)UI.toast(message,'info');}
   function toggleAuto(){if(!auto&&!confirm('Ativar envio automático de dados acadêmicos nesta sessão? PDFs não serão enviados. Alterações remotas exigem confirmação.'))return;auto=!auto;render();if(auto) reconcile('check',false);}
   async function reconcile(mode='check',manual=true){
-    if(!connected()||!storage||storageBusy||syncBusy||!navigator.onLine){if(manual)setStatus('Conecte o Drive e verifique a internet.',true);return;}
+    if(!connected()||!storage||storageBusy||syncBusy){if(manual)setStatus('Conecte o Drive e prepare o armazenamento.',true);return;} if(!navigator.onLine){setStatus('Sem internet. Dados locais preservados; envio automático aguardando conexão.',manual);return;}
     const session=generation,access=token,folders=storage,key='orbita-sync37:'+folders.root.id;
     const active=()=>session===generation&&connected()&&token===access&&storage===folders;
     const api='https://www.googleapis.com/drive/v3/';syncBusy=true;
-    async function req(url,options={}){if(!active())throw Error('Sessão encerrada.');const r=await fetch(url,{...options,headers:{Authorization:'Bearer '+access,...options.headers},cache:'no-store',signal:AbortSignal.timeout(30000)});if(!active()||!r.ok)throw Error('Transferência interrompida: HTTP '+r.status);return r;}
+    async function req(url,options={}){if(!active())throw Error('Sessão encerrada.');const r=await fetch(url,{...options,headers:{Authorization:'Bearer '+access,...options.headers},cache:'no-store',signal:timeoutSignal(30000)});if(!active())throw Error('Sessão encerrada.');if(r.status===401){clear();render();throw Error('Autorização expirada. Reconecte sua conta.');}if(!r.ok){const e=Error('Transferência interrompida: HTTP '+r.status);e.retryable=r.status===429||r.status>=500;throw e;}return r;}
     async function heads(){const q="trashed = false and '"+folders.data.id+"' in parents and appProperties has { key='orbitaSnapshot' and value='academic-v1' }";const params=new URLSearchParams({q,fields:'nextPageToken,files(id,name,shared,size,createdTime,appProperties)',orderBy:'createdTime desc',pageSize:'100'});const all=[];do{const r=await(await req(api+'files?'+params)).json();all.push(...(r.files||[]));if(!r.nextPageToken)break;params.set('pageToken',r.nextPageToken);}while(true);return all;}
     try{
       for(const folder of [folders.root,folders.data]){const f=await(await req(api+'files/'+encodeURIComponent(folder.id)+'?fields=shared,trashed')).json();if(f.shared!==false||f.trashed)throw Error('Pasta indisponível ou compartilhada.');}
@@ -239,9 +244,12 @@ const GoogleDrive = (() => {
       const boundary='orbita_'+crypto.randomUUID(),metadata={name:'orbita-dados-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json',mimeType:'application/json',parents:[folders.data.id],appProperties:{orbitaSnapshot:'academic-v1',orbitaParent:latest?.id||'initial'}};
       const body=new Blob(['--'+boundary+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n',JSON.stringify(metadata),'\r\n--'+boundary+'\r\nContent-Type: application/json\r\n\r\n',JSON.stringify(data),'\r\n--'+boundary+'--\r\n']);
       const f=await(await req('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,shared',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+boundary},body})).json();if(!f.id||f.shared!==false)throw Error('Envio não confirmado.');remember(f.id,hash);setStatus('Nova versão enviada.',manual);
-    }catch(e){auto=false;setStatus(e.message||'Sincronização interrompida.',manual);const b=document.getElementById('driveAutoButton');if(b)b.textContent='Ativar envio automático';}finally{syncBusy=false;}
+    }catch(e){const transient=active()&&(!navigator.onLine||e instanceof TypeError||['AbortError','TimeoutError'].includes(e.name)||e.retryable);if(!transient)auto=false;setStatus(transient?'Conexão interrompida. Dados locais preservados; '+(auto?'nova tentativa automática.':'tente novamente.'):(e.message||'Sincronização interrompida.'),manual);const b=document.getElementById('driveAutoButton');if(b)b.textContent=auto?'Desativar envio automático':'Ativar envio automático';}finally{syncBusy=false;}
   }
   setInterval(()=>{if(auto&&document.visibilityState==='visible')reconcile('check',false);},60000);
-  window.addEventListener('online',()=>{if(auto)reconcile('check',false);});
+  const retryVisible=()=>{if(auto&&document.visibilityState==='visible'&&navigator.onLine)reconcile('check',false);};
+  window.addEventListener('online',retryVisible);
+  window.addEventListener('pageshow',retryVisible);
+  document.addEventListener('visibilitychange',retryVisible);
   return {connected, connect, disconnect, prepareStorage, sync, pdf, reconcile, toggleAuto, get auto(){return auto;}, get syncStatus(){return syncStatus;}, get syncBusy(){return syncBusy;}, get storage(){return storage;}, get storageBusy(){return storageBusy;}, get busy(){return busy;}};
 })();
