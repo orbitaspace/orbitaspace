@@ -14,3 +14,7 @@ Checklist manual: abrir painel; alternar tema; criar semestre, disciplina e cont
 FASE 02 — SEGURANÇA E INTEGRIDADE
 Mantém banco e formato 2.2. A restauração valida coleções e IDs antes de escrever, pede confirmação e substitui todas as coleções em uma transação IndexedDB. ZIP com PDF obrigatório ausente é recusado. JSON preserva apenas PDFs locais com IDs correspondentes; não substitui backup completo. Vínculos inconsistentes são avisados, não reparados automaticamente. Exporte ZIP antes de restaurar. Teste em cópia separada.
 Validação: sintaxe dos 12 scripts aprovada. Teste automatizado em Chromium bloqueado pela política do ambiente (arquivo local e HTTP); incluído em tests/test_browser.py para execução em ambiente compatível com Playwright e Chromium, com servidor HTTP na porta 8765. Não houve validação real de rollback, ZIP ou dispositivos. Google Drive e PWA continuam pendentes. Não há suporte declarado a backups de esquema diferente de 2.2.
+
+FASE 03.4 — Armazenamento privado
+Atualize os arquivos na raiz do repositório existente após exportar um ZIP de segurança.
+Conecte o Google Drive e clique em Preparar armazenamento no Drive. Verifique a pasta e as três subpastas. Repita a operação para verificar reutilização. Nenhum dado acadêmico é enviado. A autorização e a verificação são temporárias. Não compartilhe as pastas. Em caso de duplicatas ou pasta compartilhada, a operação é interrompida; não apague arquivos para resolver sem backup.

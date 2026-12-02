@@ -737,13 +737,18 @@
                   <span class="badge ${isSynced ? 'badge-success' : 'badge-neutral'}">${isSynced ? 'Acesso autorizado' : 'Desconectado'}</span>
                 </div>
                 <p style="font-size:0.78rem;color:var(--text-muted);">
-                  Autorização real em teste. Nenhum backup ou PDF é enviado nesta fase. A conexão expira e precisa ser renovada.
+                  Prepare uma pasta privada no seu Drive. Nenhum backup ou PDF é enviado nesta fase. A conexão expira e precisa ser renovada.
                 </p>
                 <div>
                   <button class="btn ${isSynced ? 'btn-secondary' : 'btn-primary'}" onclick="BackupManager.toggleGoogleDriveSync()" ${GoogleDrive.busy ? 'disabled' : ''}>
                     ${isSynced ? 'Desconectar Conta Google' : GoogleDrive.busy ? 'Aguardando autorização…' : 'Conectar Google Drive'}
                   </button>
                 </div>
+                ${isSynced ? `<div>
+                  <button class="btn btn-secondary" onclick="GoogleDrive.prepareStorage()" ${GoogleDrive.storageBusy ? 'disabled' : ''}>${GoogleDrive.storageBusy ? 'Preparando…' : GoogleDrive.storage ? 'Verificar pastas novamente' : 'Preparar armazenamento no Drive'}</button>
+                  <p style="font-size:0.78rem;margin-top:8px;">${GoogleDrive.storage ? 'Estrutura privada verificada: Dados acadêmicos, PDFs e Backups.' : 'Armazenamento ainda não verificado nesta sessão.'}</p>
+                  ${GoogleDrive.storage ? `<a href="https://drive.google.com/drive/folders/${encodeURIComponent(GoogleDrive.storage.root.id)}" target="_blank" rel="noopener noreferrer">Abrir pasta no Google Drive</a>` : ''}
+                </div>` : ''}
               </div>
 
               <div style="border-top:1px solid var(--border-color);padding-top:12px;">
