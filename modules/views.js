@@ -719,7 +719,7 @@
 
       settings() {
         const cfg = State.config || {};
-        const isSynced = false;
+        const isSynced = GoogleDrive.connected();
         return `
           <div class="grid-2">
             <!-- Painel de Privacidade & Sincronização Google Drive -->
@@ -734,14 +734,14 @@
               <div style="background:var(--bg-surface-2);border:1px solid var(--border-color);border-radius:var(--radius-sm);padding:14px;display:flex;flex-direction:column;gap:10px;">
                 <div style="display:flex;justify-content:space-between;align-items:center;">
                   <span style="font-weight:600;font-size:0.9rem;">Google Drive (Conta Pessoal)</span>
-                  <span class="badge ${isSynced ? 'badge-success' : 'badge-neutral'}">${isSynced ? 'Conectado / Sincronizando' : 'Integração pendente'}</span>
+                  <span class="badge ${isSynced ? 'badge-success' : 'badge-neutral'}">${isSynced ? 'Acesso autorizado' : 'Desconectado'}</span>
                 </div>
                 <p style="font-size:0.78rem;color:var(--text-muted);">
-                  A conexão real com o Google Drive ainda não está implementada. Por enquanto, exporte seus backups e guarde-os manualmente no Drive.
+                  Autorização real em teste. Nenhum backup ou PDF é enviado nesta fase. A conexão expira e precisa ser renovada.
                 </p>
                 <div>
-                  <button class="btn ${isSynced ? 'btn-secondary' : 'btn-primary'}" onclick="BackupManager.toggleGoogleDriveSync()">
-                    ${isSynced ? 'Desconectar Conta Google' : 'Sobre a integração com Drive'}
+                  <button class="btn ${isSynced ? 'btn-secondary' : 'btn-primary'}" onclick="BackupManager.toggleGoogleDriveSync()" ${GoogleDrive.busy ? 'disabled' : ''}>
+                    ${isSynced ? 'Desconectar Conta Google' : GoogleDrive.busy ? 'Aguardando autorização…' : 'Conectar Google Drive'}
                   </button>
                 </div>
               </div>

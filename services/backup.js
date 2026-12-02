@@ -81,7 +81,7 @@
       },
 
       async toggleGoogleDriveSync() {
-        UI.toast('Integração real pendente. Exporte o backup e salve-o no Google Drive manualmente.', 'info');
+        if (GoogleDrive.connected()) GoogleDrive.disconnect(); else GoogleDrive.connect();
       },
 
       async handleRestoreFile(event) {
