@@ -6,7 +6,7 @@ const GoogleDrive = (() => {
   let token = null, expires = 0, busy = false, timer, generation = 0;
   const connected = () => !!token && Date.now() < expires;
   const render = () => { if (State.currentView === 'settings') App.renderCurrentView(); };
-  const clear = () => { storage = null; storageBusy = false; token = null; expires = 0; clearTimeout(timer); };
+  const clear = () => { auto = false; syncStatus = "Desconectado"; storage = null; storageBusy = false; token = null; expires = 0; clearTimeout(timer); };
   function finish(message, type='warning') { busy = false; render(); UI.toast(message,type); }
   function connect() {
     if (busy || connected()) return;
@@ -190,5 +190,58 @@ const GoogleDrive = (() => {
     } catch(e){UI.toast(e.message||'Falha na transferência do PDF.','warning');}
     finally{syncBusy=false;render();}
   }
-  return {connected, connect, disconnect, prepareStorage, sync, pdf, get syncBusy(){return syncBusy;}, get storage(){return storage;}, get storageBusy(){return storageBusy;}, get busy(){return busy;}};
+  // Conservative academic sync: immutable versions, explicit inbound application.
+  let auto=false, syncStatus='Não verificado';
+  const canonical = value => Array.isArray(value) ? value.map(canonical) : value && typeof value==='object' ? Object.fromEntries(Object.keys(value).sort().map(k=>[k,canonical(value[k])])) : value;
+  function normalized(data) {
+    const out={schemaVersion:'2.2'};
+    for(const name of DB.STORES.filter(n=>n!=='bookBlobs')) out[name]=data[name].map(x=>{const y={...x}; if(name==='meta') delete y.gDriveSyncEnabled; if(name==='books'){delete y.hasBinary;delete y.fileSize;} return y;}).sort((a,b)=>a.id.localeCompare(b.id));
+    return JSON.stringify(canonical(out));
+  }
+  const digest=async data=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(normalized(data)))),x=>x.toString(16).padStart(2,'0')).join('');
+  function setStatus(message,manual){syncStatus=message;const el=document.getElementById('driveSyncStatus');if(el)el.textContent=message;if(manual)UI.toast(message,'info');}
+  function toggleAuto(){if(!auto&&!confirm('Ativar envio automático de dados acadêmicos nesta sessão? PDFs não serão enviados. Alterações remotas exigem confirmação.'))return;auto=!auto;render();if(auto) reconcile('check',false);}
+  async function reconcile(mode='check',manual=true){
+    if(!connected()||!storage||storageBusy||syncBusy||!navigator.onLine){if(manual)setStatus('Conecte o Drive e verifique a internet.',true);return;}
+    const session=generation,access=token,folders=storage,key='orbita-sync37:'+folders.root.id;
+    const active=()=>session===generation&&connected()&&token===access&&storage===folders;
+    const api='https://www.googleapis.com/drive/v3/';syncBusy=true;
+    async function req(url,options={}){if(!active())throw Error('Sessão encerrada.');const r=await fetch(url,{...options,headers:{Authorization:'Bearer '+access,...options.headers},cache:'no-store',signal:AbortSignal.timeout(30000)});if(!active()||!r.ok)throw Error('Transferência interrompida: HTTP '+r.status);return r;}
+    async function heads(){const q="trashed = false and '"+folders.data.id+"' in parents and appProperties has { key='orbitaSnapshot' and value='academic-v1' }";const params=new URLSearchParams({q,fields:'nextPageToken,files(id,name,shared,size,createdTime,appProperties)',orderBy:'createdTime desc',pageSize:'100'});const all=[];do{const r=await(await req(api+'files?'+params)).json();all.push(...(r.files||[]));if(!r.nextPageToken)break;params.set('pageToken',r.nextPageToken);}while(true);return all;}
+    try{
+      for(const folder of [folders.root,folders.data]){const f=await(await req(api+'files/'+encodeURIComponent(folder.id)+'?fields=shared,trashed')).json();if(f.shared!==false||f.trashed)throw Error('Pasta indisponível ou compartilhada.');}
+      const files=await heads(), latest=files[0];
+      // Detect siblings even when a later version exists. Never choose a branch silently.
+      const parents=new Set();for(const f of files){const parent=f.appProperties?.orbitaParent;if(parent){if(parents.has(parent))throw Error('Conflito: versões concorrentes no Drive. Preserve as cópias e resolva manualmente.');parents.add(parent);}}
+      const local=await DB.snapshot(), hash=await digest(local);let base=null;try{base=JSON.parse(localStorage.getItem(key));}catch{}
+      let remote=null,rhash=null;
+      if(latest){if(latest.shared!==false||!(Number(latest.size)>0&&Number(latest.size)<=20*1024*1024))throw Error('Cópia remota inválida ou compartilhada.');remote=await(await req(api+'files/'+encodeURIComponent(latest.id)+'?alt=media')).json();BackupManager.validate(remote);rhash=await digest(remote);}
+      const remember=(id,h)=>localStorage.setItem(key,JSON.stringify({id,hash:h}));
+      if(latest&&hash===rhash){remember(latest.id,hash);return setStatus('Dados acadêmicos em dia.',manual);}
+      const sameRemote=base&&base.id===(latest?.id||null), sameLocal=base&&base.hash===hash;
+      if(latest&&!sameRemote&&!sameLocal)throw Error('Conflito ou primeira conexão com dados diferentes. Baixe as cópias e compare antes de restaurar.');
+      if(latest&&!sameRemote&&sameLocal){
+        if(mode!=='pull')return setStatus('Nova versão remota disponível. Use Aplicar versão remota.',manual);
+        if(!confirm('Aplicar versão remota? Guarde um ZIP antes. PDFs locais serão preservados; a operação será bloqueada se houver PDFs sem cadastro.'))return;
+        const expected=normalized(local), ids=new Set(remote.books.map(b=>b.id));
+        if(!active())throw Error('Sessão encerrada.');
+        await new Promise((resolve,reject)=>{const tx=DB.db.transaction(DB.STORES,'readwrite'), current={};let pending=DB.STORES.length;tx.oncomplete=resolve;tx.onabort=()=>reject(Error('Aplicação bloqueada: dados locais mudaram, PDF sem cadastro ou transação cancelada.'));for(const n of DB.STORES){const r=tx.objectStore(n).getAll();r.onsuccess=()=>{current[n]=r.result;if(--pending)return;try{if(!active()||normalized(current)!==expected||current.bookBlobs.some(b=>!ids.has(b.id)))return tx.abort();const blobs=new Map(current.bookBlobs.map(b=>[b.id,b]));const prepared={...remote,bookBlobs:current.bookBlobs,books:remote.books.map(b=>({...b,hasBinary:blobs.has(b.id),fileSize:blobs.get(b.id)?.blob?.size||0}))};if(BackupManager.inspect(prepared).length)return tx.abort();for(const name of DB.STORES.filter(n=>n!=='bookBlobs')){const st=tx.objectStore(name);st.clear();for(const item of prepared[name])st.put(item);}}catch{tx.abort();}};}});
+        remember(latest.id,rhash);await State.reloadAll();App.renderCurrentView();return setStatus('Versão remota aplicada.',manual);
+      }
+      if(mode==='pull')return setStatus('Não há versão remota segura para aplicar.',manual);
+      if(!latest&&!base&&!manual)return setStatus('Primeiro envio exige Sincronizar agora.',false);
+      if(!latest&&base&&base.id)throw Error('Histórico remoto ausente. Envio automático bloqueado.');
+      if(!manual&&!auto)return;
+      if(manual&&!confirm('Enviar nova versão acadêmica ao Drive?'))return;
+      const data=BackupManager.metadata(local);BackupManager.validate(data);for(const m of data.meta)delete m.gDriveSyncEnabled;
+      if(new Blob([JSON.stringify(data)]).size>20*1024*1024)throw Error('Cópia acima de 20 MB.');
+      const again=await heads();if((again[0]?.id||null)!==(latest?.id||null))throw Error('Drive mudou durante a operação. Tente novamente.');
+      const boundary='orbita_'+crypto.randomUUID(),metadata={name:'orbita-dados-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json',mimeType:'application/json',parents:[folders.data.id],appProperties:{orbitaSnapshot:'academic-v1',orbitaParent:latest?.id||'initial'}};
+      const body=new Blob(['--'+boundary+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n',JSON.stringify(metadata),'\r\n--'+boundary+'\r\nContent-Type: application/json\r\n\r\n',JSON.stringify(data),'\r\n--'+boundary+'--\r\n']);
+      const f=await(await req('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,shared',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+boundary},body})).json();if(!f.id||f.shared!==false)throw Error('Envio não confirmado.');remember(f.id,hash);setStatus('Nova versão enviada.',manual);
+    }catch(e){auto=false;setStatus(e.message||'Sincronização interrompida.',manual);const b=document.getElementById('driveAutoButton');if(b)b.textContent='Ativar envio automático';}finally{syncBusy=false;}
+  }
+  setInterval(()=>{if(auto&&document.visibilityState==='visible')reconcile('check',false);},60000);
+  window.addEventListener('online',()=>{if(auto)reconcile('check',false);});
+  return {connected, connect, disconnect, prepareStorage, sync, pdf, reconcile, toggleAuto, get auto(){return auto;}, get syncStatus(){return syncStatus;}, get syncBusy(){return syncBusy;}, get storage(){return storage;}, get storageBusy(){return storageBusy;}, get busy(){return busy;}};
 })();

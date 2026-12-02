@@ -2,3 +2,6 @@
 Atualize os arquivos na raiz do GitHub. Exporte um ZIP antes. Conecte o Google, prepare armazenamento, envie uma cópia acadêmica e baixe a última cópia em outro dispositivo. O download não modifica o banco. Para aplicar, use a restauração JSON existente, que substitui registros e mantém somente PDFs locais com IDs correspondentes. Teste com dados fictícios. Cada envio cria um arquivo novo; não há mesclagem, sincronização automática ou envio de PDFs. Não envie backups pessoais ao GitHub.
 
 Fase 03.6: PDF individual via Google Drive. Faça backup ZIP antes de atualizar. Restaure primeiro os metadados acadêmicos no destino. Selecione o livro nas configurações e envie ou recupere o PDF. Limite 100 MB; sem sobrescrita local ou exclusão remota.
+
+FASE 03.7 — sincronização acadêmica conservadora
+Faça ZIP antes de testar. Sincronizar agora estabelece uma base quando os dados coincidem ou o Drive está vazio. Se houver diferenças sem base, compare e restaure manualmente após backup. Envio automático opcional por sessão, página visível, a cada minuto. Aplicar versão remota exige confirmação e bloqueia PDFs órfãos. Conflitos bloqueiam, não mesclam. PDFs continuam individuais. Não há sincronização com página fechada. Não há garantia de exclusão mútua entre dispositivos; versões concorrentes são preservadas. Teste real OAuth pendente.
