@@ -737,7 +737,7 @@
                   <span class="badge ${isSynced ? 'badge-success' : 'badge-neutral'}">${isSynced ? 'Acesso autorizado' : 'Desconectado'}</span>
                 </div>
                 <p style="font-size:0.78rem;color:var(--text-muted);">
-                  Prepare uma pasta privada no seu Drive. Nenhum backup ou PDF é enviado nesta fase. A conexão expira e precisa ser renovada.
+                  Prepare uma pasta privada no seu Drive. Envie ou baixe cópias acadêmicas manualmente. PDFs ainda não são enviados. A conexão expira e precisa ser renovada.
                 </p>
                 <div>
                   <button class="btn ${isSynced ? 'btn-secondary' : 'btn-primary'}" onclick="BackupManager.toggleGoogleDriveSync()" ${GoogleDrive.busy ? 'disabled' : ''}>
@@ -745,9 +745,14 @@
                   </button>
                 </div>
                 ${isSynced ? `<div>
-                  <button class="btn btn-secondary" onclick="GoogleDrive.prepareStorage()" ${GoogleDrive.storageBusy ? 'disabled' : ''}>${GoogleDrive.storageBusy ? 'Preparando…' : GoogleDrive.storage ? 'Verificar pastas novamente' : 'Preparar armazenamento no Drive'}</button>
+                  <button class="btn btn-secondary" onclick="GoogleDrive.prepareStorage()" ${(GoogleDrive.storageBusy || GoogleDrive.syncBusy) ? 'disabled' : ''}>${GoogleDrive.storageBusy ? 'Preparando…' : GoogleDrive.storage ? 'Verificar pastas novamente' : 'Preparar armazenamento no Drive'}</button>
                   <p style="font-size:0.78rem;margin-top:8px;">${GoogleDrive.storage ? 'Estrutura privada verificada: Dados acadêmicos, PDFs e Backups.' : 'Armazenamento ainda não verificado nesta sessão.'}</p>
                   ${GoogleDrive.storage ? `<a href="https://drive.google.com/drive/folders/${encodeURIComponent(GoogleDrive.storage.root.id)}" target="_blank" rel="noopener noreferrer">Abrir pasta no Google Drive</a>` : ''}
+                  ${GoogleDrive.storage ? `<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;">
+                    <button class="btn btn-primary" onclick="GoogleDrive.sync('send')" ${GoogleDrive.syncBusy ? 'disabled' : ''}>Enviar cópia acadêmica</button>
+                    <button class="btn btn-secondary" onclick="GoogleDrive.sync('download')" ${GoogleDrive.syncBusy ? 'disabled' : ''}>Baixar última cópia</button>
+                    <p style="font-size:0.78rem;">Cada envio cria uma nova versão. Baixar não altera dados locais. Para aplicar a cópia, exporte antes um ZIP e use Restaurar Backup (JSON). PDFs não são transferidos.</p>
+                  </div>` : ''}
                 </div>` : ''}
               </div>
 

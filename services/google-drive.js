@@ -81,5 +81,52 @@ const GoogleDrive = (() => {
     } catch (err) { if (session === generation) UI.toast(err.message || 'Falha ao preparar armazenamento.','warning'); }
     finally { if (session === generation) { storageBusy = false; render(); } }
   }
-  return {connected, connect, disconnect, prepareStorage, get storage(){return storage;}, get storageBusy(){return storageBusy;}, get busy(){return busy;}};
+  // Immutable snapshots: no remote overwrite, no automatic local replacement.
+  let syncBusy = false;
+  async function sync(mode) {
+    if (!connected() || !storage || storageBusy || syncBusy) return;
+    const session = generation, access = token, parent = storage.data.id;
+    const active = () => session === generation && connected() && token === access;
+    syncBusy = true; render();
+    async function request(url, options = {}) {
+      if (!active()) throw new Error('Sessão encerrada.');
+      const r = await fetch(url, {...options, headers:{Authorization:'Bearer '+access,...(options.headers||{})},cache:'no-store',signal:AbortSignal.timeout(30000)});
+      if (!active()) throw new Error('Sessão encerrada.');
+      if (!r.ok) throw new Error('Google Drive: HTTP '+r.status);
+      return r;
+    }
+    const api = 'https://www.googleapis.com/drive/v3/';
+    try {
+      for (const folder of [storage.root, storage.data]) {
+        const f = await (await request(api+'files/'+encodeURIComponent(folder.id)+'?fields=id,shared,trashed')).json();
+        if (f.shared !== false || f.trashed) throw new Error('Pasta não privada ou indisponível.');
+      }
+      if (mode === 'send') {
+        if (!confirm('Enviar uma nova cópia dos dados acadêmicos ao Drive? PDFs não serão enviados.')) return;
+        const data = await BackupManager.buildMetadataPayload();
+        BackupManager.validate(data);
+        for (const m of data.meta) delete m.gDriveSyncEnabled;
+        const boundary = 'orbita_'+crypto.randomUUID();
+        const metadata = {name:'orbita-dados-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json',mimeType:'application/json',parents:[parent],appProperties:{orbitaSnapshot:'academic-v1'}};
+        const body = new Blob(['--'+boundary+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n',JSON.stringify(metadata),'\r\n--'+boundary+'\r\nContent-Type: application/json\r\n\r\n',JSON.stringify(data),'\r\n--'+boundary+'--\r\n']);
+        const result = await (await request('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,shared',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+boundary},body})).json();
+        if (!result.id || result.shared !== false) throw new Error('Envio não confirmado como privado. Verifique o Drive.');
+        UI.toast('Nova cópia acadêmica enviada ao Drive.','success');
+      } else {
+        const q = "trashed = false and '"+parent+"' in parents and appProperties has { key='orbitaSnapshot' and value='academic-v1' }";
+        const params = new URLSearchParams({q,fields:'nextPageToken,files(id,name,createdTime,shared,size)',orderBy:'createdTime desc',pageSize:'100'});
+        const list = await (await request(api+'files?'+params)).json();
+        const file = list.files?.[0];
+        if (!file) throw new Error('Nenhuma cópia acadêmica encontrada.');
+        if (file.shared !== false || Number(file.size)>20*1024*1024) throw new Error('Cópia compartilhada ou grande demais.');
+        if (!confirm('Baixar a cópia mais recente: '+file.name+'? Nenhum dado local será alterado.')) return;
+        const response = await request(api+'files/'+encodeURIComponent(file.id)+'?alt=media');
+        const data = await response.json(); BackupManager.validate(data);
+        BackupManager.triggerDownload(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),'orbita-drive-dados.json');
+        UI.toast('Cópia baixada. Para aplicar, use Restaurar Backup após guardar um ZIP local.','success');
+      }
+    } catch(err) { UI.toast(err.message || 'Falha na transferência. Confira o Drive antes de repetir.','warning'); }
+    finally {syncBusy=false;render();}
+  }
+  return {connected, connect, disconnect, prepareStorage, sync, get syncBusy(){return syncBusy;}, get storage(){return storage;}, get storageBusy(){return storageBusy;}, get busy(){return busy;}};
 })();
