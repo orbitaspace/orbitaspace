@@ -196,8 +196,7 @@ const GoogleDrive = (() => {
     finally{syncBusy=false;render();}
   }
   // Conservative academic sync: immutable versions, explicit inbound application.
-  let auto=false, syncStatus='Não verificado', retryAt=0, failures=0, lastCheck=null;
-  const diagnostics=()=>({lastCheck, failures, retryAt});
+  let auto=false, syncStatus='Não verificado';
   const canonical = value => Array.isArray(value) ? value.map(canonical) : value && typeof value==='object' ? Object.fromEntries(Object.keys(value).sort().map(k=>[k,canonical(value[k])])) : value;
   function normalized(data) {
     const out={schemaVersion:'2.2'};
@@ -205,14 +204,14 @@ const GoogleDrive = (() => {
     return JSON.stringify(canonical(out));
   }
   const digest=async data=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(normalized(data)))),x=>x.toString(16).padStart(2,'0')).join('');
-  function setStatus(message,manual){if(['Dados acadêmicos em dia.','Nova versão enviada.','Versão remota aplicada.'].includes(message)){failures=0;retryAt=0;}syncStatus=message;const el=document.getElementById('driveSyncStatus');if(el)el.textContent=message;if(manual)UI.toast(message,'info');}
-  function toggleAuto(){if(!auto&&!confirm('Ativar envio automático de dados acadêmicos nesta sessão? PDFs não serão enviados. Alterações remotas exigem confirmação.'))return;auto=!auto;retryAt=0;failures=0;render();if(auto) reconcile('check',false);}
+  function setStatus(message,manual){syncStatus=message;const el=document.getElementById('driveSyncStatus');if(el)el.textContent=message;if(manual)UI.toast(message,'info');}
+  function toggleAuto(){if(!auto&&!confirm('Ativar envio automático de dados acadêmicos nesta sessão? PDFs não serão enviados. Alterações remotas exigem confirmação.'))return;auto=!auto;render();if(auto) reconcile('check',false);}
   async function reconcile(mode='check',manual=true){
     if(!connected()||!storage||storageBusy||syncBusy){if(manual)setStatus('Conecte o Drive e prepare o armazenamento.',true);return;} if(!navigator.onLine){setStatus('Sem internet. Dados locais preservados; envio automático aguardando conexão.',manual);return;}
     const session=generation,access=token,folders=storage,key='orbita-sync37:'+folders.root.id;
     const active=()=>session===generation&&connected()&&token===access&&storage===folders;
-    const api='https://www.googleapis.com/drive/v3/';syncBusy=true;lastCheck=new Date().toLocaleString();
-    async function req(url,options={}){if(!active())throw Error('Sessão encerrada.');const r=await fetch(url,{...options,headers:{Authorization:'Bearer '+access,...options.headers},cache:'no-store',signal:timeoutSignal(30000)});if(!active())throw Error('Sessão encerrada.');if(r.status===401){clear();render();throw Error('Autorização expirada. Reconecte sua conta.');}if(!r.ok){const e=Error('Transferência interrompida: HTTP '+r.status);e.retryable=r.status===408||r.status===429||r.status>=500;throw e;}return r;}
+    const api='https://www.googleapis.com/drive/v3/';syncBusy=true;
+    async function req(url,options={}){if(!active())throw Error('Sessão encerrada.');const r=await fetch(url,{...options,headers:{Authorization:'Bearer '+access,...options.headers},cache:'no-store',signal:timeoutSignal(30000)});if(!active())throw Error('Sessão encerrada.');if(r.status===401){clear();render();throw Error('Autorização expirada. Reconecte sua conta.');}if(!r.ok){const e=Error('Transferência interrompida: HTTP '+r.status);e.retryable=r.status===429||r.status>=500;throw e;}return r;}
     async function heads(){const q="trashed = false and '"+folders.data.id+"' in parents and appProperties has { key='orbitaSnapshot' and value='academic-v1' }";const params=new URLSearchParams({q,fields:'nextPageToken,files(id,name,shared,size,createdTime,appProperties)',orderBy:'createdTime desc',pageSize:'100'});const all=[];do{const r=await(await req(api+'files?'+params)).json();all.push(...(r.files||[]));if(!r.nextPageToken)break;params.set('pageToken',r.nextPageToken);}while(true);return all;}
     try{
       for(const folder of [folders.root,folders.data]){const f=await(await req(api+'files/'+encodeURIComponent(folder.id)+'?fields=shared,trashed')).json();if(f.shared!==false||f.trashed)throw Error('Pasta indisponível ou compartilhada.');}
@@ -245,21 +244,12 @@ const GoogleDrive = (() => {
       const boundary='orbita_'+crypto.randomUUID(),metadata={name:'orbita-dados-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json',mimeType:'application/json',parents:[folders.data.id],appProperties:{orbitaSnapshot:'academic-v1',orbitaParent:latest?.id||'initial'}};
       const body=new Blob(['--'+boundary+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n',JSON.stringify(metadata),'\r\n--'+boundary+'\r\nContent-Type: application/json\r\n\r\n',JSON.stringify(data),'\r\n--'+boundary+'--\r\n']);
       const f=await(await req('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,shared',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+boundary},body})).json();if(!f.id||f.shared!==false)throw Error('Envio não confirmado.');remember(f.id,hash);setStatus('Nova versão enviada.',manual);
-    }catch(e){
-      if(session!==generation)return;
-      // Keep user consent on errors. Every retry rechecks the remote head and privacy.
-      failures++;retryAt=Date.now()+Math.min(120000,5000*2**Math.min(failures-1,5));
-      const detail=e?.message||e?.name||'Erro desconhecido';
-      setStatus((!connected()?'Reconecte sua conta. ':!navigator.onLine?'Sem internet. ':'Sincronização pausada. ')+detail+' Dados locais preservados.'+(auto?' Nova verificação automática quando possível.':''),manual);
-    }finally{syncBusy=false;}
+    }catch(e){const transient=active()&&(!navigator.onLine||e instanceof TypeError||['AbortError','TimeoutError'].includes(e.name)||e.retryable);if(!transient)auto=false;setStatus(transient?'Conexão interrompida. Dados locais preservados; '+(auto?'nova tentativa automática.':'tente novamente.'):(e.message||'Sincronização interrompida.'),manual);const b=document.getElementById('driveAutoButton');if(b)b.textContent=auto?'Desativar envio automático':'Ativar envio automático';}finally{syncBusy=false;}
   }
-  const tick=()=>{if(auto&&connected()&&storage&&!syncBusy&&!storageBusy&&document.visibilityState==='visible'&&navigator.onLine&&Date.now()>=retryAt)reconcile('check',false);};
-  setInterval(tick,15000);
-  const retryVisible=()=>{retryAt=0;tick();};
+  setInterval(()=>{if(auto&&document.visibilityState==='visible')reconcile('check',false);},60000);
+  const retryVisible=()=>{if(auto&&document.visibilityState==='visible'&&navigator.onLine)reconcile('check',false);};
   window.addEventListener('online',retryVisible);
-  window.addEventListener('offline',()=>{if(auto)setStatus('Sem internet. Envio automático aguardando conexão; dados locais preservados.',false);});
   window.addEventListener('pageshow',retryVisible);
-  window.addEventListener('focus',retryVisible);
   document.addEventListener('visibilitychange',retryVisible);
-  return {diagnostics, connected, connect, disconnect, prepareStorage, sync, pdf, reconcile, toggleAuto, get auto(){return auto;}, get syncStatus(){return syncStatus;}, get syncBusy(){return syncBusy;}, get storage(){return storage;}, get storageBusy(){return storageBusy;}, get busy(){return busy;}};
+  return {connected, connect, disconnect, prepareStorage, sync, pdf, reconcile, toggleAuto, get auto(){return auto;}, get syncStatus(){return syncStatus;}, get syncBusy(){return syncBusy;}, get storage(){return storage;}, get storageBusy(){return storageBusy;}, get busy(){return busy;}};
 })();
