@@ -811,7 +811,7 @@
                   <button class="btn btn-secondary btn-sm" onclick="BiophysicsTemplate.load()">🧬 Carregar Template Biofísica UFRJ</button>
                   <button class="btn btn-danger btn-sm" onclick="BackupManager.confirmResetAll()">🗑️ Resetar Tudo</button>
                 </div>
-                <div id="integrityReportBox" style="margin-top:10px;"></div>
+                <button class="btn btn-secondary" onclick="DetachedPDFs.panel()">📁 PDFs desvinculados</button><div id="integrityReportBox" style="margin-top:10px;"></div>
               </div>
             </div>
           </div>

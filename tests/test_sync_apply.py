@@ -20,7 +20,11 @@ with sync_playwright() as p:
       assert(await DB.get('notes','remote-note'),'received');
       assert(await (await DB.get('bookBlobs','book')).blob.text()==='pdf','PDF preserved');
       local=await snapshot();remote=BackupManager.metadata(local);remote.books=[];
-      await blocked(()=>apply(remote,local),'PDF local sem cadastro');
+      await apply(remote,local);
+      assert(!(await DB.get('books','book')),'deleted book');
+      const detached=(await snapshot()).bookBlobs.find(x=>x.detached);
+      assert(detached && await detached.blob.text()==='pdf','detached preserved');
+      local=await snapshot();
       remote=BackupManager.metadata(local);remote.subjects.push({id:'new',semesterId:'bad'});
       await blocked(()=>apply(remote,local),'Novos vínculos');
       remote=BackupManager.metadata(local);await DB.put('notes',{id:'local-edit'});
@@ -30,6 +34,6 @@ with sync_playwright() as p:
       assert(await DB.get('notes','local-edit'),'guard preserved');
       remote=BackupManager.metadata(local);remote.notes.push({id:'local-edit'});
       await blocked(()=>apply(remote,local),'duplicado');
-      return 'PASS: inbound apply, legacy warning, PDF preservation, orphan rejection, new invalid link rejection, concurrent edit, editing guard, duplicate rejection';
+      return 'PASS: inbound apply, legacy warning, PDF preservation, orphan preservation, new invalid link rejection, concurrent edit, editing guard, duplicate rejection';
     }'''))
     browser.close()

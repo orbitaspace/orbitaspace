@@ -38,7 +38,7 @@
         }
         for (const n of ['notes','projects']) for (const x of data[n]) for (const id of x.bookIds || []) check(books.has(id), n + ': livro ausente em ' + x.id);
         for (const x of data.books) { for (const id of x.contentIds || []) check(data.contents.some(c=>c.id===id), 'Livro com conteúdo ausente: '+x.id); for (const id of x.topicIds || []) check(data.subjects.some(s=>(s.topics||[]).some(t=>t.id===id)), 'Livro com tópico ausente: '+x.id); }
-        for (const x of data.bookBlobs) check(books.has(x.id), 'PDF sem livro: ' + x.id);
+        for (const x of data.bookBlobs) if(x.detached!==true) check(books.has(x.id), 'PDF sem livro: ' + x.id);
         return issues;
       },
 
@@ -71,7 +71,10 @@
         const data = this.metadata(snapshot);
         zip.file('database.json', JSON.stringify(data, null, 2));
 
-        const blobs = snapshot.bookBlobs;
+        const blobs = snapshot.bookBlobs.filter(x=>!DetachedPDFs.isDetached(x));
+        const detached=snapshot.bookBlobs.filter(DetachedPDFs.isDetached);
+        zip.file('detached.json',JSON.stringify(detached.map(({blob,...x})=>x)));
+        for(const x of detached) zip.file(`detached/${x.id}.pdf`,x.blob);
         const pdfFolder = zip.folder('pdfs');
         for (const item of blobs) {
           if (item.blob) pdfFolder.file(`${item.id}.pdf`, item.blob);
@@ -135,9 +138,17 @@
             if (local) prepared.bookBlobs.push(local);
           }
         }
+        if(zipInstance){
+          const manifest=zipInstance.file('detached.json');
+          if(manifest){const rows=JSON.parse(await manifest.async('text'));if(!Array.isArray(rows))throw Error('Manifesto de PDFs desvinculados inválido.');const used=new Set([...prepared.books,...prepared.bookBlobs].map(x=>x.id));for(const x of rows){if(!x||x.detached!==true||typeof x.id!=='string'||!/^[a-zA-Z0-9_-]+$/.test(x.id)||used.has(x.id))throw Error('Registro desvinculado inválido ou duplicado.');const entry=zipInstance.file(`detached/${x.id}.pdf`);if(!entry)throw Error('ZIP incompleto: PDF desvinculado ausente.');used.add(x.id);prepared.bookBlobs.push({...x,blob:new Blob([await entry.async('blob')],{type:'application/pdf'})});}}
+        }else{
+          prepared.bookBlobs.push(...DetachedPDFs.partition(current,prepared.books).filter(DetachedPDFs.isDetached));
+        }
+        const localIds=new Set(prepared.bookBlobs.filter(x=>!DetachedPDFs.isDetached(x)).map(x=>x.id));
+        prepared.books=prepared.books.map(b=>({...b,hasBinary:localIds.has(b.id),fileSize:prepared.bookBlobs.find(x=>x.id===b.id&&!DetachedPDFs.isDetached(x))?.blob.size||0}));
         const issues = this.inspect(prepared);
         const warning = issues.length ? '\nAvisos: ' + issues.length + '\n' + issues.slice(0,8).join('\n') : '';
-        if (!confirm('Restaurar backup e substituir todos os dados atuais? Guarde antes um ZIP completo. ' + (zipInstance ? '' : 'JSON não inclui PDFs; apenas PDFs locais com IDs correspondentes serão mantidos. ') + warning)) return false;
+        if (!confirm('Restaurar backup e substituir todos os dados atuais? Guarde antes um ZIP completo. ' + (zipInstance ? '' : 'JSON não inclui PDFs; PDFs locais sem cadastro correspondente serão preservados como desvinculados. ') + warning)) return false;
         await DB.replaceAll(prepared);
         await State.reloadAll();
         App.renderCurrentView();

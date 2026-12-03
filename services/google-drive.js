@@ -226,17 +226,16 @@ const GoogleDrive = (() => {
             guard();
             if(normalized(current)!==expected)throw Error('Dados acadêmicos locais mudaram durante a aplicação.');
             const ids=new Set(remote.books.map(b=>b.id));
-            const orphan=current.bookBlobs.filter(b=>!ids.has(b.id));
-            if(orphan.length)throw Error('PDF local sem cadastro na versão remota: '+orphan.map(b=>b.id).join(', ')+'. Nenhum PDF excluído. Exporte backup ZIP e use Remover PDF local na biblioteca se desejar aceitar a exclusão remota.');
-            const blobs=new Map(current.bookBlobs.map(b=>[b.id,b]));
-            const prepared={...remote,bookBlobs:current.bookBlobs,books:remote.books.map(b=>({...b,hasBinary:blobs.has(b.id),fileSize:blobs.get(b.id)?.blob?.size||0}))};
+            const preserved=DetachedPDFs.partition(current,remote.books);
+            const blobs=new Map(preserved.filter(b=>!DetachedPDFs.isDetached(b)).map(b=>[b.id,b]));
+            const prepared={...remote,bookBlobs:preserved,books:remote.books.map(b=>({...b,hasBinary:blobs.has(b.id),fileSize:blobs.get(b.id)?.blob?.size||0}))};
             // Missing binaries on this device are expected; compare academic links only.
             const academicIssues=data=>BackupManager.inspect({...data,books:data.books.map(b=>({...b,hasBinary:false})),bookBlobs:[]});
             const existing=new Set(academicIssues(current));
             warnings=academicIssues(prepared);
             const introduced=warnings.filter(w=>!existing.has(w));
             if(introduced.length)throw Error('Novos vínculos acadêmicos inválidos: '+introduced.slice(0,3).join('; '));
-            for(const n of DB.STORES.filter(n=>n!=='bookBlobs')){
+            for(const n of DB.STORES){
               const st=tx.objectStore(n);st.clear();for(const item of prepared[n])st.put(item);
             }
           }catch(e){stop(e);}
@@ -276,7 +275,7 @@ const GoogleDrive = (() => {
         if(mode!=='pull'&&!automatic)return setStatus('Nova versão remota disponível. Use Aplicar versão remota.',manual);
         const editing=()=>document.getElementById('genericModal')?.classList.contains('active')||BackupManager.restoring||document.activeElement?.matches('input, textarea, select, [contenteditable=true]');
         if(automatic&&editing())return setStatus('Versão remota disponível. Aguardando finalizar a edição.',false);
-        if(!automatic&&!confirm('Aplicar versão remota? Guarde um ZIP antes. PDFs locais serão preservados; a operação será bloqueada se houver PDFs sem cadastro.'))return;
+        if(!automatic&&!confirm('Aplicar versão remota? Guarde um ZIP antes. PDFs locais serão preservados; PDFs sem cadastro serão preservados na área de arquivos desvinculados.'))return;
         const rechecked=await heads();if(rechecked[0]?.id!==latest.id)throw Error('Drive mudou durante a operação. Tente novamente.');
         const expected=normalized(local), ids=new Set(remote.books.map(b=>b.id));
         if(!active())throw Error('Sessão encerrada.');
