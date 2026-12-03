@@ -57,7 +57,7 @@
 
         if (typeof pdfjsLib !== 'undefined') {
           try {
-            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+            pdfjsLib.GlobalWorkerOptions.workerSrc = (typeof OrbitaPWA !== 'undefined' && OrbitaPWA.offlineReady) ? new URL('assets/vendor/pdf.worker.offline.js',document.baseURI).href : 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
             const arrayBuffer = await blobRecord.blob.arrayBuffer();
             this.pdfDoc = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
             document.getElementById('pdfTotalPages').textContent = this.pdfDoc.numPages;

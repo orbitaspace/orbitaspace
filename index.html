@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Órbita Space 3.0 — Fase 04.1</title>
+  <title>Órbita Space 3.0 — Fase 04.2</title>
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/orbita-32.png" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="assets/icons/orbita-180.png" />
@@ -14,9 +14,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <!-- JSZip para Backup Completo ZIP (dados + PDFs binários) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+  <script src="assets/vendor/jszip.min.js" defer></script>
   <!-- PDF.js para renderização avançada de PDF com fallback nativo iframe -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" defer></script>
   <link rel="stylesheet" href="styles/main.css" />
 </head>
 <body>
@@ -101,9 +101,10 @@
         </button>
       </nav>
 
+      <button class="nav-item" id="offlineStatus" type="button" style="margin:4px 12px;flex-shrink:0;white-space:normal" onclick="OrbitaPWA.offlineInfo()" aria-live="polite">Offline: verificando…</button>
       <button class="nav-item" id="pwaInstallButton" type="button" style="margin:8px 12px;flex-shrink:0" onclick="OrbitaPWA.install()">Instalar aplicativo</button>
       <div class="sidebar-footer">
-        <span>Órbita Space 3.0 • 04.1</span>
+        <span>Órbita Space 3.0 • 04.2</span>
         <span style="color:var(--success);font-weight:600;">● 100% Privado</span>
       </div>
     </aside>
@@ -176,6 +177,6 @@
 <script src="services/integrity.js?v=0378"></script>
 <script src="services/detached-pdfs.js?v=0379"></script>
 <script src="core/app.js"></script>
-<script src="core/pwa.js?v=041"></script>
+<script src="core/pwa.js?v=042"></script>
 </body>
 </html>
