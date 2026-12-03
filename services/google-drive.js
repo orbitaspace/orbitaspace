@@ -167,43 +167,7 @@ const GoogleDrive = (() => {
       if(mode==='send') {
         const local=await DB.get('bookBlobs',id);
         if(!await valid(local?.blob)) throw new Error('PDF local ausente, inválido ou acima de 100 MB.');
-        // Compare and apply inside a single IndexedDB write transaction; no async gaps.
-  function applyAcademicRemote(remote, expected, guard=()=>{}) {
-    BackupManager.validate(remote);
-    return new Promise((resolve,reject)=>{
-      const tx=DB.db.transaction(DB.STORES,'readwrite'), current={};
-      let pending=DB.STORES.length, reason=null, warnings=[];
-      tx.oncomplete=()=>resolve(warnings);
-      tx.onabort=()=>reject(reason||tx.error||Error('Transação IndexedDB cancelada.'));
-      const stop=e=>{reason=e;tx.abort();};
-      for(const name of DB.STORES){
-        const r=tx.objectStore(name).getAll();
-        r.onsuccess=()=>{
-          current[name]=r.result;
-          if(--pending)return;
-          try {
-            guard();
-            if(normalized(current)!==expected)throw Error('Dados acadêmicos locais mudaram durante a aplicação.');
-            const ids=new Set(remote.books.map(b=>b.id));
-            const orphan=current.bookBlobs.filter(b=>!ids.has(b.id));
-            if(orphan.length)throw Error('PDF local sem cadastro na versão remota: '+orphan.map(b=>b.id).join(', ')+'. Nenhum PDF excluído.');
-            const blobs=new Map(current.bookBlobs.map(b=>[b.id,b]));
-            const prepared={...remote,bookBlobs:current.bookBlobs,books:remote.books.map(b=>({...b,hasBinary:blobs.has(b.id),fileSize:blobs.get(b.id)?.blob?.size||0}))};
-            // Missing binaries on this device are expected; compare academic links only.
-            const academicIssues=data=>BackupManager.inspect({...data,books:data.books.map(b=>({...b,hasBinary:false})),bookBlobs:[]});
-            const existing=new Set(academicIssues(current));
-            warnings=academicIssues(prepared);
-            const introduced=warnings.filter(w=>!existing.has(w));
-            if(introduced.length)throw Error('Novos vínculos acadêmicos inválidos: '+introduced.slice(0,3).join('; '));
-            for(const n of DB.STORES.filter(n=>n!=='bookBlobs')){
-              const st=tx.objectStore(n);st.clear();for(const item of prepared[n])st.put(item);
-            }
-          }catch(e){stop(e);}
-        };
-      }
-    });
-  }
-  const digest=await hash(local.blob);
+        const digest=await hash(local.blob);
         if(files.some(f=>f.shared===false && f.appProperties?.sha256===digest && Number(f.size)===local.blob.size)) return UI.toast('Esta versão do PDF já está no Drive.','info');
         if(!confirm('Enviar PDF de '+book.title+' ao Drive?')) return;
         const boundary='orbita_'+crypto.randomUUID();
@@ -243,6 +207,42 @@ const GoogleDrive = (() => {
     const out={schemaVersion:'2.2'};
     for(const name of DB.STORES.filter(n=>n!=='bookBlobs')) out[name]=data[name].map(x=>{const y={...x}; if(name==='meta') delete y.gDriveSyncEnabled; if(name==='books'){delete y.hasBinary;delete y.fileSize;} return y;}).sort((a,b)=>a.id.localeCompare(b.id));
     return JSON.stringify(canonical(out));
+  }
+  // Compare and apply inside a single IndexedDB write transaction; no async gaps.
+  function applyAcademicRemote(remote, expected, guard=()=>{}) {
+    BackupManager.validate(remote);
+    return new Promise((resolve,reject)=>{
+      const tx=DB.db.transaction(DB.STORES,'readwrite'), current={};
+      let pending=DB.STORES.length, reason=null, warnings=[];
+      tx.oncomplete=()=>resolve(warnings);
+      tx.onabort=()=>reject(reason||tx.error||Error('Transação IndexedDB cancelada.'));
+      const stop=e=>{reason=e;tx.abort();};
+      for(const name of DB.STORES){
+        const r=tx.objectStore(name).getAll();
+        r.onsuccess=()=>{
+          current[name]=r.result;
+          if(--pending)return;
+          try {
+            guard();
+            if(normalized(current)!==expected)throw Error('Dados acadêmicos locais mudaram durante a aplicação.');
+            const ids=new Set(remote.books.map(b=>b.id));
+            const orphan=current.bookBlobs.filter(b=>!ids.has(b.id));
+            if(orphan.length)throw Error('PDF local sem cadastro na versão remota: '+orphan.map(b=>b.id).join(', ')+'. Nenhum PDF excluído.');
+            const blobs=new Map(current.bookBlobs.map(b=>[b.id,b]));
+            const prepared={...remote,bookBlobs:current.bookBlobs,books:remote.books.map(b=>({...b,hasBinary:blobs.has(b.id),fileSize:blobs.get(b.id)?.blob?.size||0}))};
+            // Missing binaries on this device are expected; compare academic links only.
+            const academicIssues=data=>BackupManager.inspect({...data,books:data.books.map(b=>({...b,hasBinary:false})),bookBlobs:[]});
+            const existing=new Set(academicIssues(current));
+            warnings=academicIssues(prepared);
+            const introduced=warnings.filter(w=>!existing.has(w));
+            if(introduced.length)throw Error('Novos vínculos acadêmicos inválidos: '+introduced.slice(0,3).join('; '));
+            for(const n of DB.STORES.filter(n=>n!=='bookBlobs')){
+              const st=tx.objectStore(n);st.clear();for(const item of prepared[n])st.put(item);
+            }
+          }catch(e){stop(e);}
+        };
+      }
+    });
   }
   const digest=async data=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(normalized(data)))),x=>x.toString(16).padStart(2,'0')).join('');
   function setStatus(message,manual){if(['Dados acadêmicos em dia.','Nova versão enviada.'].includes(message)||message.startsWith('Versão remota aplicada.')){failures=0;retryAt=0;}syncStatus=message;const el=document.getElementById('driveSyncStatus');if(el)el.textContent=message;if(manual)UI.toast(message,'info');}

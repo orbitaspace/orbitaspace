@@ -1,0 +1,18 @@
+Órbita Space 3.0 — Fase 03.5
+Atualize os arquivos na raiz do GitHub. Exporte um ZIP antes. Conecte o Google, prepare armazenamento, envie uma cópia acadêmica e baixe a última cópia em outro dispositivo. O download não modifica o banco. Para aplicar, use a restauração JSON existente, que substitui registros e mantém somente PDFs locais com IDs correspondentes. Teste com dados fictícios. Cada envio cria um arquivo novo; não há mesclagem, sincronização automática ou envio de PDFs. Não envie backups pessoais ao GitHub.
+
+Fase 03.6: PDF individual via Google Drive. Faça backup ZIP antes de atualizar. Restaure primeiro os metadados acadêmicos no destino. Selecione o livro nas configurações e envie ou recupere o PDF. Limite 100 MB; sem sobrescrita local ou exclusão remota.
+
+FASE 03.7 — sincronização acadêmica conservadora
+Faça ZIP antes de testar. Sincronizar agora estabelece uma base quando os dados coincidem ou o Drive está vazio. Se houver diferenças sem base, compare e restaure manualmente após backup. Envio automático opcional por sessão, página visível, a cada minuto. Aplicar versão remota exige confirmação e bloqueia PDFs órfãos. Conflitos bloqueiam, não mesclam. PDFs continuam individuais. Não há sincronização com página fechada. Não há garantia de exclusão mútua entre dispositivos; versões concorrentes são preservadas. Teste real OAuth pendente.
+Fase 03.7.1: retentativa após falha transitória, retorno à página e compatibilidade de timeout; painel visível com pré-requisitos. Testar em dispositivos reais. Não altera o banco.
+
+Fase 03.7.2: erros não desativam a preferência automática durante a sessão válida; retentativas progressivas e eventos de retorno. Conflitos continuam bloqueando envios. Autorização expirada ou desconexão encerra a sessão. Sem fila persistente, sem execução em segundo plano garantida. Testar em dispositivos reais.
+
+Fase 03.7.3: preferência automática guardada em sessionStorage por aba e pasta raiz. Expiração pausa sem apagar preferência; desconexão explícita desativa. Após recarregar, reconectar e preparar a mesma pasta. Outra pasta exige novo consentimento. Nenhum token persistido. Testar no tablet.
+
+Fase 03.7.4: sincronização acadêmica bidirecional opcional. Ative novamente em cada aba para consentir com recebimento automático. Base comum obrigatória; primeira conexão divergente exige comparação e restauração manual. Recebimento automático aguarda edição aberta e verifica dados locais na transação; PDFs locais órfãos bloqueiam aplicação. Sem mesclagem, sem garantia de exclusão mútua entre dispositivos, sem sincronização com página fechada. Teste com dados fictícios e backup ZIP.
+
+Fase 03.7.5: aplicação remota atômica com diagnóstico específico. Vínculos acadêmicos inválidos preexistentes não bloqueiam uma atualização que não introduza novos avisos; novos vínculos inválidos bloqueiam. PDFs locais sem cadastro remoto continuam bloqueando a aplicação, sem exclusão. Preferência de consentimento 03.7.4 mantida. Testes locais em Chromium não substituem testes reais com Google Drive.
+
+Fase 03.7.6: corrige escopo de applyAcademicRemote, que impedia inicialização do GoogleDrive. Sem alteração de esquema.
