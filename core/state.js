@@ -54,9 +54,8 @@
         UI.syncHeaderAndBadges();
       },
 
-      getFilteredSubjects() {
-        if (this.activeSemesterId === 'ALL') return this.subjects;
-        return this.subjects.filter(s => s.semesterId === this.activeSemesterId);
+      getFilteredSubjects(includeArchived=false) {
+        return this.subjects.filter(s=>(includeArchived||!s.archived)&&(this.activeSemesterId==='ALL'||s.semesterId===this.activeSemesterId));
       },
 
       getSubjectById(id) {

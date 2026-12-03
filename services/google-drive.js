@@ -109,7 +109,7 @@ const GoogleDrive = (() => {
       if (mode === 'send') {
         if (!confirm('Enviar uma nova cópia dos dados acadêmicos ao Drive? PDFs não serão enviados.')) return;
         const data = await BackupManager.buildMetadataPayload();
-        BackupManager.validate(data);
+        BackupManager.validate(data); Integrity.assertUpload(data);
         for (const m of data.meta) delete m.gDriveSyncEnabled;
         const boundary = 'orbita_'+crypto.randomUUID();
         const metadata = {name:'orbita-dados-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json',mimeType:'application/json',parents:[parent],appProperties:{orbitaSnapshot:'academic-v1'}};
@@ -227,7 +227,7 @@ const GoogleDrive = (() => {
             if(normalized(current)!==expected)throw Error('Dados acadêmicos locais mudaram durante a aplicação.');
             const ids=new Set(remote.books.map(b=>b.id));
             const orphan=current.bookBlobs.filter(b=>!ids.has(b.id));
-            if(orphan.length)throw Error('PDF local sem cadastro na versão remota: '+orphan.map(b=>b.id).join(', ')+'. Nenhum PDF excluído.');
+            if(orphan.length)throw Error('PDF local sem cadastro na versão remota: '+orphan.map(b=>b.id).join(', ')+'. Nenhum PDF excluído. Exporte backup ZIP e use Remover PDF local na biblioteca se desejar aceitar a exclusão remota.');
             const blobs=new Map(current.bookBlobs.map(b=>[b.id,b]));
             const prepared={...remote,bookBlobs:current.bookBlobs,books:remote.books.map(b=>({...b,hasBinary:blobs.has(b.id),fileSize:blobs.get(b.id)?.blob?.size||0}))};
             // Missing binaries on this device are expected; compare academic links only.
@@ -292,7 +292,7 @@ const GoogleDrive = (() => {
       if(!latest&&base&&base.id)throw Error('Histórico remoto ausente. Envio automático bloqueado.');
       if(!manual&&(!auto||autoRoot!==folders.root.id))return;
       if(manual&&!confirm('Enviar nova versão acadêmica ao Drive?'))return;
-      const data=BackupManager.metadata(local);BackupManager.validate(data);for(const m of data.meta)delete m.gDriveSyncEnabled;
+      const data=BackupManager.metadata(local);BackupManager.validate(data);Integrity.assertUpload(data);for(const m of data.meta)delete m.gDriveSyncEnabled;
       if(new Blob([JSON.stringify(data)]).size>20*1024*1024)throw Error('Cópia acima de 20 MB.');
       const again=await heads();if((again[0]?.id||null)!==(latest?.id||null))throw Error('Drive mudou durante a operação. Tente novamente.');
       const boundary='orbita_'+crypto.randomUUID(),metadata={name:'orbita-dados-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json',mimeType:'application/json',parents:[folders.data.id],appProperties:{orbitaSnapshot:'academic-v1',orbitaParent:latest?.id||'initial'}};

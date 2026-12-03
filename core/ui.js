@@ -67,7 +67,7 @@
         if (State.books.length === 0) {
           return `<div style="font-size:0.8rem;color:var(--text-muted);padding:8px;">Nenhum livro na Biblioteca.</div>`;
         }
-        return `<div class="multi-book-selector">` + State.books.map(b => {
+        return `<div class="multi-book-selector">` + State.books.filter(b=>!b.archived||selectedIds.includes(b.id)).map(b => {
           const checked = selectedIds.includes(b.id) ? 'checked' : '';
           return `
             <label class="book-check-item">

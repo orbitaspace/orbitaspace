@@ -36,6 +36,8 @@
           for (const id of Array.isArray(x.semesterIds) ? x.semesterIds : x.semesterId ? [x.semesterId] : []) check(sem.has(id), 'Livro com semestre ausente: ' + x.id);
           for (const id of Array.isArray(x.subjectIds) ? x.subjectIds : x.subjectId ? [x.subjectId] : []) check(sub.has(id), 'Livro com disciplina ausente: ' + x.id);
         }
+        for (const n of ['notes','projects']) for (const x of data[n]) for (const id of x.bookIds || []) check(books.has(id), n + ': livro ausente em ' + x.id);
+        for (const x of data.books) { for (const id of x.contentIds || []) check(data.contents.some(c=>c.id===id), 'Livro com conteúdo ausente: '+x.id); for (const id of x.topicIds || []) check(data.subjects.some(s=>(s.topics||[]).some(t=>t.id===id)), 'Livro com tópico ausente: '+x.id); }
         for (const x of data.bookBlobs) check(books.has(x.id), 'PDF sem livro: ' + x.id);
         return issues;
       },

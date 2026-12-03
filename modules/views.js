@@ -146,7 +146,7 @@
                 <h2 class="card-title">📖 Continuar Leitura</h2>
                 <button class="btn btn-secondary btn-sm" onclick="App.navigate('library')">Biblioteca</button>
               </div>
-              ${State.books.length === 0 ? `<div class="empty-state" style="padding:24px;"><p>Nenhum livro importado.</p></div>` : State.books.slice(0, 4).map(b => {
+              ${State.books.length === 0 ? `<div class="empty-state" style="padding:24px;"><p>Nenhum livro importado.</p></div>` : State.books.filter(b=>!b.archived).slice(0, 4).map(b => {
                 const pct = b.totalPages ? Math.min(100, Math.round((b.currentPage / b.totalPages) * 100)) : 0;
                 return `
                   <div style="padding:12px 0;border-bottom:1px solid var(--border-color);display:flex;justify-content:space-between;align-items:center;gap:12px;">
@@ -186,7 +186,7 @@
       },
 
       curriculum() {
-        const subjects = State.getFilteredSubjects();
+        const subjects = State.getFilteredSubjects(true);
         const days = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
 
         return `
@@ -232,7 +232,7 @@
             <div class="card-header"><h3 class="card-title">🕒 Grade Horária Semanal</h3></div>
             <div class="schedule-grid">
               ${days.map(day => {
-                const daySubs = subjects.filter(s => s.day === day);
+                const daySubs = subjects.filter(s => !s.archived && s.day === day);
                 return `
                   <div class="schedule-day-col">
                     <div class="schedule-day-title">${day}</div>
@@ -266,7 +266,7 @@
                           <span class="badge" style="background:${sub.color}22;color:${sub.color};">${Utils.escapeHTML(sub.code)}</span>
                           <span style="font-size:0.75rem;color:var(--text-muted);">${sub.credits || 0} créditos</span>
                         </div>
-                        <h4 style="font-size:0.98rem;margin:8px 0 4px;">${Utils.escapeHTML(sub.name)}</h4>
+                        <h4 style="font-size:0.98rem;margin:8px 0 4px;">${Utils.escapeHTML(sub.name)}${sub.archived?' (Arquivada)':''}</h4>
                         <div style="font-size:0.78rem;color:var(--text-secondary);margin-bottom:10px;">${Utils.escapeHTML(sem?.name || '')} • ${Utils.escapeHTML(sub.day || '')} ${Utils.escapeHTML(sub.time || '')}</div>
 
                         <div style="background:var(--bg-surface);border:1px solid var(--border-color);border-radius:8px;padding:10px;">
@@ -291,7 +291,7 @@
                       </div>
                       <div style="display:flex;gap:8px;flex-wrap:wrap;">
                         <button class="btn btn-secondary btn-sm" onclick="Actions.openSubjectModal('${sub.id}')">Editar</button>
-                        <button class="btn btn-danger btn-sm" onclick="Actions.deleteSubject('${sub.id}')">Excluir</button>
+                        <button class="btn btn-danger btn-sm" onclick="Actions.deleteSubject('${sub.id}')">Excluir</button><button class="btn btn-secondary btn-sm" onclick="Integrity.archive('subjects','${sub.id}')">${sub.archived?'Reativar':'Arquivar'}</button>
                       </div>
                     </div>
                   `;
@@ -381,7 +381,7 @@
 
           ${State.books.length === 0 ? `<div class="empty-state"><h3>Sua Biblioteca está vazia</h3><p>Importe arquivos PDF para ler offline e vincular às suas disciplinas.</p></div>` : `
             <div class="grid-3">
-              ${State.books.map(b => {
+              ${State.books.slice().sort((a,b)=>Number(!!a.archived)-Number(!!b.archived)).map(b => {
                 const pct = b.totalPages ? Math.min(100, Math.round(((b.currentPage || 1) / b.totalPages) * 100)) : 0;
                 const linkedSubjects = (b.subjectIds || []).map(id => State.getSubjectById(id)).filter(Boolean);
 
@@ -392,7 +392,7 @@
                         <span class="badge ${b.hasBinary ? 'badge-success' : 'badge-warning'}">${b.hasBinary ? 'PDF Offline Pronto' : 'Referência'}</span>
                       </div>
 
-                      <h3 style="font-size:0.98rem;margin-bottom:4px;">${Utils.escapeHTML(b.title)}</h3>
+                      <h3 style="font-size:0.98rem;margin-bottom:4px;">${Utils.escapeHTML(b.title)}${b.archived?' (Arquivado)':''}</h3>
                       <div style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:10px;">${Utils.escapeHTML(b.author || 'Autor N/D')}</div>
 
                       <div style="background:var(--bg-surface-2);border:1px solid var(--border-color);border-radius:8px;padding:9px;margin-bottom:12px;font-size:0.76rem;">
@@ -412,7 +412,7 @@
                     <div style="display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--border-color);padding-top:10px;">
                       <button class="btn btn-primary btn-sm" onclick="PDFReader.openBook('${b.id}')">📖 Ler Agora</button>
                       <button class="btn btn-secondary btn-sm" onclick="Actions.openBookModal('${b.id}')">Editar</button>
-                      <button class="btn btn-danger btn-sm" onclick="Actions.deleteBook('${b.id}')">Excluir</button>
+                      <button class="btn btn-danger btn-sm" onclick="Actions.deleteBook('${b.id}')">Excluir</button><button class="btn btn-secondary btn-sm" onclick="Integrity.removePDF('${b.id}')">Remover PDF local</button><button class="btn btn-secondary btn-sm" onclick="Integrity.archive('books','${b.id}')">${b.archived?'Reativar':'Arquivar'}</button>
                     </div>
                   </div>
                 `;
@@ -725,7 +725,7 @@
             <!-- Painel de Privacidade & Sincronização Google Drive -->
             <div class="card" style="display:flex;flex-direction:column;gap:16px;">
               <div>
-                <h3 class="card-title" style="margin-bottom:6px;">🔒 Privacidade & Sincronização com Google Drive</h3>
+                <h3 class="card-title" style="margin-bottom:6px;">🔒 Privacidade & Sincronização com Google Drive</h3><button class="btn btn-secondary" onclick="Integrity.panel()">Verificar integridade acadêmica</button>
                 <p style="font-size:0.84rem;color:var(--text-secondary);">
                   Na <strong>órbita</strong>, seus dados acadêmicos e PDFs ficam 100% isolados no banco de dados local (<strong>IndexedDB</strong>) do seu navegador. Nenhum dado pessoal é enviado para servidores públicos.
                 </p>

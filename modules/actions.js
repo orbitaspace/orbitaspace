@@ -76,12 +76,7 @@
         UI.toast('Semestre salvo!', 'success');
       },
 
-      async deleteSemester(id) {
-        await DB.delete('semesters', id);
-        await State.reloadAll();
-        App.renderCurrentView();
-        UI.toast('Semestre removido.', 'info');
-      },
+      async deleteSemester(id) { return Integrity.remove('semesters', id); },
 
       openSubjectModal(id = null) {
         if (State.semesters.length === 0) {
@@ -159,6 +154,7 @@
           return match ? { ...match, title: line } : { id: Utils.uuid(), title: line, completed: false };
         });
 
+        if (existing && State.contents.some(c=>c.subjectId===id && c.topicId && !mergedTopics.some(t=>t.id===c.topicId))) return UI.toast('Remova tópicos vinculados pelo botão de exclusão segura.', 'warning');
         await DB.put('subjects', {
           id: id || Utils.uuid(),
           semesterId: document.getElementById('subSem').value,
@@ -169,6 +165,7 @@
           day: document.getElementById('subDay').value,
           time: document.getElementById('subTime').value.trim(),
           room: document.getElementById('subRoom').value.trim(),
+          archived: existing?.archived || false,
           topics: mergedTopics
         });
         UI.closeModal();
@@ -218,22 +215,9 @@
         App.renderCurrentView();
       },
 
-      async deleteSubjectTopic(subjectId, topicId) {
-        const sub = State.getSubjectById(subjectId);
-        if (!sub) return;
-        const topics = (sub.topics || []).filter(t => t.id !== topicId);
-        await DB.put('subjects', { ...sub, topics });
-        await State.reloadAll();
-        App.renderCurrentView();
-        UI.toast('Tópico removido.', 'info');
-      },
+      async deleteSubjectTopic(subjectId, topicId) { return Integrity.remove('subjects', subjectId, topicId); },
 
-      async deleteSubject(id) {
-        await DB.delete('subjects', id);
-        await State.reloadAll();
-        App.renderCurrentView();
-        UI.toast('Disciplina excluída.', 'info');
-      },
+      async deleteSubject(id) { return Integrity.remove('subjects', id); },
 
       buildTopicOptionsHTML(subjectId, selectedTopicId = '') {
         const sub = State.getSubjectById(subjectId);
@@ -354,12 +338,7 @@
         UI.toast(`Revisão registrada! Próxima em ${daysToAdd} dias.`, 'success');
       },
 
-      async deleteContent(id) {
-        await DB.delete('contents', id);
-        await State.reloadAll();
-        App.renderCurrentView();
-        UI.toast('Conteúdo removido.', 'info');
-      },
+      async deleteContent(id) { return Integrity.remove('contents', id); },
 
       openBookModal(id = null) {
         const book = id ? State.books.find(b => b.id === id) : null;
@@ -438,6 +417,7 @@
           totalPages: parseInt(document.getElementById('bkTotPage').value, 10) || 100,
           hasBinary,
           fileSize,
+          archived: existing?.archived || false,
           bookmarks: existing?.bookmarks || [],
           updatedAt: new Date().toISOString()
         });
@@ -448,13 +428,7 @@
         UI.toast('Livro salvo!', 'success');
       },
 
-      async deleteBook(id) {
-        await DB.delete('books', id);
-        await DB.delete('bookBlobs', id);
-        await State.reloadAll();
-        App.renderCurrentView();
-        UI.toast('Livro removido.', 'info');
-      },
+      async deleteBook(id) { return Integrity.remove('books', id); },
 
       openNoteModal(id = null) {
         const note = id ? State.notes.find(n => n.id === id) : null;
