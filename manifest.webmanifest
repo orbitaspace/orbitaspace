@@ -1,0 +1,32 @@
+{
+  "id": "./",
+  "name": "Órbita Space",
+  "short_name": "Órbita Space",
+  "description": "Organização e aprendizagem acadêmica pessoal",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#08091b",
+  "theme_color": "#08091b",
+  "icons": [
+    {
+      "src": "assets/icons/orbita-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/orbita-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/orbita-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

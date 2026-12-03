@@ -24,3 +24,9 @@ Fase 03.7.8: recuperação visual individual ou em grupo por vínculo ausente, s
 FASE 03.7.9 — PDFs desvinculados
 Exclusões remotas sem conflito preservam PDFs locais em Privacidade, G. Drive & Backup > PDFs desvinculados. Arquivos continuam locais; nenhum envio automático. É possível abrir, exportar, associar a livro sem PDF ou excluir mediante confirmação. O ZIP inclui detached.json e detached/*.pdf; JSON não inclui binários e preserva os locais desvinculados. Use esta versão ou posterior para restaurar ZIPs com arquivos desvinculados. Não restaure em versões antigas. A versão do banco e o esquema acadêmico permanecem 2.2. Associação de tópicos adiada para Fase 06.
 Testes: node tests/test_detached.cjs; node tests/test_integrity.cjs; node tests/test_recovery.cjs. Teste de navegador tests/test_sync_apply.py atualizado; execução bloqueada pelo ambiente (ERR_BLOCKED_BY_ADMINISTRATOR).
+
+FASE 04.1 — Fundação PWA
+Ícone escolhido pelo usuário, manifesto e instalação via menu lateral.
+Service Worker inicial sem cache e sem interceptação de rede. Offline após fechar fica para 04.2.
+Não limpe dados do site. Faça backup ZIP antes de instalar. No iOS o aplicativo instalado pode ter armazenamento separado; confira antes de sincronizar e restaure backup se necessário. Não conecte dados divergentes automaticamente.
+Publicação: copie o conteúdo do ZIP para a raiz do clone existente, commit e push pelo GitHub Desktop. Aguarde Actions e atualize a página.
