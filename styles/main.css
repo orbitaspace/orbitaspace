@@ -1007,3 +1007,23 @@
 @media (prefers-reduced-motion: reduce) {
   .sidebar, .drawer-backdrop, .modal-box, .toast { animation: none; transition: none; }
 }
+
+/* 04.4.1.1 — Tabelas legíveis e prazos em cards no celular. */
+.table-responsive { min-width: 0; overflow-x: auto; }
+.table-responsive table { min-width: 420px; overflow-wrap: normal; word-break: normal; }
+.table-responsive th { white-space: nowrap; overflow-wrap: normal; word-break: normal; }
+.table-responsive td { overflow-wrap: break-word; word-break: normal; }
+.deadline-table table { min-width: 720px; }
+.deadline-cards { display: none; }
+@media (max-width: 600px) {
+  .deadline-table { display: none; }
+  .deadline-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; list-style: none; margin: 0; padding: 0; }
+  .deadline-card { min-width: 0; padding: 12px; border: 1px solid var(--border-color); border-radius: var(--radius-sm); background: var(--bg-surface-2); display: grid; gap: 8px; }
+  .deadline-card.deadline-overdue { background: var(--danger-soft); }
+  .deadline-card-tags, .deadline-card-footer { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; justify-content: space-between; }
+  .deadline-card-tags .badge { max-width: 100%; overflow-wrap: anywhere; }
+  .deadline-card-title { min-width: 0; overflow-wrap: anywhere; }
+  .deadline-card-subject, .deadline-card-footer { font-size: 0.82rem; color: var(--text-secondary); }
+  .deadline-card-footer > span { min-width: 0; flex: 1 1 120px; }
+  .deadline-card-footer .btn { min-height: 44px; }
+}

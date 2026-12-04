@@ -118,8 +118,8 @@
                 <p>Nenhuma entrega ou prova pendente com prazo cadastrado! 🎉</p>
               </div>
             ` : `
-              <div class="table-responsive">
-                <table>
+              <div class="table-responsive deadline-table" tabindex="0" role="region" aria-label="Tabela de prazos">
+                <table aria-label="Prazos acadêmicos">
                   <thead>
                     <tr><th>Tipo</th><th>Disciplina</th><th>Título</th><th>Data Limite</th><th>Status</th><th>Ação</th></tr>
                   </thead>
@@ -137,6 +137,22 @@
                   </tbody>
                 </table>
               </div>
+              <ul class="deadline-cards" aria-label="Prazos acadêmicos">
+                ${deadlineItems.map(item => `
+                  <li class="deadline-card${item.info.isOverdue ? ' deadline-overdue' : ''}">
+                    <div class="deadline-card-tags">
+                      <span class="badge badge-neutral">${Utils.escapeHTML(item.category)}</span>
+                      <span class="badge ${item.info.badgeClass}">${item.info.isOverdue ? '🚨 ' : '⏳ '}${Utils.escapeHTML(item.info.label)}</span>
+                    </div>
+                    <strong class="deadline-card-title">${Utils.escapeHTML(item.title)}</strong>
+                    <div class="deadline-card-subject">Disciplina: ${Utils.escapeHTML(item.subject?.code || 'Geral')}</div>
+                    <div class="deadline-card-footer">
+                      <span>Data limite: <strong>${Utils.escapeHTML(Utils.formatDate(item.dueDate))}</strong></span>
+                      <button class="btn btn-secondary btn-sm" onclick="App.navigate('${item.navTarget}')">Abrir</button>
+                    </div>
+                  </li>
+                `).join('')}
+              </ul>
             `}
           </div>
 
