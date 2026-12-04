@@ -501,7 +501,7 @@
 
     .grid-kpi {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
       gap: 16px;
       margin-bottom: 24px;
     }
@@ -539,13 +539,13 @@
 
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
       gap: 20px;
     }
 
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
       gap: 18px;
     }
 
@@ -623,7 +623,7 @@
     /* Forms */
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
       gap: 14px;
     }
 
@@ -843,7 +843,7 @@
        ========================================================================== */
     .kanban-board {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
       gap: 16px;
       align-items: start;
     }
@@ -961,3 +961,49 @@
       margin-top: 8px;
     }
   
+/* 04.4.1 — Fundação responsiva. Breakpoints existentes: 960 / 600 px. */
+:root { --space-page: 24px; --space-card: 20px; }
+.app-shell { min-height: 100dvh; }
+.content-container { min-width: 0; padding: var(--space-page); }
+.card { min-width: 0; padding: var(--space-card); overflow-wrap: anywhere; }
+.grid-kpi > *, .grid-2 > *, .grid-3 > *, .form-grid > *, .kanban-board > * { min-width: 0; }
+.page-title-group, .topbar-actions, .form-group, .modal-body { min-width: 0; }
+.nav-scroll, .modal-body { min-height: 0; }
+.sidebar { max-width: 100%; }
+.sidebar-header, .sidebar-footer, .sidebar-course-pill { flex-shrink: 0; }
+.sidebar > .nav-item { width: calc(100% - 24px); }
+.sidebar-footer, .card-header, .modal-footer { flex-wrap: wrap; }
+.modal-box { max-height: 90dvh; min-width: 0; }
+.modal-box.modal-xl { height: 90dvh; }
+.modal-header, .modal-footer { flex-shrink: 0; }
+.modal-title, .toast { overflow-wrap: anywhere; min-width: 0; }
+.table-responsive, .schedule-grid { max-width: 100%; }
+.form-control { min-width: 0; max-width: 100%; }
+.btn { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.toast-container { max-width: min(360px, calc(100% - 24px)); }
+@media (max-width: 960px) {
+  :root { --space-page: 16px; --space-card: 16px; }
+  .topbar { height: auto; min-height: var(--header-height); flex-wrap: wrap; padding-block: 8px; }
+  .topbar-actions { flex-wrap: wrap; }
+}
+@media (max-width: 600px) {
+  :root { --space-page: 12px; --space-card: 12px; }
+  .topbar-left, .topbar-actions { width: 100%; }
+  .topbar-actions { gap: 6px; }
+  .stopwatch-pill { padding: 4px 6px; gap: 4px; }
+  .semester-selector { flex: 1 1 100px; min-width: 0; max-width: 100%; }
+  .modal-overlay { padding: 8px; }
+  .modal-header, .modal-body, .modal-footer { padding: 12px; }
+  .modal-box { max-height: calc(100dvh - 16px); }
+  .modal-box.modal-xl { height: calc(100dvh - 16px); }
+  .pdf-canvas-container { min-height: 0; padding: 8px; }
+  .form-control, .semester-selector { font-size: 16px; }
+  .toast-container { right: 12px; bottom: 12px; }
+}
+@media (pointer: coarse) {
+  .icon-btn, .mobile-menu-btn, .sw-btn { min-width: 44px; min-height: 44px; }
+  .btn, .nav-item, .semester-selector { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sidebar, .drawer-backdrop, .modal-box, .toast { animation: none; transition: none; }
+}
