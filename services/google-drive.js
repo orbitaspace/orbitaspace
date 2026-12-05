@@ -308,8 +308,9 @@ const GoogleDrive = (() => {
   }
   const tick=()=>{if(auto&&connected()&&storage&&autoRoot===storage.root.id&&!syncBusy&&!storageBusy&&document.visibilityState==='visible'&&navigator.onLine&&Date.now()>=retryAt)reconcile('check',false);};
   setInterval(tick,15000);
-  const retryVisible=()=>{retryAt=0;tick();};
-  window.addEventListener('online',retryVisible);
+  const retryVisible=()=>{if(document.visibilityState!=='visible')return;if(token&&!connected()){clear();render();return;}tick();};
+  const retryOnline=()=>{retryAt=0;retryVisible();};
+  window.addEventListener('online',retryOnline);
   window.addEventListener('offline',()=>{if(auto)setStatus('Sem internet. Sincronização automática aguardando conexão; dados locais preservados.',false);});
   window.addEventListener('pageshow',retryVisible);
   window.addEventListener('focus',retryVisible);

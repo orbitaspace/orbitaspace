@@ -734,6 +734,17 @@
         const isSynced = GoogleDrive.connected();
         return `
           <div class="grid-2 companion-grid settings-grid">
+            <div class="card" style="grid-column:1/-1;display:flex;flex-direction:column;gap:12px;">
+              <h3 class="card-title">Dispositivo e conectividade</h3>
+              <p id="deviceStatus" role="status">${DeviceIntegration.summary()}</p>
+              <p style="color:var(--text-secondary)">O estado da rede não garante acesso ao Google Drive. Dados locais permanecem disponíveis.</p>
+              <div class="toolbar" style="display:flex;flex-wrap:wrap;gap:8px">
+                <button class="btn btn-secondary" onclick="DeviceIntegration.inspect()">Diagnóstico do dispositivo</button>
+                ${DeviceIntegration.canPersist()?'<button class="btn btn-secondary" onclick="DeviceIntegration.persist()">Solicitar armazenamento persistente</button>':''}
+                ${DeviceIntegration.canShare()?'<button class="btn btn-secondary" onclick="DeviceIntegration.share()">Compartilhar arquivo selecionado</button>':''}
+              </div>
+              <p id="deviceDetails" role="status" style="white-space:pre-line;overflow-wrap:anywhere"></p>
+            </div>
             <!-- Painel de Privacidade & Sincronização Google Drive -->
             <div class="card" style="display:flex;flex-direction:column;gap:16px;">
               <div>
