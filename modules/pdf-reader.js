@@ -8,8 +8,17 @@
       renderTask: null,
       fitWidth: true,
       observer: null,
+      resizeTimer: null,
+      openRequest: 0,
+      loadingTask: null,
+      readingMode: false,
       close() {
-        this.generation++;
+        this.generation++; this.openRequest++;
+        clearTimeout(this.resizeTimer);
+        if(this.loadingTask && !this.pdfDoc) Promise.resolve(this.loadingTask.destroy()).catch(()=>{});
+        this.loadingTask=null;
+        this.readingMode=false; this.pendingPage=null;
+        document.getElementById("genericModalBox")?.classList.remove("pdf-reading-mode");
         this.observer?.disconnect(); this.observer=null;
         this.renderTask?.cancel(); this.renderTask=null;
         if(this.pdfDoc) { Promise.resolve(this.pdfDoc.destroy()).catch(()=>{}); this.pdfDoc=null; }
@@ -24,14 +33,16 @@
           return;
         }
 
+        const request=++this.openRequest;
         const blobRecord = await DB.get('bookBlobs', bookId);
+        if(request!==this.openRequest)return;
         if (!blobRecord || !blobRecord.blob) {
           UI.toast('Este registro não possui arquivo PDF anexado. Edite o livro para anexar o PDF.', 'warning');
           return;
         }
 
         this.close();
-        document.getElementById('genericModalBox').classList.remove('pdf-reader-modal');
+        document.getElementById('genericModalBox').classList.remove('pdf-reader-modal','pdf-reading-mode');
         const generation = this.generation;
         this.fitWidth = true;
         this.currentBook = book;
@@ -46,20 +57,22 @@
                 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                   <button class="btn btn-secondary btn-sm" onclick="PDFReader.prevPage()">◀ Anterior</button>
                   <span style="font-size:0.85rem;font-weight:600;">
-                    Página <input type="number" id="pdfPageInput" value="${this.pageNum}" min="1" style="width:62px;padding:4px 6px;border-radius:6px;border:1px solid var(--border-color);background:var(--bg-surface);" onchange="PDFReader.goToPage(this.value)" />
+                    Página <input type="number" aria-label="Página do PDF" id="pdfPageInput" value="${this.pageNum}" min="1" style="width:62px;padding:4px 6px;border-radius:6px;border:1px solid var(--border-color);background:var(--bg-surface);" onchange="PDFReader.goToPage(this.value)" />
                     de <span id="pdfTotalPages">${book.totalPages || '?'}</span>
                   </span>
                   <button class="btn btn-secondary btn-sm" onclick="PDFReader.nextPage()">Próxima ▶</button>
                 </div>
 
                 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                  <button class="btn btn-secondary btn-sm" onclick="PDFReader.changeZoom(-0.2)">🔍−</button>
-                  <button class="btn btn-secondary btn-sm" onclick="PDFReader.changeZoom(0.2)">🔍+</button>
+                  <button class="btn btn-secondary btn-sm" aria-label="Reduzir ampliação" onclick="PDFReader.changeZoom(-0.2)">🔍−</button>
+                  <button class="btn btn-secondary btn-sm" aria-label="Aumentar ampliação" onclick="PDFReader.changeZoom(0.2)">🔍+</button>
                   <button class="btn btn-secondary btn-sm" onclick="PDFReader.fitPage()">Ajustar largura</button>
                   <button class="btn btn-primary btn-sm" onclick="PDFReader.addBookmark()">🔖 Marcar Página</button>
                 </div>
               </div>
 
+              <button type="button" class="btn btn-secondary btn-sm pdf-reading-toggle" aria-pressed="false" onclick="PDFReader.toggleReadingMode(this)">Modo leitura</button>
+              <div id="pdfStatus" role="status" class="pdf-status">Carregando documento…</div>
               <div id="pdfBookmarksBar" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;"></div>
 
               <div class="pdf-canvas-container" id="pdfRenderArea">
@@ -77,7 +90,9 @@
           try {
             pdfjsLib.GlobalWorkerOptions.workerSrc = (typeof OrbitaPWA !== 'undefined' && OrbitaPWA.offlineReady) ? new URL('assets/vendor/pdf.worker.offline.js',document.baseURI).href : 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
             const arrayBuffer = await blobRecord.blob.arrayBuffer();
-            const doc = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+            if(generation!==this.generation)return;
+            const loading=pdfjsLib.getDocument({data:arrayBuffer}); this.loadingTask=loading;
+            const doc=await loading.promise;
             if(generation!==this.generation) { await doc.destroy(); return; }
             this.pdfDoc = doc;
             document.getElementById('pdfTotalPages').textContent = this.pdfDoc.numPages;
@@ -85,8 +100,8 @@
             await this.renderPage(this.pageNum);
             if(generation!==this.generation) return;
             if(typeof ResizeObserver!=='undefined') {
-              let width=0;
-              this.observer=new ResizeObserver(entries=>{const w=entries[0].contentRect.width;if(Math.abs(w-width)>2){width=w;if(this.fitWidth&&this.pdfDoc)this.renderPage(this.pageNum,false);}});
+              let width=document.getElementById('pdfRenderArea').clientWidth;
+              this.observer=new ResizeObserver(entries=>{const w=entries[0].contentRect.width;if(Math.abs(w-width)>2){width=w;clearTimeout(this.resizeTimer);this.resizeTimer=setTimeout(()=>{if(generation===this.generation&&this.fitWidth&&this.pdfDoc)this.renderPage(this.pageNum,false);},120);}});
               this.observer.observe(document.getElementById('pdfRenderArea'));
             }
             return;
@@ -96,6 +111,8 @@
         }
 
         if(generation!==this.generation) return;
+        this.setStatus("Visualizador nativo: controles de zoom dependem do navegador.");
+        for(const button of document.querySelectorAll(".pdf-toolbar button[onclick*=changeZoom], .pdf-toolbar button[onclick*=fitPage]"))button.disabled=true;
         this.currentObjectUrl = URL.createObjectURL(blobRecord.blob);
         const area = document.getElementById('pdfRenderArea');
         area.style.padding = '0';
@@ -106,8 +123,10 @@
         if (!this.pdfDoc) return;
         const doc=this.pdfDoc, generation=this.generation;
         const serial=this.renderSerial=(this.renderSerial||0)+1;
-        const clamped = Math.max(1, Math.min(num, doc.numPages));
+        const clamped = Math.max(1, Math.min(Number(num)||1, doc.numPages));
+        this.setStatus("Carregando página…");
         this.pageNum = clamped;
+        if(persist)this.pendingPage=clamped;
         const input = document.getElementById('pdfPageInput');
         if (input) input.value = clamped;
         const previous=this.renderTask;
@@ -125,29 +144,41 @@
           canvas.style.width=viewport.width+'px';canvas.style.height=viewport.height+'px';
           const task=doc===this.pdfDoc?page.render({canvasContext:canvas.getContext('2d'),viewport,transform:[ratio,0,0,ratio,0,0]}):null;
           if(!task)return;this.renderTask=task;await task.promise;
-          if(generation===this.generation&&serial===this.renderSerial&&persist)await this.persistReadingProgress(clamped,doc.numPages);
-        } catch(e){if(e.name!=='RenderingCancelledException'&&generation===this.generation)UI.toast('Não foi possível renderizar a página.','warning');}
+          if(generation===this.generation&&serial===this.renderSerial){
+            this.renderTask=null; this.setStatus(`Página ${clamped} de ${doc.numPages} · ${Math.round(this.scale*100)}%`);
+            if(persist || this.pendingPage===clamped) {await this.persistReadingProgress(clamped,doc.numPages); if(this.pendingPage===clamped)this.pendingPage=null;}
+          }
+        } catch(e){if(e.name!=='RenderingCancelledException'&&generation===this.generation&&serial===this.renderSerial)UI.toast('Não foi possível renderizar a página.','warning');}
       },
 
+      setStatus(message){const el=document.getElementById("pdfStatus");if(el)el.textContent=message;},
+      toggleReadingMode(button){this.readingMode=!this.readingMode;document.getElementById("genericModalBox").classList.toggle("pdf-reading-mode",this.readingMode);button.setAttribute("aria-pressed",String(this.readingMode));button.textContent=this.readingMode?"Mostrar controles":"Modo leitura";},
       fitPage(){this.fitWidth=true;return this.renderPage(this.pageNum,false);},
 
       async persistReadingProgress(page, total) {
         if (!this.currentBook) return;
-        this.currentBook.currentPage = page;
-        if (total) this.currentBook.totalPages = total;
-        this.currentBook.updatedAt = new Date().toISOString();
-        await DB.put('books', this.currentBook);
-        await State.reloadAll();
+        const id=this.currentBook.id;
+        // Read and update in the same transaction: never recreate a remotely deleted book.
+        const updated=await new Promise((resolve,reject)=>{
+          const tx=DB.db.transaction('books','readwrite'), store=tx.objectStore('books');
+          let result=null; const req=store.get(id);
+          req.onsuccess=()=>{const book=req.result;if(!book)return;
+            if(book.currentPage===page&&(!total||book.totalPages===total))return;
+            book.currentPage=page;if(total)book.totalPages=total;book.updatedAt=new Date().toISOString();
+            store.put(book);result=book;};
+          tx.oncomplete=()=>resolve(result);tx.onabort=()=>reject(tx.error||Error('Transação cancelada'));
+        });
+        if(updated){const index=State.books.findIndex(b=>b.id===id);if(index>=0)State.books[index]={...State.books[index],...updated};if(this.currentBook?.id===id)this.currentBook={...this.currentBook,...updated};}
       },
 
       prevPage() {
         if (this.pageNum <= 1) return;
-        this.renderPage(this.pageNum - 1);
+        this.goToPage(this.pageNum - 1);
       },
 
       nextPage() {
         if (this.pdfDoc && this.pageNum >= this.pdfDoc.numPages) return;
-        this.renderPage(this.pageNum + 1);
+        this.goToPage(this.pageNum + 1);
       },
 
       goToPage(val) {
@@ -159,13 +190,14 @@
             if(!this.currentBook)return;
             this.pageNum=Math.max(1,Math.min(n,this.currentBook.totalPages||n));
             const frame=document.querySelector('#pdfRenderArea iframe');if(frame)frame.src=this.currentObjectUrl+'#page='+this.pageNum;
-            this.persistReadingProgress(this.pageNum, this.currentBook.totalPages);
+            this.persistReadingProgress(this.pageNum, this.currentBook.totalPages).catch(()=>UI.toast("Não foi possível salvar o progresso.","warning"));
             UI.toast(`Progresso salvo na página ${n}.`, 'success');
           }
         }
       },
 
       changeZoom(delta) {
+        if(!this.pdfDoc)return;
         this.fitWidth = false;
         this.scale = Math.max(0.2, Math.min(2.8, this.scale + delta));
         this.renderPage(this.pageNum,false);
@@ -188,27 +220,28 @@
           `).join('');
       },
 
-      async addBookmark() {
-        if (!this.currentBook) return;
-        const p = parseInt(document.getElementById('pdfPageInput')?.value || this.pageNum, 10);
-        if (!this.currentBook.bookmarks) this.currentBook.bookmarks = [];
-        if (!this.currentBook.bookmarks.some(b => b.page === p)) {
-          this.currentBook.bookmarks.push({ page: p, label: `Pág. ${p}` });
-          this.currentBook.bookmarks.sort((a, b) => a.page - b.page);
-          await DB.put('books', this.currentBook);
-          await State.reloadAll();
-          this.renderBookmarksBar();
-          UI.toast(`Página ${p} marcada!`, 'success');
-        }
+      async changeBookmarks(change) {
+        if(!this.currentBook)return;
+        const id=this.currentBook.id;
+        const updated=await new Promise((resolve,reject)=>{
+          const tx=DB.db.transaction('books','readwrite'),store=tx.objectStore('books');let result=null;
+          const req=store.get(id);req.onsuccess=()=>{const book=req.result;if(!book)return;
+            const bookmarks=Array.isArray(book.bookmarks)?book.bookmarks:[];
+            if(!change(bookmarks))return;book.bookmarks=bookmarks;book.updatedAt=new Date().toISOString();store.put(book);result=book;};
+          tx.oncomplete=()=>resolve(result);tx.onabort=()=>reject(tx.error||Error('Transação cancelada'));
+        });
+        if(updated){const i=State.books.findIndex(b=>b.id===id);if(i>=0)State.books[i]={...State.books[i],...updated};if(this.currentBook?.id===id){this.currentBook={...this.currentBook,...updated};this.renderBookmarksBar();}}
+        return updated;
       },
-
+      async addBookmark() {
+        const p=this.pageNum;
+        try{if(await this.changeBookmarks(bms=>{if(bms.some(b=>b.page===p))return false;bms.push({page:p,label:`Pág. ${p}`});bms.sort((a,b)=>a.page-b.page);return true;}))UI.toast(`Página ${p} marcada!`,'success');}catch(e){UI.toast('Não foi possível salvar o marcador.','warning');}
+      },
       async removeBookmark(index) {
-        if (!this.currentBook || !this.currentBook.bookmarks) return;
-        this.currentBook.bookmarks.splice(index, 1);
-        await DB.put('books', this.currentBook);
-        await State.reloadAll();
-        this.renderBookmarksBar();
+        const page=this.currentBook?.bookmarks?.[index]?.page;if(page==null)return;
+        try{await this.changeBookmarks(bms=>{const i=bms.findIndex(b=>b.page===page);if(i<0)return false;bms.splice(i,1);return true;});}catch(e){UI.toast('Não foi possível remover o marcador.','warning');}
       }
+
     };
 
     /* ==========================================================================

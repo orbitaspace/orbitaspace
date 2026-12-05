@@ -21,6 +21,10 @@
         if (this.running && this.lastStartTimestamp) {
           this.startTicker();
         }
+        document.addEventListener('visibilitychange',()=>{
+          if(document.hidden)this.stopTicker();
+          else {if(this.running)this.startTicker();this.render();}
+        });
         this.render();
       },
 
@@ -49,7 +53,8 @@
 
       startTicker() {
         if (this.intervalId) clearInterval(this.intervalId);
-        this.intervalId = setInterval(() => this.render(), 250);
+        if(document.hidden)return;
+        this.intervalId = setInterval(() => this.render(), 1000);
       },
 
       stopTicker() {
@@ -94,7 +99,8 @@
         const pill = document.getElementById('globalStopwatchPill');
         if (!display || !btn || !pill) return;
 
-        display.textContent = this.formatTime(this.getCurrentMs());
+        const value=this.formatTime(this.getCurrentMs());
+        if(display.textContent!==value)display.textContent=value;
         if (this.running) {
           pill.classList.add('running');
           btn.textContent = '⏸';

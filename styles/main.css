@@ -1217,3 +1217,17 @@ button:disabled,button[aria-disabled="true"] {opacity:.65;cursor:not-allowed;}
   .nav-scroll { flex:1 0 auto; }
   .modal-overlay:not(:has(.pdf-reader-modal)) .modal-header, .modal-overlay:not(:has(.pdf-reader-modal)) .modal-footer { padding-block:6px; }
 }
+
+/* 04.5.2 — leitura móvel */
+.pdf-reading-toggle {align-self:flex-end;min-height:44px;flex-shrink:0;}
+.pdf-status {font-size:.75rem;color:var(--text-secondary);flex-shrink:0;}
+.pdf-reading-mode .pdf-toolbar,.pdf-reading-mode #pdfBookmarksBar {display:none!important;}
+.pdf-reader-modal .pdf-canvas-container {min-width:0;overscroll-behavior:contain;}
+.pdf-reader-modal .pdf-canvas-container canvas {margin-inline:auto;}
+@media (max-width:960px) and (pointer:coarse) {
+ .pdf-reader-modal .pdf-toolbar .btn {min-height:44px;}
+ .pdf-reader-modal .modal-header {padding-top:max(8px,env(safe-area-inset-top,0px));}
+ .pdf-reader-modal .modal-body {padding-inline:max(8px,env(safe-area-inset-left,0px)) max(8px,env(safe-area-inset-right,0px));}
+ .pdf-reader-modal #pdfPageInput {font-size:16px;min-height:44px;}
+ .pdf-reader-modal .pdf-canvas-container {min-height:100px;}
+}
