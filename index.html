@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Órbita Space 3.0 — Fase 04.4.4</title>
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/orbita-32.png?v=0444" />
+  <title>Órbita Space 3.0 — Fase 04.4.5</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/orbita-32.png?v=0445" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="apple-touch-icon" href="assets/icons/orbita-180.png?v=0444" />
+  <link rel="apple-touch-icon" href="assets/icons/orbita-180.png?v=0445" />
   <meta name="theme-color" content="#08091b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Órbita Space" />
@@ -14,12 +14,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <!-- JSZip para Backup Completo ZIP (dados + PDFs binários) -->
-  <script src="assets/vendor/jszip.min.js?v=0444" defer></script>
+  <script src="assets/vendor/jszip.min.js?v=0445" defer></script>
   <!-- PDF.js para renderização avançada de PDF com fallback nativo iframe -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" defer></script>
-  <link rel="stylesheet" href="styles/main.css?v=0444" />
+  <link rel="stylesheet" href="styles/main.css?v=0445" />
 </head>
 <body>
+  <a class="skip-link" href="#viewContainer">Ir para o conteúdo principal</a>
   <div class="app-shell">
     <!-- Backdrop Mobile Drawer -->
     <div id="drawerBackdrop" class="drawer-backdrop" onclick="UI.toggleSidebar(false)"></div>
@@ -28,7 +29,7 @@
     <aside id="sidebar" class="sidebar" aria-label="Navegação Principal">
       <div class="sidebar-header">
         <div class="brand">
-          <img class="brand-icon" src="assets/icons/orbita-192.png?v=0444" alt="órbita logo" />
+          <img class="brand-icon" src="assets/icons/orbita-192.png?v=0445" alt="órbita logo" />
           <div>
             <span>órbita</span>
             <span style="font-size:0.7rem;color:var(--primary);font-weight:700;margin-left:3px;">v2.2</span>
@@ -105,7 +106,7 @@
       <button class="nav-item" id="updateStatus" type="button" style="margin:4px 12px;flex-shrink:0;white-space:normal" onclick="OrbitaPWA.updateInfo()" aria-live="polite">Central de atualizações</button>
       <button class="nav-item" id="pwaInstallButton" type="button" style="margin:8px 12px;flex-shrink:0" onclick="OrbitaPWA.install()">Instalar aplicativo</button>
       <div class="sidebar-footer">
-        <span>Órbita Space 3.0 • 04.4.4</span>
+        <span>Órbita Space 3.0 • 04.4.5</span>
         <span style="color:var(--success);font-weight:600;">● 100% Privado</span>
       </div>
     </aside>
@@ -141,7 +142,7 @@
         </div>
       </header>
 
-      <main class="content-container" id="viewContainer">
+      <main class="content-container" id="viewContainer" tabindex="-1">
         <!-- Renderizado dinamicamente via JS -->
       </main>
     </div>
@@ -155,11 +156,11 @@
     <button type="button" id="navMore" class="nav-item" onclick="UI.toggleNavigation()" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Mais</span></button>
   </nav>
   <!-- MODAL GENÉRICO -->
-  <div id="genericModal" class="modal-overlay" role="dialog" aria-modal="true">
+  <div id="genericModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
     <div id="genericModalBox" class="modal-box">
       <div class="modal-header">
         <h2 class="modal-title" id="modalTitle">Título</h2>
-        <button class="icon-btn" onclick="UI.closeModal()" aria-label="Fechar">✕</button>
+        <button class="icon-btn" onclick="UI.requestCloseModal()" aria-label="Fechar">✕</button>
       </div>
       <div class="modal-body" id="modalBody"></div>
       <div class="modal-footer" id="modalFooter"></div>
@@ -167,24 +168,24 @@
   </div>
 
   <!-- TOAST CONTAINER -->
-  <div id="toastContainer" class="toast-container"></div>
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-relevant="additions"></div>
 
-  <script src="core/utils.js?v=0444"></script>
-<script src="core/stopwatch.js?v=0444"></script>
-<script src="core/theme.js?v=0444"></script>
-<script src="core/database.js?v=0444"></script>
-<script src="core/state.js?v=0444"></script>
-<script src="modules/biophysics-template.js?v=0444"></script>
-<script src="core/ui.js?v=0444"></script>
-<script src="modules/pdf-reader.js?v=0444"></script>
-<script src="modules/views.js?v=0444"></script>
-<script src="modules/actions.js?v=0444"></script>
+  <script src="core/utils.js?v=0445"></script>
+<script src="core/stopwatch.js?v=0445"></script>
+<script src="core/theme.js?v=0445"></script>
+<script src="core/database.js?v=0445"></script>
+<script src="core/state.js?v=0445"></script>
+<script src="modules/biophysics-template.js?v=0445"></script>
+<script src="core/ui.js?v=0445"></script>
+<script src="modules/pdf-reader.js?v=0445"></script>
+<script src="modules/views.js?v=0445"></script>
+<script src="modules/actions.js?v=0445"></script>
 <script src="https://accounts.google.com/gsi/client" async></script>
-<script src="services/google-drive.js?v=0444"></script>
-<script src="services/backup.js?v=0444"></script>
-<script src="services/integrity.js?v=0444"></script>
-<script src="services/detached-pdfs.js?v=0444"></script>
-<script src="core/app.js?v=0444"></script>
-<script src="core/pwa.js?v=0444"></script>
+<script src="services/google-drive.js?v=0445"></script>
+<script src="services/backup.js?v=0445"></script>
+<script src="services/integrity.js?v=0445"></script>
+<script src="services/detached-pdfs.js?v=0445"></script>
+<script src="core/app.js?v=0445"></script>
+<script src="core/pwa.js?v=0445"></script>
 </body>
 </html>

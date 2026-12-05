@@ -48,7 +48,7 @@
             </div>
           `,
           footerHTML: `
-            <button class="btn btn-secondary" onclick="UI.closeModal()">Cancelar</button>
+            <button class="btn btn-secondary" onclick="UI.requestCloseModal()">Cancelar</button>
             <button class="btn btn-primary" onclick="Actions.saveSemester('${id || ''}')">Salvar</button>
           `
         });
@@ -137,7 +137,7 @@
             </div>
           `,
           footerHTML: `
-            <button class="btn btn-secondary" onclick="UI.closeModal()">Cancelar</button>
+            <button class="btn btn-secondary" onclick="UI.requestCloseModal()">Cancelar</button>
             <button class="btn btn-primary" onclick="Actions.saveSubject('${id || ''}')">Salvar</button>
           `
         });
@@ -186,7 +186,7 @@
             </div>
           `,
           footerHTML: `
-            <button class="btn btn-secondary" onclick="UI.closeModal()">Cancelar</button>
+            <button class="btn btn-secondary" onclick="UI.requestCloseModal()">Cancelar</button>
             <button class="btn btn-primary" onclick="Actions.saveNewSubjectTopic('${subjectId}')">Adicionar</button>
           `
         });
@@ -275,7 +275,7 @@
             </div>
           `,
           footerHTML: `
-            <button class="btn btn-secondary" onclick="UI.closeModal()">Cancelar</button>
+            <button class="btn btn-secondary" onclick="UI.requestCloseModal()">Cancelar</button>
             <button class="btn btn-primary" onclick="Actions.saveContent('${id || ''}')">Salvar</button>
           `
         });
@@ -384,7 +384,7 @@
             </div>
           `,
           footerHTML: `
-            <button class="btn btn-secondary" onclick="UI.closeModal()">Cancelar</button>
+            <button class="btn btn-secondary" onclick="UI.requestCloseModal()">Cancelar</button>
             <button class="btn btn-primary" onclick="Actions.saveBook('${id || ''}')">Salvar</button>
           `
         });
@@ -462,7 +462,7 @@
             </div>
           `,
           footerHTML: `
-            <button class="btn btn-secondary" onclick="UI.closeModal()">Cancelar</button>
+            <button class="btn btn-secondary" onclick="UI.requestCloseModal()">Cancelar</button>
             <button class="btn btn-primary" onclick="Actions.saveNote('${id || ''}')">Salvar</button>
           `
         });
@@ -525,7 +525,7 @@
             </div>
           `,
           footerHTML: `
-            <button class="btn btn-secondary" onclick="UI.closeModal()">Cancelar</button>
+            <button class="btn btn-secondary" onclick="UI.requestCloseModal()">Cancelar</button>
             <button class="btn btn-primary" onclick="Actions.saveGrade('${id || ''}')">Salvar</button>
           `
         });
@@ -584,7 +584,7 @@
             </div>
           `,
           footerHTML: `
-            <button class="btn btn-secondary" onclick="UI.closeModal()">Cancelar</button>
+            <button class="btn btn-secondary" onclick="UI.requestCloseModal()">Cancelar</button>
             <button class="btn btn-primary" onclick="Actions.saveAttendance('${rec.id}', '${subjectId}')">Salvar</button>
           `
         });
@@ -637,7 +637,7 @@
             </div>
           `,
           footerHTML: `
-            <button class="btn btn-secondary" onclick="UI.closeModal()">Cancelar</button>
+            <button class="btn btn-secondary" onclick="UI.requestCloseModal()">Cancelar</button>
             <button class="btn btn-primary" onclick="Actions.saveProject('${id || ''}')">Salvar</button>
           `
         });
@@ -671,3 +671,17 @@
     /* ==========================================================================
        MÓDULO 8: BACKUP, GOOGLE DRIVE SYNC & INTEGRIDADE
        ========================================================================== */
+
+// Prevent overlapping saves of the same form; release on success or failure.
+for (const key of Object.keys(Actions).filter(k=>k.startsWith('save'))) {
+ const original=Actions[key]; if(typeof original!=='function')continue;
+ let pending=false;
+ Actions[key]=async function(...args){
+  if(pending){args[0]?.preventDefault?.();return;}
+  pending=true;
+  const button=document.activeElement;const isButton=button?.tagName==='BUTTON';
+  if(isButton){button.disabled=true;button.setAttribute('aria-busy','true');}
+  try{return await original.apply(this,args);}catch(error){console.error(error);UI.toast('Não foi possível concluir o salvamento. Verifique os dados antes de tentar novamente.','danger');}
+  finally{pending=false;if(isButton){button.disabled=false;button.removeAttribute('aria-busy');}}
+ };
+}

@@ -27,7 +27,7 @@
         try { document.body.classList.toggle('nav-collapsed',localStorage.getItem('orbita_nav_collapsed')==='true'); } catch (_) {}
         const mq = matchMedia('(min-width: 961px)');
         mq.addEventListener('change',()=>this.toggleSidebar(false));
-        document.addEventListener('keydown',e=>{if(e.key==='Escape' && document.getElementById('sidebar').classList.contains('open'))this.toggleSidebar(false);});
+        document.addEventListener('keydown',e=>{if(e.key==='Escape' && !document.getElementById('genericModal')?.classList.contains('active') && document.getElementById('sidebar').classList.contains('open'))this.toggleSidebar(false);});
         this.syncNavigation();
       },
       toggleSidebar(open) {
@@ -43,11 +43,38 @@
         if(!open && wasOpen && this.navReturnFocus?.getClientRects().length) this.navReturnFocus.focus();
       },
 
+      enhanceControls(root) {
+        if (!root) return;
+        root.querySelectorAll('.form-group').forEach(group => {
+          const label=group.querySelector('label.form-label'), field=group.querySelector('input[id],select[id],textarea[id]');
+          if(label && field && !label.htmlFor) label.htmlFor=field.id;
+          if(label && field?.required && !label.querySelector('.required-mark')) {
+            const mark=document.createElement('span');mark.className='required-mark';mark.textContent='*';mark.setAttribute('aria-hidden','true');label.appendChild(mark);
+          }
+        });
+        root.querySelectorAll('button[title],select[title],input[title]').forEach(el=>{if(!el.hasAttribute('aria-label') && !el.textContent.trim())el.setAttribute('aria-label',el.title);});
+      },
+      modalFields() {
+        return Array.from(document.querySelectorAll('#modalBody input,#modalBody textarea,#modalBody select')).map(el=>el.type==='file'?Array.from(el.files||[]).map(f=>f.name+':'+f.size):el.type==='checkbox'||el.type==='radio'?el.checked:el.value);
+      },
+      requestCloseModal() {
+        if(!document.getElementById('genericModalBox').classList.contains('pdf-reader-modal') && this.modalBaseline!==JSON.stringify(this.modalFields()) && !confirm('Descartar as alterações não salvas?'))return;
+        this.closeModal();
+      },
+      modalKey(e) {
+        const overlay=document.getElementById('genericModal');if(!overlay?.classList.contains('active'))return;
+        if(e.key==='Escape'){e.preventDefault();this.requestCloseModal();return;}
+        if(e.key!=='Tab')return;
+        const items=Array.from(overlay.querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),a[href],[tabindex="0"]')).filter(el=>el.getClientRects().length);
+        if(!items.length)return;
+        if(e.shiftKey && (document.activeElement===items[0]||!overlay.contains(document.activeElement))){e.preventDefault();items.at(-1).focus();}
+        else if(!e.shiftKey && (document.activeElement===items.at(-1)||!overlay.contains(document.activeElement))){e.preventDefault();items[0].focus();}
+      },
       toast(message, type = 'info') {
         const container = document.getElementById('toastContainer');
         const el = document.createElement('div');
         el.className = `toast ${type}`;
-        el.innerHTML = `<span>${Utils.escapeHTML(message)}</span><button onclick="this.parentElement.remove()" style="font-weight:700;">✕</button>`;
+        el.innerHTML = `<span>${Utils.escapeHTML(message)}</span><button onclick="this.parentElement.remove()" aria-label="Dispensar mensagem" style="font-weight:700;">✕</button>`;
         container.appendChild(el);
         setTimeout(() => {
           if (el.parentElement) el.remove();
@@ -57,6 +84,7 @@
       openModal({ title, bodyHTML, footerHTML = '', xl = false }) {
         const overlay = document.getElementById('genericModal');
         if(document.getElementById('genericModalBox').classList.contains('pdf-reader-modal')) PDFReader.close();
+        if(!overlay.classList.contains('active'))this.modalReturnFocus=document.activeElement;
         const box = document.getElementById('genericModalBox');
         document.getElementById('modalTitle').textContent = title;
         document.getElementById('modalBody').innerHTML = bodyHTML;
@@ -64,15 +92,26 @@
         box.classList.remove('pdf-reader-modal');
         box.classList.toggle('modal-xl', !!xl);
         overlay.classList.add('active');
+        overlay.setAttribute('aria-hidden','false');
+        this.enhanceControls(overlay);
+        this.modalBaseline=JSON.stringify(this.modalFields());
+        document.querySelector('.app-shell')?.setAttribute('inert','');
+        document.querySelector('.adaptive-nav')?.setAttribute('inert','');
+        overlay.querySelector('.modal-header button')?.focus();
       },
 
       closeModal() {
         const overlay = document.getElementById('genericModal');
         overlay.classList.remove('active');
+        overlay.setAttribute('aria-hidden','true');
+        document.querySelector('.app-shell')?.removeAttribute('inert');
+        this.syncNavigation();
         document.getElementById('modalBody').innerHTML = '';
         document.getElementById('modalFooter').innerHTML = '';
         PDFReader.close();
         document.getElementById('genericModalBox').classList.remove('pdf-reader-modal');
+        if(this.modalReturnFocus?.getClientRects().length)this.modalReturnFocus.focus();
+        else document.getElementById('viewContainer')?.focus();
       },
 
       syncHeaderAndBadges() {

@@ -15,6 +15,8 @@
       async init() {
         ThemeManager.init();
         UI.initNavigation();
+        UI.enhanceControls(document);
+        document.addEventListener("keydown",e=>UI.modalKey(e));
         Stopwatch.init();
         try {
           await DB.init();
@@ -47,6 +49,7 @@
         const renderer = Views[State.currentView] || Views.dashboard;
         container.dataset.module = State.currentView;
         container.innerHTML = renderer();
+        UI.enhanceControls(container);
       }
     };
 

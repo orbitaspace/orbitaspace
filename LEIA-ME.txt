@@ -71,3 +71,8 @@ Base 04.4.3. Sem migração de banco ou mudança de serviços Drive/backup.
 Biblioteca: cards adaptáveis, atalho PDF no Drive (disponibilidade confirmada somente na recuperação), progresso e ações existentes. Caderno: referências vinculadas exibidas. Projetos: Kanban responsivo. Configurações: painéis verticais e acesso à central. Leitor: ajuste à largura, zoom com rolagem, renderização cancelável, adaptação por ResizeObserver, fechamento e liberação de recursos. Gestos dependem do navegador; não há gesto de pinça personalizado. Fallback iframe depende do suporte do navegador.
 Pendências: 04.3 interrupção e corrupção reais em ambiente isolado; 04.4.2 69 testes físicos de navegação no tablet e integração/regressão; 04.4.3 módulos acadêmicos e integração no tablet; 04.4.4 biblioteca, leitor e módulos complementares e integração no tablet. Validar também no computador e iPhone. Não considerar testes físicos aprovados antes da execução.
 Publicar via GitHub Desktop, backup ZIP, sincronização automática desativada, copiar conteúdo à raiz, commit/push, Actions verde, atualizar pela Central. Não limpar dados do navegador.
+
+
+FASE 04.4.5 — Aurora Space Minimal
+Paleta clara/escura, componentes compartilhados, foco visível, atalho ao conteúdo, associação de rótulos, avisos acessíveis, foco e Escape em modais, confirmação de descarte em formulários e bloqueio de salvamentos simultâneos por ação. Sem alteração de esquema ou serviços de dados.
+Pendências: testes físicos acumulados 04.4.2, 04.4.3, 04.4.4 e 04.4.5 no tablet (navegação, módulos, PDF, acessibilidade, integração e regressão); interrupção real e corrupção de atualização 04.3. Testes com leitor de tela, contraste integral e navegador real ainda necessários. Não constitui certificação WCAG.
