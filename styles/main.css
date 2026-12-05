@@ -1251,3 +1251,5 @@ button:disabled,button[aria-disabled="true"] {opacity:.65;cursor:not-allowed;}
 .cl-material{padding:1rem;border:1px solid var(--border-color);border-radius:12px;margin:12px 0;overflow-wrap:anywhere}.learning-center .learning-text{white-space:pre-wrap;overflow-wrap:anywhere}.learning-center select{max-width:100%}
 
 .study-timer{text-align:center}.study-clock{font-size:clamp(2rem,8vw,4rem);font-variant-numeric:tabular-nums;letter-spacing:.04em;margin:1rem auto;padding:1.2rem;border:2px solid #9b83e5;border-radius:24px;max-width:340px}.study-timer .learning-actions{justify-content:center}.study-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+
+.prod-calendar{display:grid;grid-template-columns:repeat(auto-fit,minmax(30px,1fr));gap:4px}.prod-calendar span{padding:6px;text-align:center;border-radius:5px;background:color-mix(in srgb,#a78bfa calc(var(--activity)*85%),transparent);border:1px solid #a78bfa55}.cl-material progress{max-width:100%;accent-color:#a78bfa}

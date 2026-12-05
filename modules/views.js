@@ -672,7 +672,7 @@
         `;
       },
 
-      station() { return StudyStation.render(); },
+      station() { return StudyStation.render() + (StudyStation.focus&&StudyStation.draft?'':Productivity.render()); },
       planner() { return Planning.render(); },
       reviewPlanner() {
         const today = Utils.todayISO();

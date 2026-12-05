@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Órbita Space 3.0 — Fase 07.1</title>
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/orbita-32.png?v=071" />
+  <title>Órbita Space 3.0 — Fase 07.2</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/orbita-32.png?v=072" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="apple-touch-icon" href="assets/icons/orbita-180.png?v=071" />
+  <link rel="apple-touch-icon" href="assets/icons/orbita-180.png?v=072" />
   <meta name="theme-color" content="#08091b" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Órbita Space" />
@@ -14,10 +14,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <!-- JSZip para Backup Completo ZIP (dados + PDFs binários) -->
-  <script src="assets/vendor/jszip.min.js?v=071" defer></script>
+  <script src="assets/vendor/jszip.min.js?v=072" defer></script>
   <!-- PDF.js para renderização avançada de PDF com fallback nativo iframe -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" defer></script>
-  <link rel="stylesheet" href="styles/main.css?v=071" />
+  <link rel="stylesheet" href="styles/main.css?v=072" />
 </head>
 <body>
   <a class="skip-link" href="#viewContainer">Ir para o conteúdo principal</a>
@@ -29,7 +29,7 @@
     <aside id="sidebar" class="sidebar" aria-label="Navegação Principal">
       <div class="sidebar-header">
         <div class="brand">
-          <img class="brand-icon" src="assets/icons/orbita-192.png?v=071" alt="órbita logo" />
+          <img class="brand-icon" src="assets/icons/orbita-192.png?v=072" alt="órbita logo" />
           <div>
             <span class="brand-name">Órbita Space</span><small class="brand-subtitle">Plataforma Acadêmica</small>
           </div>
@@ -106,7 +106,7 @@
       <button class="nav-item" id="pwaInstallButton" type="button" style="margin:8px 12px;flex-shrink:0" onclick="OrbitaPWA.install()">Instalar aplicativo</button>
       <div class="aurora-theme" role="group" aria-label="Tema da plataforma"><button type="button" onclick="ThemeManager.apply('light')" aria-label="Tema claro" data-theme-choice="light">☀ Claro</button><button type="button" onclick="ThemeManager.apply('dark')" aria-label="Tema escuro" data-theme-choice="dark">☾ Escuro</button></div>
       <div class="sidebar-footer">
-        <span>Órbita Space 3.0 • 07.1</span>
+        <span>Órbita Space 3.0 • 07.2</span>
         <span style="color:var(--success);font-weight:600;">● 100% Privado</span>
       </div>
     </aside>
@@ -172,28 +172,29 @@
   <!-- TOAST CONTAINER -->
   <div id="toastContainer" class="toast-container" aria-live="polite" aria-relevant="additions"></div>
 
-  <script src="core/utils.js?v=071"></script>
-<script src="core/stopwatch.js?v=071"></script>
-<script src="core/theme.js?v=071"></script>
-<script src="core/database.js?v=071"></script>
-<script src="core/state.js?v=071"></script>
-<script src="modules/biophysics-template.js?v=071"></script>
-<script src="core/ui.js?v=071"></script>
-<script src="modules/pdf-reader.js?v=071"></script>
-<script src="modules/planning.js?v=071"></script>
-<script src="modules/notifications.js?v=071"></script>
-<script src="modules/views.js?v=071"></script>
-<script src="modules/actions.js?v=071"></script>
+  <script src="core/utils.js?v=072"></script>
+<script src="core/stopwatch.js?v=072"></script>
+<script src="core/theme.js?v=072"></script>
+<script src="core/database.js?v=072"></script>
+<script src="core/state.js?v=072"></script>
+<script src="modules/biophysics-template.js?v=072"></script>
+<script src="core/ui.js?v=072"></script>
+<script src="modules/pdf-reader.js?v=072"></script>
+<script src="modules/planning.js?v=072"></script>
+<script src="modules/notifications.js?v=072"></script>
+<script src="modules/views.js?v=072"></script>
+<script src="modules/actions.js?v=072"></script>
 <script src="https://accounts.google.com/gsi/client" async></script>
-<script src="services/google-drive.js?v=071"></script>
-<script src="services/backup.js?v=071"></script>
-<script src="services/integrity.js?v=071"></script>
-<script src="services/detached-pdfs.js?v=071"></script>
-<script src="modules/search-help.js?v=071"></script>
-<script src="modules/learning.js?v=071"></script>
-<script src="modules/content-learning.js?v=071"></script>
-<script src="modules/study-station.js?v=071"></script>
-<script src="core/app.js?v=071"></script>
-<script src="core/pwa.js?v=071"></script>
+<script src="services/google-drive.js?v=072"></script>
+<script src="services/backup.js?v=072"></script>
+<script src="services/integrity.js?v=072"></script>
+<script src="services/detached-pdfs.js?v=072"></script>
+<script src="modules/search-help.js?v=072"></script>
+<script src="modules/learning.js?v=072"></script>
+<script src="modules/content-learning.js?v=072"></script>
+<script src="modules/study-station.js?v=072"></script>
+<script src="modules/productivity.js?v=072"></script>
+<script src="core/app.js?v=072"></script>
+<script src="core/pwa.js?v=072"></script>
 </body>
 </html>
