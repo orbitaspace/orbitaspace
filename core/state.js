@@ -4,6 +4,7 @@
       config: null,
       profile: null,
       planning: [],
+      studySessions: [],
       semesters: [],
       subjects: [],
       contents: [],
@@ -33,6 +34,7 @@
 
         this.config = config;
         this.profile = profile;
+        this.studySessions = meta.filter(r=>typeof r.id==='string'&&r.id.startsWith('study_'));
         this.planning = meta.filter(r=>r.id.startsWith("planning_"));
         this.semesters = semesters.sort((a, b) => (a.order || 0) - (b.order || 0));
         this.subjects = subjects.map(s => ({

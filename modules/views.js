@@ -672,6 +672,7 @@
         `;
       },
 
+      station() { return StudyStation.render(); },
       planner() { return Planning.render(); },
       reviewPlanner() {
         const today = Utils.todayISO();

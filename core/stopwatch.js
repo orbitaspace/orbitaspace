@@ -65,6 +65,7 @@
       },
 
       toggle() {
+        if(typeof StudyStation!=='undefined'&&StudyStation.load())return StudyStation.toggle();
         if (this.running) {
           if (this.lastStartTimestamp) {
             this.elapsedMs += (Date.now() - this.lastStartTimestamp);
@@ -84,6 +85,7 @@
       },
 
       reset() {
+        if(typeof StudyStation!=='undefined'&&StudyStation.load())return App.navigate('station');
         this.running = false;
         this.elapsedMs = 0;
         this.lastStartTimestamp = null;
@@ -94,6 +96,7 @@
       },
 
       render() {
+        if(typeof StudyStation!=='undefined'&&StudyStation.load())return StudyStation.paint();
         const display = document.getElementById('swDisplay');
         const btn = document.getElementById('swToggleBtn');
         const pill = document.getElementById('globalStopwatchPill');

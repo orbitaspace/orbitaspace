@@ -26,6 +26,7 @@
     const App = {
       VIEW_TITLES: {
         dashboard: 'Painel Geral',
+        station: 'Estação de estudos',
         profile: 'Meu Espaço',
         notifications: 'Notificações',
         curriculum: 'Grade & Semestres',
@@ -51,6 +52,7 @@
         try {
           await DB.init();
           await State.reloadAll();
+          StudyStation.init();
           Alerts.init();
           GlobalSearch.init();
           this.renderCurrentView();
