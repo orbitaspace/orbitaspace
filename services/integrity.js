@@ -9,7 +9,7 @@ const Integrity = (()=>{
   if(kind==='semesters'){if(d.subjects.some(s=>s.semesterId===id))throw Error('Transfira as disciplinas antes de excluir o semestre.');for(const b of d.books)strip(b,'semester',id);}
   if(kind==='books'){for(const n of ['contents','notes','projects'])for(const x of d[n])strip(x,'book',id);d.bookBlobs=d.bookBlobs.filter(x=>x.id!==id);}
   if(kind==='contents')for(const b of d.books)strip(b,'content',id);
-  if(topic){target.topics=(target.topics||[]).filter(t=>t.id!==topic);for(const x of d.contents)if(x.subjectId===id&&x.topicId===topic)x.topicId=null;for(const b of d.books)strip(b,'topic',topic);}
+  if(topic){for(const t of target.topics||[])if(t.parentId===topic){t.parentId=null;if(t.kind==='subtopic')t.kind='topic';}target.topics=(target.topics||[]).filter(t=>t.id!==topic);for(const x of d.contents)if(x.subjectId===id&&x.topicId===topic)x.topicId=null;for(const b of d.books)strip(b,'topic',topic);}
   else d[kind]=d[kind].filter(x=>x.id!==id);
  }
  function mutate(fn){return new Promise((resolve,reject)=>{const tx=DB.db.transaction(DB.STORES,'readwrite'),d={};let left=DB.STORES.length,reason;tx.oncomplete=resolve;tx.onabort=()=>reject(reason||tx.error||Error('Operação cancelada'));for(const n of DB.STORES){const r=tx.objectStore(n).getAll();r.onsuccess=()=>{d[n]=r.result;if(--left)return;try{const before=new Set(issues(d));fn(d);const added=issues(d).filter(x=>!before.has(x));if(added.length)throw Error(added.join('; '));for(const k of DB.STORES){const s=tx.objectStore(k);s.clear();for(const x of d[k])s.put(x);}}catch(e){reason=e;tx.abort();}};}});}

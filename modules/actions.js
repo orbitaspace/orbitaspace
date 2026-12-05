@@ -167,8 +167,8 @@
               </div>
             </div>
             <div class="form-group">
-              <label class="form-label">Tópicos (1 por linha)</label>
-              <textarea id="subTopicsText" class="form-control" placeholder="Tópico 1&#10;Tópico 2">${Utils.escapeHTML(existingTopicsText)}</textarea>
+              <label class="form-label">Tópicos (edite pela Central de aprendizagem após criar a disciplina)</label>
+              <textarea id="subTopicsText" ${sub?'readonly':''} class="form-control" placeholder="Tópico 1&#10;Tópico 2">${Utils.escapeHTML(existingTopicsText)}</textarea>
             </div>
           `,
           footerHTML: `
@@ -184,13 +184,14 @@
         const existing = id ? State.getSubjectById(id) : null;
         const oldTopics = existing?.topics || [];
         const rawLines = document.getElementById('subTopicsText').value.split('\n').map(l => l.trim()).filter(Boolean);
-        const mergedTopics = rawLines.map(line => {
+        const mergedTopics = existing ? oldTopics : rawLines.map(line => {
           const match = oldTopics.find(ot => ot.title.toLowerCase() === line.toLowerCase());
           return match ? { ...match, title: line } : { id: Utils.uuid(), title: line, completed: false };
         });
 
         if (existing && State.contents.some(c=>c.subjectId===id && c.topicId && !mergedTopics.some(t=>t.id===c.topicId))) return UI.toast('Remova tópicos vinculados pelo botão de exclusão segura.', 'warning');
         await DB.put('subjects', {
+          ...existing,
           id: id || Utils.uuid(),
           semesterId: document.getElementById('subSem').value,
           code: document.getElementById('subCode').value.trim() || 'DISC',
@@ -321,6 +322,7 @@
         if (!title) return UI.toast('Informe o título.', 'warning');
         const existing = id ? State.contents.find(c => c.id === id) : null;
         await DB.put('contents', {
+          ...existing,
           id: id || Utils.uuid(),
           subjectId: document.getElementById('cntSub').value,
           topicId: document.getElementById('cntTopic').value || null,

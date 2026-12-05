@@ -315,7 +315,7 @@
                         </div>
                       </div>
                       <div class="academic-actions" style="display:flex;gap:8px;flex-wrap:wrap;">
-                        <button class="btn btn-secondary btn-sm" onclick="Actions.openSubjectModal('${sub.id}')">Editar</button>
+                        <button class="btn btn-primary btn-sm" onclick="Learning.open('${sub.id}')">Central de aprendizagem</button><button class="btn btn-secondary btn-sm" onclick="Actions.openSubjectModal('${sub.id}')">Editar</button>
                         <button class="btn btn-danger btn-sm" onclick="Actions.deleteSubject('${sub.id}')">Excluir</button><button class="btn btn-secondary btn-sm" onclick="Integrity.archive('subjects','${sub.id}')">${sub.archived?'Reativar':'Arquivar'}</button>
                       </div>
                     </div>

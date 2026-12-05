@@ -29,6 +29,7 @@
         profile: 'Meu Espaço',
         notifications: 'Notificações',
         curriculum: 'Grade & Semestres',
+        learning: 'Central de aprendizagem',
         planner: 'Agenda & Planejamento',
         contents: 'Conteúdos & Atividades',
         library: 'Biblioteca & PDFs',
