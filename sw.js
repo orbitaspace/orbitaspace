@@ -1,36 +1,37 @@
-// 05.2: immutable release cache; no academic data or private network responses.
-const VERSION='05.2', CACHE='orbita-shell-052-v1', PREVIOUS='orbita-shell-051-v1';
+// 05.3: immutable release cache; no academic data or private network responses.
+const VERSION='05.3', CACHE='orbita-shell-053-v1', PREVIOUS='orbita-shell-052-v1';
 const ROOT=new URL(self.registration.scope), local=p=>new URL(p,ROOT).href;
 const HASHES={
-  "assets/icons/orbita-32.png?v=052": "d22442b0c4969a7e3a1c8c5ec2916dec22c13ddf96d334552e553840812fd3e8",
+  "assets/icons/orbita-32.png?v=053": "d22442b0c4969a7e3a1c8c5ec2916dec22c13ddf96d334552e553840812fd3e8",
   "manifest.webmanifest": "ed0e68ad0eeb0b1022708a642315d08b247e884d85a59cddd61d4914373a597a",
-  "assets/icons/orbita-180.png?v=052": "e21a3eef60dc39636bca96508e4118b8764a3f8110a01123f17eff1afcf8f385",
-  "assets/vendor/jszip.min.js?v=052": "acc7e41455a80765b5fd9c7ee1b8078a6d160bbbca455aeae854de65c947d59e",
-  "styles/main.css?v=052": "69b44f4d241c98668904dd9e9129f71623086d395f5dc07ceee9c5384881a9e5",
-  "assets/icons/orbita-192.png?v=052": "ad986fb327de2a66153e7d233eb121d047081bf4ede1f2cfaa8372a2846b24bd",
-  "core/utils.js?v=052": "f445714af9885c4a24c3a4d2df1871005e86bd5b833787981ffde49968bdb7c6",
-  "core/stopwatch.js?v=052": "6d7a74963695dc6b45bfc5a7d7d7a0d12bbca294ce82c3819fe957b707b2756b",
-  "core/theme.js?v=052": "c5172f7e60568a150ef7b79fe26c1d3fbcf1f4cbb0cae571bb1b218c28220609",
-  "core/database.js?v=052": "644592e76640fd14980025f832545a3f6c9b4221cb1d965c669194331b1a2a06",
-  "core/state.js?v=052": "9021ebf97572dee57283669ef040f8f40996d80c8edcc1d5093cc6ecc8e776a3",
-  "modules/biophysics-template.js?v=052": "23ef75f48263fabaafd5a5f06962cf401d1a5ac1ec74e978db99a9855d701aa8",
-  "core/ui.js?v=052": "2425c1d8ca8aafe27baaf9a42d0ec8ae59826f211bd460be2cfc0697ab0c3510",
-  "modules/pdf-reader.js?v=052": "4a24f2cfe2558bb72e64dfeb269fb41c282c28318c4309fb218dbab0692e2233",
-  "modules/views.js?v=052": "cc68632b4d2aede7469296aeaa240079162fea476ea2fa549f2731eae8f95257",
-  "modules/actions.js?v=052": "1f5aea0e6ef82ad2406b5f59dbcb46e9bcace5e313482967d092eb9976109764",
-  "services/google-drive.js?v=052": "6d09de893b4fabbf7b9f4092f8470dcdf75405aa9bdbcd4f86dddc49bde3ae64",
-  "services/backup.js?v=052": "3163f69de47c16f3f3fbb86391a220f4c31c6ff30547751eaca5cdad84f335e9",
-  "services/integrity.js?v=052": "bb5dbf5fbd1aaa37cc53f76fbbb8b7258d06170d48ca25742178eb767a3565fc",
-  "services/detached-pdfs.js?v=052": "7c24fca9792ee1150791ccd34d2e993e698dc8d71b6c28239dff6b70171d385c",
-  "core/app.js?v=052": "81c3c885d7c0cff03afff8426f56940dddf99bfd459f5571f4ba828fcc36d0ce",
-  "core/pwa.js?v=052": "52058881cdee2205cee15966c6f9cd884245818edb4d165623359dbd68247dee",
-  "index.html": "00dbb9f0ad7c955b8372aec1245d59a267076f350d6da568368a3f05f37ec671",
+  "assets/icons/orbita-180.png?v=053": "e21a3eef60dc39636bca96508e4118b8764a3f8110a01123f17eff1afcf8f385",
+  "assets/vendor/jszip.min.js?v=053": "acc7e41455a80765b5fd9c7ee1b8078a6d160bbbca455aeae854de65c947d59e",
+  "styles/main.css?v=053": "b5209027918d2429baf25624109499b69845e4d61696f4089d4016295c535364",
+  "assets/icons/orbita-192.png?v=053": "ad986fb327de2a66153e7d233eb121d047081bf4ede1f2cfaa8372a2846b24bd",
+  "core/utils.js?v=053": "f445714af9885c4a24c3a4d2df1871005e86bd5b833787981ffde49968bdb7c6",
+  "core/stopwatch.js?v=053": "6d7a74963695dc6b45bfc5a7d7d7a0d12bbca294ce82c3819fe957b707b2756b",
+  "core/theme.js?v=053": "c5172f7e60568a150ef7b79fe26c1d3fbcf1f4cbb0cae571bb1b218c28220609",
+  "core/database.js?v=053": "644592e76640fd14980025f832545a3f6c9b4221cb1d965c669194331b1a2a06",
+  "core/state.js?v=053": "9021ebf97572dee57283669ef040f8f40996d80c8edcc1d5093cc6ecc8e776a3",
+  "modules/biophysics-template.js?v=053": "23ef75f48263fabaafd5a5f06962cf401d1a5ac1ec74e978db99a9855d701aa8",
+  "core/ui.js?v=053": "2425c1d8ca8aafe27baaf9a42d0ec8ae59826f211bd460be2cfc0697ab0c3510",
+  "modules/pdf-reader.js?v=053": "4a24f2cfe2558bb72e64dfeb269fb41c282c28318c4309fb218dbab0692e2233",
+  "modules/views.js?v=053": "6507e05e06fef5e8ec6db8ea30b9444958e6a1aef223f4621721fc0b641120d6",
+  "modules/actions.js?v=053": "1f5aea0e6ef82ad2406b5f59dbcb46e9bcace5e313482967d092eb9976109764",
+  "services/google-drive.js?v=053": "6d09de893b4fabbf7b9f4092f8470dcdf75405aa9bdbcd4f86dddc49bde3ae64",
+  "services/backup.js?v=053": "3cef81cbcc86c7802f017681d8205b843c822dfd88ca9d3d9475da04ce2e6c36",
+  "services/integrity.js?v=053": "bb5dbf5fbd1aaa37cc53f76fbbb8b7258d06170d48ca25742178eb767a3565fc",
+  "services/detached-pdfs.js?v=053": "7c24fca9792ee1150791ccd34d2e993e698dc8d71b6c28239dff6b70171d385c",
+  "core/app.js?v=053": "0b729df062efa8ef84fc1e50bc6318688ffc4646882f74b8763e6215878ad2a7",
+  "core/pwa.js?v=053": "8975bb632be41b2ba2a076b96b743f993284711225dc2d1b813dc9a81f9a81c5",
+  "index.html": "430d52c1723436104eb8eeef971e7a7c1677722b7d7d5ec384a8f375bf7db292",
   "assets/icons/orbita-32.png": "d22442b0c4969a7e3a1c8c5ec2916dec22c13ddf96d334552e553840812fd3e8",
   "assets/icons/orbita-180.png": "e21a3eef60dc39636bca96508e4118b8764a3f8110a01123f17eff1afcf8f385",
   "assets/icons/orbita-192.png": "ad986fb327de2a66153e7d233eb121d047081bf4ede1f2cfaa8372a2846b24bd",
   "assets/icons/orbita-512.png": "46bb081eb27a89306e625dc9d1d76ba906bf412820de1d2ee170b6fb651cb54a",
   "assets/icons/orbita-maskable.png": "1b6c36518f7cc1a728d2c0c3a0507a92f72629ff94b93e2d0f3954b37c0813eb",
-  "modules/planning.js?v=052": "12907742b6703c7d36fc00c6ba56d9071e5f5d3b4ab946c81082c6d2a2867f12"
+  "modules/notifications.js?v=053": "87c45848c360a6c02239441653fb9b9cf17000339126bcfd46cea5f3faf67c32",
+  "modules/planning.js?v=053": "a649fc2d5285fe9adee461d6f117b3e6c7331a11e6a06a019600509be2701fd2"
 };
 const PDF='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/', WORKER=PDF+'pdf.worker.min.js';
 const VIRTUAL=local('assets/vendor/pdf.worker.offline.js');
@@ -57,7 +58,7 @@ function prepare(repair=false){if(preparing)return preparing;preparing=(async()=
 self.addEventListener('install',e=>e.waitUntil(prepare())); // no automatic skipWaiting
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
  // Keep immediately previous release for any page still transitioning. Never touch other caches.
- if(await ready())for(const k of await caches.keys())if(/^orbita-shell-(?:041|042|043|0431|0432|0441|04411|0442|0443|0444|0445|04451|04452|046)-v\d+$/.test(k))await caches.delete(k);
+ if(await ready())for(const k of await caches.keys())if(/^orbita-shell-(?:041|042|043|0431|0432|0441|04411|0442|0443|0444|0445|04451|04452|046|051)-v\d+$/.test(k))await caches.delete(k);
  await self.clients.claim();
 })()));
 self.addEventListener('message',e=>{

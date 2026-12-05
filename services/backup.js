@@ -50,6 +50,7 @@
         document.body.appendChild(a);
         a.click();
         a.remove();
+        if(typeof Alerts!=='undefined'&&Alerts.data){Alerts.data=Alerts.load();Alerts.data.backupAt=Date.now();Alerts.save();}
         setTimeout(() => URL.revokeObjectURL(url), 1500);
       },
 

@@ -11,7 +11,7 @@
         try{const e=await navigator.storage?.estimate?.();lines.push(e&&Number.isFinite(e.usage)&&Number.isFinite(e.quota)?`Uso estimado da origem: ${(e.usage/1048576).toFixed(1)} MiB / ${(e.quota/1048576).toFixed(1)} MiB de cota estimada.`:'Estimativa de armazenamento indisponível.');}catch{lines.push('Não foi possível consultar a estimativa.');}
         try{const p=await navigator.storage?.persisted?.();lines.push(p===true?'Armazenamento persistente concedido.':p===false?'Armazenamento persistente não concedido.':'Persistência não informada pelo navegador.');}catch{lines.push('Persistência não pôde ser consultada.');}
         lines.push(typeof Notification==='undefined'?'Notificações nativas não disponíveis neste contexto.':`Permissão de notificações: ${{default:'não solicitada',granted:'concedida',denied:'negada'}[Notification.permission]||'desconhecida'}.`);
-        lines.push('Notificações programadas ainda não implementadas. Mantenha backups externos; persistência não substitui backup.');show(lines.join('\n'));
+        lines.push('Lembretes internos disponíveis; entrega com aplicativo fechado não garantida. Mantenha backups externos; persistência não substitui backup.');show(lines.join('\n'));
       }
       async function persist(){try{if(!canPersist())return;const ok=await navigator.storage.persist();show(ok?'Persistência concedida. Continue mantendo backups.':'Persistência não concedida pelo navegador. Nenhum dado alterado.');}catch{show('Não foi possível solicitar persistência. Nenhum dado alterado.');}}
       function share(){
@@ -27,6 +27,7 @@
       VIEW_TITLES: {
         dashboard: 'Painel Geral',
         profile: 'Meu Espaço',
+        notifications: 'Notificações',
         curriculum: 'Grade & Semestres',
         planner: 'Agenda & Planejamento',
         contents: 'Conteúdos & Atividades',
@@ -48,6 +49,7 @@
         try {
           await DB.init();
           await State.reloadAll();
+          Alerts.init();
           this.renderCurrentView();
         } catch (err) {
           console.error('Erro no IndexedDB:', err);
@@ -79,6 +81,7 @@
         container.dataset.module = State.currentView;
         container.innerHTML = renderer();
         UI.enhanceControls(container);
+        if(typeof Alerts!=='undefined')Alerts.refresh();
       }
     };
 

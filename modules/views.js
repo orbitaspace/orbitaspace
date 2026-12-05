@@ -1,4 +1,5 @@
     const Views = {
+      notifications(){return Alerts.render();},
       studentName(){return [State.profile?.preferredName,State.profile?.fullName,State.config?.studentAlias].find(v=>typeof v==='string'&&v.trim()) || 'Estudante';},
       safePhoto(value){return typeof value==='string' && value.length<=180000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(value) ? value : '';},
       profileAvatar(){const photo=Views.safePhoto(State.profile?.photo);return photo?`<img src="${photo}" alt="">`:Utils.escapeHTML(Array.from(Views.studentName().trim()||'E')[0].toUpperCase());},
