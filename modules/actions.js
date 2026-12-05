@@ -509,6 +509,8 @@
         const title = document.getElementById('ntTitle').value.trim();
         if (!title) return UI.toast('Informe o título.', 'warning');
         await DB.put('notes', {
+          ...State.notes.find(n=>n.id===id),
+          contentId: State.contents.find(c=>c.id===(document.getElementById('ntTitle').dataset.contentId || State.notes.find(n=>n.id===id)?.contentId)&&c.subjectId===document.getElementById('ntSub').value)?.id || null,
           id: id || Utils.uuid(),
           subjectId: document.getElementById('ntSub').value || null,
           category: document.getElementById('ntCat').value.trim(),

@@ -383,7 +383,7 @@
 
                     <div class="academic-actions" style="display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--border-color);padding-top:10px;">
                       <button class="btn btn-success btn-sm" onclick="Actions.toggleContentStatus('${item.id}')">${isDone ? 'Reabrir' : '✓ Concluir'}</button>
-                      <button class="btn btn-secondary btn-sm" onclick="Actions.openContentModal('${item.id}')">Editar</button>
+                      <button class="btn btn-primary btn-sm" onclick="ContentLearning.open('${item.id}')">Aprender</button><button class="btn btn-secondary btn-sm" onclick="Actions.openContentModal('${item.id}')">Editar</button>
                       <button class="btn btn-danger btn-sm" onclick="Actions.deleteContent('${item.id}')">Excluir</button>
                     </div>
                   </div>
