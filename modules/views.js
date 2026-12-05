@@ -396,16 +396,16 @@
           </div>
 
           ${State.books.length === 0 ? `<div class="empty-state"><h3>Sua Biblioteca está vazia</h3><p>Importe arquivos PDF para ler offline e vincular às suas disciplinas.</p></div>` : `
-            <div class="grid-3">
+            <div class="grid-3 companion-grid">
               ${State.books.slice().sort((a,b)=>Number(!!a.archived)-Number(!!b.archived)).map(b => {
                 const pct = b.totalPages ? Math.min(100, Math.round(((b.currentPage || 1) / b.totalPages) * 100)) : 0;
                 const linkedSubjects = (b.subjectIds || []).map(id => State.getSubjectById(id)).filter(Boolean);
 
                 return `
-                  <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+                  <div class="card companion-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
                     <div>
                       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
-                        <span class="badge ${b.hasBinary ? 'badge-success' : 'badge-warning'}">${b.hasBinary ? 'PDF Offline Pronto' : 'Referência'}</span>
+                        <span class="badge ${b.hasBinary ? 'badge-success' : 'badge-warning'}">${b.hasBinary ? 'PDF Offline Pronto' : 'Referência — sem PDF local'}</span>
                       </div>
 
                       <h3 style="font-size:0.98rem;margin-bottom:4px;">${Utils.escapeHTML(b.title)}${b.archived?' (Arquivado)':''}</h3>
@@ -427,7 +427,7 @@
 
                     <div style="display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--border-color);padding-top:10px;">
                       <button class="btn btn-primary btn-sm" onclick="PDFReader.openBook('${b.id}')">📖 Ler Agora</button>
-                      <button class="btn btn-secondary btn-sm" onclick="Actions.openBookModal('${b.id}')">Editar</button>
+                      <button class="btn btn-secondary btn-sm" onclick="Actions.openBookModal('${b.id}')">Editar</button><button class="btn btn-secondary btn-sm" onclick="App.navigate('settings');document.getElementById('drivePdfBook') && (document.getElementById('drivePdfBook').value=this.dataset.book)" data-book="${Utils.escapeHTML(b.id)}">PDF no Drive</button>
                       <button class="btn btn-danger btn-sm" onclick="Actions.deleteBook('${b.id}')">Excluir</button><button class="btn btn-secondary btn-sm" onclick="Integrity.removePDF('${b.id}')">Remover PDF local</button><button class="btn btn-secondary btn-sm" onclick="Integrity.archive('books','${b.id}')">${b.archived?'Reativar':'Arquivar'}</button>
                     </div>
                   </div>
@@ -453,12 +453,12 @@
           </div>
 
           ${notes.length === 0 ? `<div class="empty-state"><h3>Nenhuma anotação cadastrada</h3></div>` : `
-            <div class="grid-2">
+            <div class="grid-2 companion-grid">
               ${notes.map(n => {
                 const sub = State.getSubjectById(n.subjectId);
                 const refs = (n.bookIds || []).map(id => State.books.find(b => b.id === id)).filter(Boolean);
                 return `
-                  <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+                  <div class="card companion-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
                     <div>
                       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
                         <span class="badge badge-primary">${Utils.escapeHTML(n.category || 'Fichamento')}</span>
@@ -466,6 +466,7 @@
                       </div>
                       <h3 style="font-size:1rem;margin-bottom:6px;">${Utils.escapeHTML(n.title)}</h3>
                       <p style="font-size:0.86rem;color:var(--text-secondary);white-space:pre-wrap;">${Utils.escapeHTML(n.content)}</p>
+                      ${refs.length ? `<div class="note-references"><strong>Referências:</strong><ul>${refs.map(b=>`<li>${Utils.escapeHTML(b.title)}${b.author ? ` — ${Utils.escapeHTML(b.author)}` : ''}</li>`).join('')}</ul></div>` : ''}
                       ${n.formula ? `<div class="formula-box">${Utils.escapeHTML(n.formula)}</div>` : ''}
                     </div>
                     <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border-color);padding-top:10px;">
@@ -626,7 +627,7 @@
             <button class="btn btn-primary" onclick="Actions.openProjectModal()">+ Novo Projeto</button>
           </div>
 
-          <div class="kanban-board">
+          <div class="kanban-board companion-grid">
             ${columns.map(col => {
               const items = State.projects.filter(p => (p.status || 'backlog') === col.key);
               return `
@@ -693,7 +694,7 @@
           </div>
 
           <div class="grid-2 academic-grid">
-            <div class="card">
+            <div class="card companion-card">
               <div class="card-header"><h3 class="card-title">🧠 Fila de Revisão de Hoje</h3></div>
               ${dueToday.length === 0 ? `<div class="empty-state" style="padding:20px;"><p>Tudo em dia! Conclua conteúdos para gerar revisões.</p></div>` :
                 dueToday.map(c => {
@@ -712,7 +713,7 @@
               }
             </div>
 
-            <div class="card">
+            <div class="card companion-card">
               <div class="card-header"><h3 class="card-title">📆 Próximas Revisões</h3></div>
               ${upcoming.length === 0 ? `<div class="empty-state" style="padding:20px;"><p>Nenhuma revisão futura.</p></div>` :
                 upcoming.slice(0, 8).map(c => {
@@ -737,7 +738,7 @@
         const cfg = State.config || {};
         const isSynced = GoogleDrive.connected();
         return `
-          <div class="grid-2">
+          <div class="grid-2 companion-grid settings-grid">
             <!-- Painel de Privacidade & Sincronização Google Drive -->
             <div class="card" style="display:flex;flex-direction:column;gap:16px;">
               <div>
@@ -827,7 +828,7 @@
                   <button class="btn btn-secondary btn-sm" onclick="BiophysicsTemplate.load()">🧬 Carregar Template Biofísica UFRJ</button>
                   <button class="btn btn-danger btn-sm" onclick="BackupManager.confirmResetAll()">🗑️ Resetar Tudo</button>
                 </div>
-                <button class="btn btn-secondary" onclick="DetachedPDFs.panel()">📁 PDFs desvinculados</button><div id="integrityReportBox" style="margin-top:10px;"></div>
+                <button class="btn btn-secondary" onclick="DetachedPDFs.panel()">📁 PDFs desvinculados</button><button class="btn btn-secondary" onclick="OrbitaPWA.updateInfo()">Central de atualizações</button><div id="integrityReportBox" style="margin-top:10px;"></div>
               </div>
             </div>
           </div>

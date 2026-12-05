@@ -1088,3 +1088,27 @@
  .academic-grade-actions .btn { margin-right:6px; }
  .modal-body .form-grid { grid-template-columns:minmax(0,1fr); }
 }
+
+/* 04.4.4 — complementary modules and reader */
+.companion-grid > *, .companion-card > *, .settings-grid .card > *, .kanban-card > * {min-width:0;overflow-wrap:anywhere;}
+.companion-grid .badge, .settings-grid .badge {white-space:normal;max-width:100%;overflow-wrap:anywhere;}
+.companion-card div[style*="display:flex"], .settings-grid div[style*="display:flex"], .kanban-card div[style*="display:flex"] {flex-wrap:wrap;gap:8px;}
+.companion-grid .btn, .settings-grid .btn, .pdf-toolbar .btn {white-space:normal;max-width:100%;min-height:44px;}
+.note-references {margin-top:12px;padding:10px;background:var(--bg-surface-2);border-radius:8px;font-size:.82rem;overflow-wrap:anywhere;}
+.note-references ul {padding-left:20px;}
+.formula-box {max-width:100%;overflow:auto;}
+.modal-title {min-width:0;overflow-wrap:anywhere;}
+.modal-footer {flex-wrap:wrap;}
+.modal-body select,.modal-body textarea,.settings-grid input,.settings-grid select {max-width:100%;min-width:0;}
+.modal-body pre,.settings-grid pre {white-space:pre-wrap;overflow-wrap:anywhere;}
+.pdf-reader-modal .modal-body {padding:8px;overflow:auto;}
+.pdf-reader-modal .modal-header,.pdf-reader-modal .modal-footer {padding:8px 12px;flex-shrink:0;}
+.pdf-viewer-layout {min-height:0;gap:6px;}
+.pdf-toolbar {padding:6px;gap:6px;flex-shrink:0;}
+.pdf-toolbar > div {min-width:0;max-width:100%;}
+#pdfBookmarksBar {max-height:88px;overflow:auto;flex-shrink:0;}
+.pdf-canvas-container {min-height:120px;padding:12px;display:block;overflow:auto;touch-action:pan-x pan-y pinch-zoom;}
+.pdf-canvas-container canvas {display:block;max-width:none;margin-inline:auto;}
+@media(max-width:960px){.companion-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));}.settings-grid {grid-template-columns:minmax(0,1fr);}}
+@media(max-width:600px){.companion-grid {grid-template-columns:minmax(0,1fr);}.kanban-col {min-height:0;}.companion-card .btn,.settings-grid .btn {flex:1 1 120px;}.settings-grid .btn {margin-block:3px;}.pdf-reader-modal {max-height:100dvh!important;height:100dvh!important;border-radius:0;}.modal-overlay:has(.pdf-reader-modal){padding:0;}.pdf-toolbar > div {width:100%;justify-content:space-between;}.pdf-toolbar .btn {font-size:.72rem;padding:5px 7px;}.pdf-reader-modal .modal-footer {padding-bottom:calc(6px + env(safe-area-inset-bottom,0px));}.pdf-reader-modal .modal-title {font-size:.85rem;}.pdf-reader-modal #pdfPageInput {font-size:16px;}.modal-body textarea {font-size:16px;}}
+@media(max-height:500px){.pdf-reader-modal .modal-body {overflow:auto;}.pdf-viewer-layout {min-height:280px;}.pdf-toolbar .btn {min-height:36px;}}

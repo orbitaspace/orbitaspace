@@ -4,7 +4,7 @@ const OrbitaPWA = (() => {
   let offlineText = 'Verificando recursos…';
   let registration;
   let sequence = 0;
-  const VERSION = '04.4.3';
+  const VERSION = '04.4.4';
   let updateText = 'Verificando versão…', checking = false, applying = false;
   function showUpdate(text) {
     updateText=text;
@@ -73,7 +73,7 @@ const OrbitaPWA = (() => {
         const channel=new MessageChannel();
         const finish=value=>{clearTimeout(timer);channel.port1.close();resolve(value);};
         const timer=setTimeout(()=>finish(false),3000);
-        channel.port1.onmessage=e=>finish(e.data?.version==='04.4.3'&&e.data.ready===true);
+        channel.port1.onmessage=e=>finish(e.data?.version==='04.4.4'&&e.data.ready===true);
         try {controller.postMessage({type:'ORB_OFFLINE_STATUS'},[channel.port2]);} catch {finish(false);}
       });
     }

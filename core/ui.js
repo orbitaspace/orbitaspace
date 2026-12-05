@@ -56,10 +56,12 @@
 
       openModal({ title, bodyHTML, footerHTML = '', xl = false }) {
         const overlay = document.getElementById('genericModal');
+        if(document.getElementById('genericModalBox').classList.contains('pdf-reader-modal')) PDFReader.close();
         const box = document.getElementById('genericModalBox');
         document.getElementById('modalTitle').textContent = title;
         document.getElementById('modalBody').innerHTML = bodyHTML;
         document.getElementById('modalFooter').innerHTML = footerHTML;
+        box.classList.remove('pdf-reader-modal');
         box.classList.toggle('modal-xl', !!xl);
         overlay.classList.add('active');
       },
@@ -69,10 +71,8 @@
         overlay.classList.remove('active');
         document.getElementById('modalBody').innerHTML = '';
         document.getElementById('modalFooter').innerHTML = '';
-        if (PDFReader.currentObjectUrl) {
-          URL.revokeObjectURL(PDFReader.currentObjectUrl);
-          PDFReader.currentObjectUrl = null;
-        }
+        PDFReader.close();
+        document.getElementById('genericModalBox').classList.remove('pdf-reader-modal');
       },
 
       syncHeaderAndBadges() {
