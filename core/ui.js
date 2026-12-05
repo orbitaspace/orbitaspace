@@ -156,6 +156,11 @@
           document.getElementById('navCourseName').textContent = State.config.courseName || 'Graduação';
         }
 
+        const profileButton = document.getElementById('profileAccess');
+        if(profileButton){
+          document.getElementById('headerStudent').textContent = Views.studentName();
+          document.getElementById('headerAvatar').innerHTML = Views.profileAvatar();
+        }
         const sel = document.getElementById('globalSemesterSelect');
         const currentVal = State.activeSemesterId;
         sel.innerHTML = `<option value="ALL">Todos os Semestres (${State.semesters.length})</option>` +

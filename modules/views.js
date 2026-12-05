@@ -1,4 +1,16 @@
     const Views = {
+      studentName(){return [State.profile?.preferredName,State.profile?.fullName,State.config?.studentAlias].find(v=>typeof v==='string'&&v.trim()) || 'Estudante';},
+      safePhoto(value){return typeof value==='string' && value.length<=180000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(value) ? value : '';},
+      profileAvatar(){const photo=Views.safePhoto(State.profile?.photo);return photo?`<img src="${photo}" alt="">`:Utils.escapeHTML(Array.from(Views.studentName().trim()||'E')[0].toUpperCase());},
+      profile(){
+        const p=State.profile||{},c=State.config||{}, esc=Utils.escapeHTML;
+        const row=(label,value)=>`<div class="profile-detail"><span>${label}</span><strong>${esc(value||'Não informado')}</strong></div>`;
+        return `<section class="aurora-hero profile-hero"><span class="profile-avatar profile-avatar-large" aria-hidden="true">${Views.profileAvatar()}</span><div><p class="aurora-eyebrow">MEU ESPAÇO</p><h2>${esc(Views.studentName())}</h2><p>${esc(c.courseName||'Seu curso')} · ${esc(c.institution||'Sua instituição')}</p></div><button class="btn btn-primary" onclick="Actions.openProfile()">Editar perfil</button></section>
+        <div class="profile-grid"><section class="card"><h2 class="card-title">Identidade pessoal</h2>${row('Nome completo',p.fullName)}${row('Nome preferido',p.preferredName)}<p class="profile-hint">A foto é opcional e pode ser removida a qualquer momento.</p></section>
+        <section class="card"><h2 class="card-title">Formação universitária</h2>${row('Instituição',c.institution)}${row('Curso',c.courseName)}${row('Modalidade',p.modality)}${row('Turno',p.shift)}${row('Período',p.period)}${row('Ingresso',p.entry)}${row('Previsão de conclusão',p.graduation)}<button class="btn btn-secondary" onclick="App.navigate('curriculum')">Gerenciar grade e semestres</button></section>
+        <section class="card"><h2 class="card-title">Objetivos acadêmicos</h2>${row('Meta diária',`${c.dailyStudyHours||4} h`)}${row('Objetivos',p.goals)}<button class="btn btn-secondary" onclick="App.navigate('planner')">Ver planejamento</button></section>
+        <section class="card"><h2 class="card-title">Privacidade e armazenamento</h2><p>Seu perfil é salvo neste dispositivo e incluído nos backups acadêmicos e na sincronização do Drive, quando conectada. Não é uma conta pública.</p><button class="btn btn-secondary" onclick="App.navigate('settings')">Privacidade e backup</button></section></div>`;
+      },
       dashboard() {
         const subjects = State.getFilteredSubjects();
         const subjectIds = new Set(subjects.map(s => s.id));
@@ -74,7 +86,7 @@
         return `
           ${onboardingBanner}
 
-          <section class="aurora-hero"><div><p class="aurora-eyebrow">SEU ESPAÇO ACADÊMICO</p><h2>Olá, estudante!</h2><p>Organize seus estudos, acompanhe seu progresso e desenvolva seus projetos.</p></div></section>
+          <section class="aurora-hero"><div><p class="aurora-eyebrow">SEU ESPAÇO ACADÊMICO</p><h2>Olá, ${Utils.escapeHTML(Views.studentName())}!</h2><p>Organize seus estudos, acompanhe seu progresso e desenvolva seus projetos.</p>${State.profile ? `<p class="profile-context">${Utils.escapeHTML([State.config?.institution,State.config?.courseName,State.profile.period].filter(Boolean).join(' · '))}</p>` : ''}</div></section>
           <div class="grid-kpi academic-kpi aurora-metrics">
             ${[
               ['Disciplinas',subjects.length,'No período selecionado','<path d="M2 9l10-5 10 5-10 5zM6 11v6q6 5 12 0v-6"/>','curriculum'],
@@ -798,7 +810,7 @@
                   <div class="form-grid">
                     <div class="form-group">
                       <label class="form-label">Estudo Diário (h)</label>
-                      <input type="number" id="cfgHours" class="form-control" min="1" max="16" step="0.5" value="${cfg.dailyStudyHours || 4}" />
+                      <input type="number" id="cfgHours" class="form-control" min="0.5" max="16" step="0.5" value="${cfg.dailyStudyHours || 4}" />
                     </div>
                     <div class="form-group">
                       <label class="form-label">Frequência Mínima (%)</label>

@@ -1,8 +1,43 @@
     const Actions = {
+      openProfile(){
+        const p=State.profile||{},c=State.config||{},esc=Utils.escapeHTML;
+        const field=(key,label,value,max=120,type='text')=>`<div class="form-group"><label class="form-label" for="pf_${key}">${label}</label><input class="form-control" id="pf_${key}" type="${type}" maxlength="${max}" value="${esc(value||'')}"></div>`;
+        this.profileBaseline=JSON.stringify([State.profile||null,c.institution,c.courseName,c.dailyStudyHours]);
+        UI.openModal({title:'Editar Meu Espaço',bodyHTML:`<form id="profileForm" onsubmit="Actions.saveProfile(event)"><div class="profile-form-grid">${field('fullName','Nome completo',p.fullName)}${field('preferredName','Nome preferido',p.preferredName)}${field('institution','Instituição',c.institution,200)}${field('courseName','Curso',c.courseName,200)}${field('modality','Modalidade / habilitação',p.modality)}${field('shift','Turno',p.shift)}${field('period','Período atual',p.period)}${field('entry','Ingresso',p.entry,7,'month')}${field('graduation','Previsão de conclusão',p.graduation,7,'month')}<div class="form-group"><label for="pf_hours" class="form-label">Meta diária (horas)</label><input id="pf_hours" class="form-control" type="number" min="0.5" max="16" step="0.5" required value="${esc(c.dailyStudyHours||4)}"></div></div><div class="form-group"><label class="form-label" for="pf_goals">Objetivos acadêmicos</label><textarea id="pf_goals" class="form-control" maxlength="2000" rows="4">${esc(p.goals||'')}</textarea></div><div class="form-group"><label class="form-label" for="pf_photo">Foto opcional (JPEG, PNG ou WebP, até 5 MB)</label><input id="pf_photo" type="file" accept="image/jpeg,image/png,image/webp" class="form-control"><label><input id="pf_remove" type="checkbox"> Remover foto atual</label></div><p class="profile-hint">O perfil e a foto reduzida serão incluídos nos backups e na sincronização acadêmica. Todos os campos pessoais são opcionais.</p><button id="pf_save" class="btn btn-primary" type="submit">Salvar perfil</button></form>`});
+      },
+      async compressProfilePhoto(file){
+        if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5*1024*1024)throw Error('Escolha uma imagem JPEG, PNG ou WebP de até 5 MB.');
+        const url=URL.createObjectURL(file);
+        try{const img=new Image();await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(Error('Imagem inválida.'));img.src=url;});
+          const size=Math.min(img.naturalWidth,img.naturalHeight);if(!size)throw Error('Imagem inválida.');const canvas=document.createElement('canvas');canvas.width=canvas.height=256;const ctx=canvas.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,256,256);ctx.drawImage(img,(img.naturalWidth-size)/2,(img.naturalHeight-size)/2,size,size,0,0,256,256);const photo=canvas.toDataURL('image/jpeg',0.8);if(!Views.safePhoto(photo))throw Error('Não foi possível reduzir a foto.');return photo;
+        }finally{URL.revokeObjectURL(url);}
+      },
+      async saveProfile(e){
+        e.preventDefault();const form=e.currentTarget;if(!form.reportValidity()||this.profileSaving)return;
+        const get=k=>document.getElementById('pf_'+k), val=k=>get(k).value.trim();
+        const fields=['fullName','preferredName','modality','shift','period','entry','graduation','goals'];
+        const p=Object.fromEntries(fields.map(k=>[k,val(k)]));const institution=val('institution'),courseName=val('courseName'),dailyStudyHours=Number(val('hours'));
+        if(p.entry&&p.graduation&&p.entry>p.graduation)return UI.toast('A conclusão não pode anteceder o ingresso.','warning');
+        if(!institution||!courseName)return UI.toast('Informe instituição e curso.','warning');
+        const file=get('photo').files[0],remove=get('remove').checked,button=get('save');this.profileSaving=true;button.disabled=true;
+        try{const photo=remove?'':file?await this.compressProfilePhoto(file):Views.safePhoto(State.profile?.photo);
+          if(!form.isConnected)throw Error('Edição cancelada.');
+          await this.commitProfile({...p,photo},{institution,courseName,dailyStudyHours},this.profileBaseline);
+          await State.reloadAll();UI.closeModal();App.renderCurrentView();UI.toast('Perfil salvo!','success');
+        }catch(err){UI.toast(err.message||'Não foi possível salvar o perfil.','warning');}finally{this.profileSaving=false;button.disabled=false;}
+      },
+      commitProfile(profile,academic,baseline){
+        return new Promise((resolve,reject)=>{const tx=DB.db.transaction('meta','readwrite'),store=tx.objectStore('meta');let reason;const a=store.get('course_config'),b=store.get('student_profile');
+          tx.oncomplete=resolve;tx.onabort=()=>reject(reason||tx.error||Error('Perfil não salvo.'));
+          b.onsuccess=()=>{const c=a.result;if(!c||JSON.stringify([b.result||null,c.institution,c.courseName,c.dailyStudyHours])!==baseline){reason=Error('O perfil foi alterado em outra sessão. Feche e abra a edição novamente.');tx.abort();return;}
+            store.put({...c,...academic});store.put({...profile,id:'student_profile'});
+          };
+        });
+      },
       async saveSettings(e) {
         e.preventDefault();
         const updated = {
-          ...State.config,
+          ...await DB.get('meta','course_config'),
           institution: document.getElementById('cfgInst').value.trim(),
           courseName: document.getElementById('cfgCourse').value.trim(),
           dailyStudyHours: parseFloat(document.getElementById('cfgHours').value) || 4,

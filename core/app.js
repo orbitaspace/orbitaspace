@@ -26,6 +26,7 @@
     const App = {
       VIEW_TITLES: {
         dashboard: 'Painel Geral',
+        profile: 'Meu Espaço',
         curriculum: 'Grade & Semestres',
         planner: 'Revisão & Semanal',
         contents: 'Conteúdos & Atividades',
@@ -55,6 +56,8 @@
 
       navigate(viewKey) {
         State.currentView = viewKey;
+        const profileButton=document.getElementById('profileAccess');
+        if(viewKey==='profile')profileButton?.setAttribute('aria-current','page');else profileButton?.removeAttribute('aria-current');
         document.querySelectorAll('.nav-item').forEach(btn => {
           btn.classList.toggle('active', btn.dataset.view === viewKey);
         });
