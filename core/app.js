@@ -50,6 +50,7 @@
           await DB.init();
           await State.reloadAll();
           Alerts.init();
+          GlobalSearch.init();
           this.renderCurrentView();
         } catch (err) {
           console.error('Erro no IndexedDB:', err);
