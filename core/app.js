@@ -28,7 +28,7 @@
         dashboard: 'Painel Geral',
         profile: 'Meu Espaço',
         curriculum: 'Grade & Semestres',
-        planner: 'Revisão & Semanal',
+        planner: 'Agenda & Planejamento',
         contents: 'Conteúdos & Atividades',
         library: 'Biblioteca & PDFs',
         notebook: 'Caderno & Referências',

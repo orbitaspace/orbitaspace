@@ -3,6 +3,7 @@
       activeSemesterId: localStorage.getItem('orbita_v2_active_sem') || 'ALL',
       config: null,
       profile: null,
+      planning: [],
       semesters: [],
       subjects: [],
       contents: [],
@@ -14,11 +15,12 @@
 
       async reloadAll() {
         const [
-          config, profile, semesters, subjects, contents,
+          config, profile, meta, semesters, subjects, contents,
           books, notes, grades, attendance, projects
         ] = await Promise.all([
           DB.get('meta', 'course_config'),
           DB.get('meta', 'student_profile'),
+          DB.getAll('meta'),
           DB.getAll('semesters'),
           DB.getAll('subjects'),
           DB.getAll('contents'),
@@ -31,6 +33,7 @@
 
         this.config = config;
         this.profile = profile;
+        this.planning = meta.filter(r=>r.id.startsWith("planning_"));
         this.semesters = semesters.sort((a, b) => (a.order || 0) - (b.order || 0));
         this.subjects = subjects.map(s => ({
           ...s,

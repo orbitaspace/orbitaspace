@@ -63,6 +63,7 @@
           deadlineItems.push({ id: p.id, category: 'Trabalho / Projeto', title: p.title, subject: sub, dueDate: p.deadline, info, navTarget: 'projects' });
         });
 
+        deadlineItems.push(...Planning.upcoming(today));
         deadlineItems.sort((a, b) => (a.info.diff ?? 9999) - (b.info.diff ?? 9999));
         const overdueCount = deadlineItems.filter(d => d.info.isOverdue).length;
 
@@ -670,7 +671,8 @@
         `;
       },
 
-      planner() {
+      planner() { return Planning.render(); },
+      reviewPlanner() {
         const today = Utils.todayISO();
         const dailyHours = State.config?.dailyStudyHours || 4;
         const subjects = State.getFilteredSubjects();
