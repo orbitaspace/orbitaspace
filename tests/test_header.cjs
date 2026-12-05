@@ -1,0 +1,8 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const html=fs.readFileSync('index.html','utf8'),css=fs.readFileSync('styles/main.css','utf8');
+const header=html.match(/<header class="topbar">[\s\S]*?<\/header>/)[0];
+assert(!header.includes('ThemeManager'));assert.equal((html.match(/data-theme-choice=/g)||[]).length,2);assert(html.indexOf('data-theme-choice=')<html.indexOf('</aside>'));
+for(const id of ['globalSemesterSelect','globalStopwatchPill','swDisplay','swToggleBtn'])assert.equal((html.match(new RegExp('id="'+id+'"','g'))||[]).length,1);
+assert(header.includes('for="globalSemesterSelect"'));assert(header.includes('App.changeActiveSemester(this.value)'));assert(header.includes('Stopwatch.toggle()'));assert(header.includes('Stopwatch.reset()'));assert(header.includes('id="headerExtensions" hidden'));assert(css.includes('.topbar-extensions[hidden]{display:none}'));
+const buttons=['light','dark'].map(theme=>({dataset:{themeChoice:theme},setAttribute(k,v){this[k]=v}}));let saved,active;const ctx={document:{documentElement:{setAttribute(k,v){active=v}},querySelectorAll:()=>buttons},localStorage:{setItem(k,v){saved=v},getItem:()=>saved},window:{matchMedia:()=>({matches:false})}};vm.createContext(ctx);vm.runInContext(fs.readFileSync('core/theme.js','utf8')+'\nthis.t=ThemeManager',ctx);for(const theme of ['dark','light']){ctx.t.apply(theme);assert.equal(active,theme);assert.equal(saved,theme);assert.equal(buttons.find(b=>b.dataset.themeChoice===theme)['aria-pressed'],'true');assert.equal(buttons.find(b=>b.dataset.themeChoice!==theme)['aria-pressed'],'false');ctx.t.init();assert.equal(active,theme)}
+console.log('PASS: seletor exclusivo, cronômetro, filtro, área futura oculta e persistência dos temas');
