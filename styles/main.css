@@ -1027,3 +1027,23 @@
   .deadline-card-footer > span { min-width: 0; flex: 1 1 120px; }
   .deadline-card-footer .btn { min-height: 44px; }
 }
+
+/* Adaptive navigation: one canonical menu, supplementary shortcuts. */
+.adaptive-nav { display:none; }
+.nav-toggle { display:grid; place-items:center; min-width:44px; min-height:44px; }
+.nav-item:focus-visible,.nav-toggle:focus-visible { outline:2px solid var(--primary); outline-offset:-2px; }
+@media (min-width:961px) {
+ body.nav-collapsed .sidebar { transform:translateX(-100%); visibility:hidden; }
+ body.nav-collapsed .main-wrapper { margin-left:0; }
+}
+@media (min-width:601px) and (max-width:960px) {
+ .adaptive-nav { display:flex; flex-direction:column; gap:6px; position:fixed; left:0; top:0; bottom:0; width:72px; padding:12px 4px; background:var(--bg-surface); border-right:1px solid var(--border-color); z-index:35; overflow-y:auto; }
+ .main-wrapper { margin-left:72px; }
+}
+@media (max-width:600px) {
+ .adaptive-nav { display:flex; position:fixed; bottom:0; left:0; right:0; padding:4px 2px calc(4px + env(safe-area-inset-bottom,0px)); background:var(--bg-surface); border-top:1px solid var(--border-color); z-index:35; }
+ .adaptive-nav .nav-item { flex:1; min-width:0; }
+ .main-wrapper { padding-bottom:calc(76px + env(safe-area-inset-bottom,0px)); }
+}
+.adaptive-nav .nav-item { flex-direction:column; justify-content:center; gap:4px; padding:6px 2px; min-height:52px; font-size:0.68rem; text-align:center; white-space:nowrap; }
+.adaptive-nav .nav-item svg { width:22px; height:22px; }

@@ -14,6 +14,7 @@
 
       async init() {
         ThemeManager.init();
+        UI.initNavigation();
         Stopwatch.init();
         try {
           await DB.init();

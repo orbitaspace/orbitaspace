@@ -57,3 +57,6 @@ Publicação: backup ZIP, sincronizar, desativar automático, manter uma janela 
 
 
 04.4.1.1 — Correção de prazos: cards até 600 px, tabela com rolagem interna acima disso e largura mínima nas demais tabelas. Sem mudança de dados. Atualize pela Central; preserve backups. Teste 320/390 px, ambos os temas, ações Abrir e transição 600/601 px.
+
+FASE 04.4.2 — Navegação adaptativa
+Desktop: botão no cabeçalho recolhe ou expande o menu. Tablet: atalhos laterais. Celular: atalhos inferiores. Mais abre todos os módulos e controles. Preferência desktop local. Sem alteração de dados acadêmicos.

@@ -1,14 +1,46 @@
     const UI = {
+      toggleNavigation() {
+        if (matchMedia('(min-width: 961px)').matches) {
+          const collapsed = document.body.classList.toggle('nav-collapsed');
+          try { localStorage.setItem('orbita_nav_collapsed', String(collapsed)); } catch (_) {}
+          this.syncNavigation();
+        } else this.toggleSidebar(!document.getElementById('sidebar').classList.contains('open'));
+      },
+      syncNavigation() {
+        const desktop = matchMedia('(min-width: 961px)').matches;
+        const sb = document.getElementById('sidebar');
+        const open = sb.classList.contains('open');
+        const expanded = desktop ? !document.body.classList.contains('nav-collapsed') : open;
+        document.getElementById('navToggle').setAttribute('aria-expanded', String(expanded));
+        document.getElementById('navMore').setAttribute('aria-expanded', String(open && !desktop));
+        sb.inert = !desktop && !open;
+        document.querySelector('.main-wrapper').inert = !desktop && open;
+        document.querySelector('.adaptive-nav').inert = !desktop && open;
+        document.querySelectorAll('.nav-item[data-view]').forEach(btn => {
+          const active = btn.dataset.view === State.currentView;
+          btn.classList.toggle('active', active);
+          if (active) btn.setAttribute('aria-current','page'); else btn.removeAttribute('aria-current');
+        });
+        document.getElementById('navMore').classList.toggle('active', !['dashboard','contents','planner','library'].includes(State.currentView));
+      },
+      initNavigation() {
+        try { document.body.classList.toggle('nav-collapsed',localStorage.getItem('orbita_nav_collapsed')==='true'); } catch (_) {}
+        const mq = matchMedia('(min-width: 961px)');
+        mq.addEventListener('change',()=>this.toggleSidebar(false));
+        document.addEventListener('keydown',e=>{if(e.key==='Escape' && document.getElementById('sidebar').classList.contains('open'))this.toggleSidebar(false);});
+        this.syncNavigation();
+      },
       toggleSidebar(open) {
         const sb = document.getElementById('sidebar');
         const bd = document.getElementById('drawerBackdrop');
-        if (open) {
-          sb.classList.add('open');
-          bd.classList.add('open');
-        } else {
-          sb.classList.remove('open');
-          bd.classList.remove('open');
-        }
+        const wasOpen = sb.classList.contains('open');
+        open = !!open && !matchMedia('(min-width: 961px)').matches;
+        if(open && !wasOpen) this.navReturnFocus = document.activeElement;
+        sb.classList.toggle('open',open);
+        bd.classList.toggle('open',open);
+        this.syncNavigation();
+        if(open && !wasOpen) sb.querySelector('button').focus();
+        if(!open && wasOpen && this.navReturnFocus?.getClientRects().length) this.navReturnFocus.focus();
       },
 
       toast(message, type = 'info') {
