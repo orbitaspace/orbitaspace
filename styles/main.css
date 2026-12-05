@@ -1253,3 +1253,7 @@ button:disabled,button[aria-disabled="true"] {opacity:.65;cursor:not-allowed;}
 .study-timer{text-align:center}.study-clock{font-size:clamp(2rem,8vw,4rem);font-variant-numeric:tabular-nums;letter-spacing:.04em;margin:1rem auto;padding:1.2rem;border:2px solid #9b83e5;border-radius:24px;max-width:340px}.study-timer .learning-actions{justify-content:center}.study-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
 
 .prod-calendar{display:grid;grid-template-columns:repeat(auto-fit,minmax(30px,1fr));gap:4px}.prod-calendar span{padding:6px;text-align:center;border-radius:5px;background:color-mix(in srgb,#a78bfa calc(var(--activity)*85%),transparent);border:1px solid #a78bfa55}.cl-material progress{max-width:100%;accent-color:#a78bfa}
+
+.prod-bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px;max-height:340px;overflow:auto}.prod-bars progress{width:100%}.prod-bars small{display:block}.study-timer:has(+ .card) {scroll-margin-top:12px}
+
+.station-focus .study-timer{min-height:65vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}.station-focus .study-clock{font-size:clamp(2rem,8vw,5rem)}

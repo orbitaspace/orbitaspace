@@ -84,6 +84,7 @@
         const container = document.getElementById('viewContainer');
         const renderer = Views[State.currentView] || Views.dashboard;
         container.dataset.module = State.currentView;
+        container.classList.toggle("station-focus",State.currentView=== "station" && typeof StudyStation!=="undefined" && StudyStation.focus && !!StudyStation.draft);
         container.innerHTML = renderer();
         UI.enhanceControls(container);
         if(typeof Alerts!=='undefined')Alerts.refresh();
