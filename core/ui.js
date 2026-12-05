@@ -43,6 +43,40 @@
         if(!open && wasOpen && this.navReturnFocus?.getClientRects().length) this.navReturnFocus.focus();
       },
 
+      // Adjust only form dialogs to the visible viewport; never intercept gestures.
+      initMobileViewport() {
+        const viewport = window.visualViewport;
+        if (!viewport) return;
+        let frame = 0;
+        const update = () => {
+          frame = 0;
+          const overlay = document.getElementById('genericModal');
+          const box = document.getElementById('genericModalBox');
+          const field = document.activeElement;
+          const editing = overlay?.classList.contains('active') && !box?.classList.contains('pdf-reader-modal') && overlay.contains(field) && field.matches('input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=button]):not([type=submit]),textarea,[contenteditable=true]');
+          const use = matchMedia('(any-pointer: coarse)').matches && editing && Math.abs(viewport.scale - 1) < 0.02;
+          if (use) {
+            overlay.style.setProperty('--mobile-visible-height', `${Math.max(1, viewport.height)}px`);
+            overlay.style.setProperty('--mobile-visible-top', `${viewport.offsetTop}px`);
+            const body = document.getElementById('modalBody');
+            if (body?.contains(field)) {
+              const r = field.getBoundingClientRect(), b = body.getBoundingClientRect();
+              if (r.bottom > b.bottom - 12) body.scrollTop += r.bottom - b.bottom + 12;
+              else if (r.top < b.top + 12) body.scrollTop -= b.top + 12 - r.top;
+            }
+          } else {
+            overlay?.style.removeProperty('--mobile-visible-height');
+            overlay?.style.removeProperty('--mobile-visible-top');
+          }
+        };
+        const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+        viewport.addEventListener('resize', schedule);
+        viewport.addEventListener('scroll', schedule);
+        document.addEventListener('focusin', schedule);
+        document.addEventListener('focusout', schedule);
+        window.addEventListener('resize', schedule);
+        this.refreshMobileViewport = schedule;
+      },
       enhanceControls(root) {
         if (!root) return;
         root.querySelectorAll('.form-group').forEach(group => {
@@ -103,6 +137,8 @@
       closeModal() {
         const overlay = document.getElementById('genericModal');
         overlay.classList.remove('active');
+        overlay.style.removeProperty('--mobile-visible-height');
+        overlay.style.removeProperty('--mobile-visible-top');
         overlay.setAttribute('aria-hidden','true');
         document.querySelector('.app-shell')?.removeAttribute('inert');
         this.syncNavigation();

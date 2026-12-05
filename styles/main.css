@@ -1178,3 +1178,42 @@ button:disabled,button[aria-disabled="true"] {opacity:.65;cursor:not-allowed;}
 .topbar-extensions[hidden]{display:none}.topbar-extensions:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:10px;min-width:0}
 @media(max-width:960px){.topbar{gap:6px 10px}.topbar-actions{gap:6px}}
 @media(max-width:600px){.topbar{grid-template-columns:minmax(0,1fr);padding-block:8px}.topbar-left,.topbar-actions,.academic-context{grid-column:1;grid-row:auto;width:100%}.topbar-actions{justify-content:flex-start}.academic-context .semester-selector{flex:1 1 0;width:auto;max-width:100%;font-size:16px}.stopwatch-pill{max-width:100%;gap:4px}.aurora-theme button{min-height:44px}}
+
+/* 04.5.1 — Integrated mobile interaction; native zoom and scrolling remain available. */
+@media (any-pointer: coarse) {
+  .btn, .icon-btn, .sw-btn, .nav-item, .mobile-menu-btn, .aurora-theme button, .toast button { min-height:44px; }
+  .icon-btn, .sw-btn, .mobile-menu-btn, .toast button { min-width:44px; }
+  .form-control, .semester-selector, .modal-body input:not([type=checkbox]):not([type=radio]), .modal-body select, .modal-body textarea { font-size:16px; min-height:44px; max-width:100%; }
+  .btn, .icon-btn, .sw-btn, .nav-item, .aurora-theme button { touch-action:manipulation; }
+  .btn:not(:disabled):active, .icon-btn:not(:disabled):active, .sw-btn:not(:disabled):active, .nav-item:active, .aurora-theme button:active { box-shadow:inset 0 0 0 2px var(--primary); }
+  .modal-footer { gap:10px; }
+  .modal-body { scroll-padding-block:16px; }
+  .modal-body input[type=checkbox], .modal-body input[type=radio] { min-width:20px; min-height:20px; }
+  .modal-body label:has(input[type=checkbox]), .modal-body label:has(input[type=radio]) { min-height:44px; }
+}
+@media (max-width:960px), (any-pointer:coarse) {
+  .topbar { padding-top:max(10px,env(safe-area-inset-top,0px)); padding-left:max(12px,env(safe-area-inset-left,0px)); padding-right:max(12px,env(safe-area-inset-right,0px)); }
+  .content-container { padding-left:max(12px,env(safe-area-inset-left,0px)); padding-right:max(12px,env(safe-area-inset-right,0px)); }
+  .sidebar { padding-top:env(safe-area-inset-top,0px); padding-left:env(safe-area-inset-left,0px); padding-bottom:env(safe-area-inset-bottom,0px); overflow-y:auto; }
+  .nav-scroll { overscroll-behavior-y:contain; }
+  .modal-overlay:not(:has(.pdf-reader-modal)) { top:var(--mobile-visible-top,0px); bottom:auto; height:100vh; height:var(--mobile-visible-height,100dvh); padding: max(8px,env(safe-area-inset-top,0px)) max(8px,env(safe-area-inset-right,0px)) max(8px,env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px)); }
+  .modal-overlay:not(:has(.pdf-reader-modal)) .modal-box { max-height:100%; }
+  .modal-overlay:not(:has(.pdf-reader-modal)) .modal-box.modal-xl { height:100%; }
+  .modal-overlay:not(:has(.pdf-reader-modal)) .modal-footer { max-height:40%; overflow-y:auto; }
+  .toast-container { right:max(8px,env(safe-area-inset-right,0px)); left:max(8px,env(safe-area-inset-left,0px)); bottom:calc(12px + env(safe-area-inset-bottom,0px)); margin-left:auto; }
+}
+@media (min-width:601px) and (max-width:960px) {
+  .adaptive-nav { width:calc(72px + env(safe-area-inset-left,0px)); padding-left:calc(4px + env(safe-area-inset-left,0px)); padding-top:max(12px,env(safe-area-inset-top,0px)); padding-bottom:max(12px,env(safe-area-inset-bottom,0px)); }
+  .main-wrapper { margin-left:calc(72px + env(safe-area-inset-left,0px)); }
+}
+@media (max-width:600px) {
+  .adaptive-nav { padding-left:max(2px,env(safe-area-inset-left,0px)); padding-right:max(2px,env(safe-area-inset-right,0px)); }
+  .toast-container { bottom:calc(80px + env(safe-area-inset-bottom,0px)); }
+  .modal-footer .btn { flex:1 1 120px; }
+}
+@media (orientation:landscape) and (max-height:500px) and (any-pointer:coarse) {
+  .sidebar-header { min-height:54px; }
+  .sidebar-course-pill { margin-block:4px; }
+  .nav-scroll { flex:1 0 auto; }
+  .modal-overlay:not(:has(.pdf-reader-modal)) .modal-header, .modal-overlay:not(:has(.pdf-reader-modal)) .modal-footer { padding-block:6px; }
+}

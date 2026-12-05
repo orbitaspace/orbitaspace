@@ -15,6 +15,7 @@
       async init() {
         ThemeManager.init();
         UI.initNavigation();
+        UI.initMobileViewport();
         UI.enhanceControls(document);
         document.addEventListener("keydown",e=>UI.modalKey(e));
         Stopwatch.init();
