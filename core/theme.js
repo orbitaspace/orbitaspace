@@ -9,6 +9,7 @@
       apply(theme) {
         document.documentElement.setAttribute('data-theme', theme);
         localStorage.setItem(this.STORAGE_KEY, theme);
+        document.querySelectorAll('[data-theme-choice]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeChoice === theme)));
         const icon = document.getElementById('themeIcon');
         if (icon) icon.textContent = theme === 'dark' ? '☀️' : '🌙';
       },

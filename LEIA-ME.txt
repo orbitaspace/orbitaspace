@@ -76,3 +76,7 @@ Publicar via GitHub Desktop, backup ZIP, sincronização automática desativada,
 FASE 04.4.5 — Aurora Space Minimal
 Paleta clara/escura, componentes compartilhados, foco visível, atalho ao conteúdo, associação de rótulos, avisos acessíveis, foco e Escape em modais, confirmação de descarte em formulários e bloqueio de salvamentos simultâneos por ação. Sem alteração de esquema ou serviços de dados.
 Pendências: testes físicos acumulados 04.4.2, 04.4.3, 04.4.4 e 04.4.5 no tablet (navegação, módulos, PDF, acessibilidade, integração e regressão); interrupção real e corrupção de atualização 04.3. Testes com leitor de tela, contraste integral e navegador real ainda necessários. Não constitui certificação WCAG.
+
+04.4.5.1 — Reformulação Aurora Space Minimal
+Painel reconstruído com indicadores reais, progresso de conteúdos, calendário do mês atual com prazos, compromissos, leitura, revisões e projetos. Menu e componentes compartilhados redesenhados. Não há pesquisa global, notificações ou miniatura PDF embutida; leitura abre o leitor existente. Os demais módulos mantêm sua estrutura funcional com novo acabamento compartilhado. Sem alteração de banco, Drive ou backups.
+Pendências: inspeção visual real e acessibilidade com leitor de tela; tablet físico e integração 04.4.2, 04.4.3, 04.4.4, 04.4.5 e 04.4.5.1; interrupção e corrupção real de atualização 04.3. Atualizar pela Central, sem limpar dados. Exportar ZIP antes de atualizar.

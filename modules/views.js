@@ -74,33 +74,64 @@
         return `
           ${onboardingBanner}
 
-          <div class="grid-kpi academic-kpi">
-            <div class="kpi-card">
-              <div class="kpi-label"><span>Média Geral / CR</span><span>🎓</span></div>
-              <div class="kpi-value">${overallAvg}</div>
-              <div class="kpi-sub">${subjectAverages.length} disciplina(s) avaliadas</div>
-            </div>
-
-            <div class="kpi-card">
-              <div class="kpi-label"><span>Progresso Acadêmico</span><span>📚</span></div>
-              <div class="kpi-value">${progressPct}%</div>
-              <div class="kpi-sub">${completedContents} de ${contents.length} tópicos concluídos</div>
-            </div>
-
-            <div class="kpi-card">
-              <div class="kpi-label"><span>Revisões Espaçadas</span><span>🧠</span></div>
-              <div class="kpi-value" style="color:${dueReviews.length ? 'var(--warning)' : 'var(--success)'}">${dueReviews.length}</div>
-              <div class="kpi-sub">Meta diária: ${State.config?.dailyStudyHours || 4}h</div>
-            </div>
-
-            <div class="kpi-card">
-              <div class="kpi-label"><span>Prazos & Atrasos</span><span>⏳</span></div>
-              <div class="kpi-value" style="color:${overdueCount ? 'var(--danger)' : 'var(--primary)'}">${deadlineItems.length}</div>
-              <div class="kpi-sub">${overdueCount > 0 ? `${overdueCount} em atraso!` : 'Nenhum atraso'}</div>
-            </div>
+          <section class="aurora-hero"><div><p class="aurora-eyebrow">SEU ESPAÇO ACADÊMICO</p><h2>Olá, estudante!</h2><p>Organize seus estudos, acompanhe seu progresso e desenvolva seus projetos.</p></div></section>
+          <div class="grid-kpi academic-kpi aurora-metrics">
+            ${[
+              ['Disciplinas',subjects.length,'No período selecionado','<path d="M2 9l10-5 10 5-10 5zM6 11v6q6 5 12 0v-6"/>','curriculum'],
+              ['Atividades',contents.length-completedContents,'Pendentes','<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/>','contents'],
+              ['Média Geral / CR',overallAvg,subjectAverages.length+' disciplina(s) avaliadas','<path d="M5 20v-5M10 20V10M15 20V6M20 20V3"/>','grades'],
+              ['Projetos',State.projects.filter(p=>p.status!=='done').length,'Não concluídos','<path d="M9 3h6M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 15h8"/>','projects']
+            ].map(([label,value,sub,icon,target])=>`<button class="kpi-card aurora-metric" onclick="App.navigate('${target}')"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${icon}</svg><div><div class="kpi-label">${label}</div><div class="kpi-value">${value}</div><div class="kpi-sub">${sub}</div></div></button>`).join('')}
           </div>
+          <div class="aurora-overview">
+            <section class="card aurora-progress"><div class="card-header"><h2 class="card-title">Progresso acadêmico</h2><button class="btn btn-secondary btn-sm" onclick="App.navigate('contents')">Ver conteúdos</button></div><div class="aurora-progress-body"><div class="aurora-ring" style="--pct:${progressPct}%"><div><strong>${progressPct}%</strong><small>concluído</small></div></div><div><strong>${completedContents} de ${contents.length}</strong><p>Conteúdos concluídos</p><div class="progress-track"><div class="progress-fill" style="width:${progressPct}%"></div></div><p>${dueReviews.length} revisão(ões) pendente(s) · Meta diária: ${State.config?.dailyStudyHours || 4}h</p></div></div></section>
+            <section class="card"><div class="card-header"><h2 class="card-title">Próximos compromissos</h2><button class="btn btn-secondary btn-sm" onclick="App.navigate('planner')">Agenda</button></div>${deadlineItems.slice(0,3).map(item=>`<div class="aurora-list-row"><div><strong>${Utils.escapeHTML(item.title)}</strong><small>${Utils.formatDate(item.dueDate)} · ${Utils.escapeHTML(item.category)}</small></div><button class="btn btn-secondary btn-sm" onclick="App.navigate('${item.navTarget}')">Abrir</button></div>`).join('') || '<p class="aurora-empty">Nenhum compromisso com prazo.</p>'}</section>
+            <section class="card"><div class="card-header"><h2 class="card-title">Calendário</h2></div>${Views.auroraCalendar(today,deadlineItems)}<small class="aurora-empty">Dias destacados: prazos cadastrados.</small></section>
+          </div>
+          <div class="grid-2 academic-grid aurora-resources">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">📖 Continuar Leitura</h2>
+                <button class="btn btn-secondary btn-sm" onclick="App.navigate('library')">Biblioteca</button>
+              </div>
+              ${State.books.length === 0 ? `<div class="empty-state" style="padding:24px;"><p>Nenhum livro importado.</p></div>` : State.books.filter(b=>!b.archived).slice(0, 4).map(b => {
+                const pct = b.totalPages ? Math.min(100, Math.round((b.currentPage / b.totalPages) * 100)) : 0;
+                return `
+                  <div style="padding:12px 0;border-bottom:1px solid var(--border-color);display:flex;justify-content:space-between;align-items:center;gap:12px;">
+                    <div style="min-width:0;flex:1;">
+                      <div style="font-weight:600;font-size:0.9rem;overflow-wrap:anywhere;min-width:0;">${Utils.escapeHTML(b.title)}</div>
+                      <div style="font-size:0.78rem;color:var(--text-muted);margin:3px 0 6px;">Pág. ${b.currentPage || 1} de ${b.totalPages || '?'} (${pct}%)</div>
+                      <div class="progress-track"><div class="progress-fill" style="width:${pct}%;background:var(--primary);"></div></div>
+                    </div>
+                    <button class="btn btn-primary btn-sm" onclick="PDFReader.openBook('${b.id}')">Abrir</button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
 
-          <div class="card" style="margin-bottom:20px;">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">⚡ Revisões para Hoje</h2>
+                <button class="btn btn-secondary btn-sm" onclick="App.navigate('planner')">Planejador</button>
+              </div>
+              ${dueReviews.length === 0 ? `<div class="empty-state" style="padding:24px;"><p>Nenhuma revisão atrasada! 🎉</p></div>` : dueReviews.slice(0, 5).map(c => {
+                const sub = State.getSubjectById(c.subjectId);
+                return `
+                  <div class="academic-review-row" style="padding:10px 0;border-bottom:1px solid var(--border-color);display:flex;justify-content:space-between;align-items:center;gap:10px;">
+                    <div>
+                      <span class="badge" style="background:${sub?.color || '#64748b'}22;color:${sub?.color || '#64748b'};margin-bottom:4px;">${Utils.escapeHTML(sub?.code || 'Disc')}</span>
+                      <div style="font-weight:600;font-size:0.88rem;">${Utils.escapeHTML(c.title)}</div>
+                      <div style="font-size:0.76rem;color:var(--text-muted);">Estágio ${c.reviewStage || 1} • Venceu em ${Utils.formatDate(c.nextReviewDate)}</div>
+                    </div>
+                    <button class="btn btn-success btn-sm" onclick="Actions.completeSpacedReview('${c.id}')">✓ Revisado</button>
+                  </div>
+                `;
+              }).join('')}
+              ${lowAttendanceSubs.length > 0 ? `<div style="margin-top:14px;padding:10px;border-radius:8px;background:var(--danger-soft);color:var(--danger);font-size:0.82rem;font-weight:600;">⚠️ Atenção: ${lowAttendanceSubs.length} disciplina(s) com frequência abaixo de ${minAtt}%!</div>` : ''}
+            </div>
+            <section class="card"><div class="card-header"><h2 class="card-title">Projetos de pesquisa</h2><button class="btn btn-secondary btn-sm" onclick="App.navigate('projects')">Ver projetos</button></div>${State.projects.slice(0,4).map(p=>`<div class="aurora-list-row"><div><strong>${Utils.escapeHTML(p.title)}</strong><small>${p.status==='done'?'Concluído':p.status==='in_progress'?'Em andamento':p.status==='review'?'Revisão':'Planejamento'}</small></div></div>`).join('') || '<p class="aurora-empty">Nenhum projeto cadastrado.</p>'}</section>
+          </div>
+          <div class="card aurora-deadlines" style="margin-bottom:20px;">
             <div class="card-header">
               <div>
                 <h2 class="card-title">📅 Prazos, Provas, Trabalhos & Atrasos</h2>
@@ -156,51 +187,15 @@
             `}
           </div>
 
-          <div class="grid-2 academic-grid">
-            <div class="card">
-              <div class="card-header">
-                <h2 class="card-title">📖 Continuar Leitura</h2>
-                <button class="btn btn-secondary btn-sm" onclick="App.navigate('library')">Biblioteca</button>
-              </div>
-              ${State.books.length === 0 ? `<div class="empty-state" style="padding:24px;"><p>Nenhum livro importado.</p></div>` : State.books.filter(b=>!b.archived).slice(0, 4).map(b => {
-                const pct = b.totalPages ? Math.min(100, Math.round((b.currentPage / b.totalPages) * 100)) : 0;
-                return `
-                  <div style="padding:12px 0;border-bottom:1px solid var(--border-color);display:flex;justify-content:space-between;align-items:center;gap:12px;">
-                    <div style="min-width:0;flex:1;">
-                      <div style="font-weight:600;font-size:0.9rem;overflow-wrap:anywhere;min-width:0;">${Utils.escapeHTML(b.title)}</div>
-                      <div style="font-size:0.78rem;color:var(--text-muted);margin:3px 0 6px;">Pág. ${b.currentPage || 1} de ${b.totalPages || '?'} (${pct}%)</div>
-                      <div class="progress-track"><div class="progress-fill" style="width:${pct}%;background:var(--primary);"></div></div>
-                    </div>
-                    <button class="btn btn-primary btn-sm" onclick="PDFReader.openBook('${b.id}')">Abrir</button>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-
-            <div class="card">
-              <div class="card-header">
-                <h2 class="card-title">⚡ Revisões para Hoje</h2>
-                <button class="btn btn-secondary btn-sm" onclick="App.navigate('planner')">Planejador</button>
-              </div>
-              ${dueReviews.length === 0 ? `<div class="empty-state" style="padding:24px;"><p>Nenhuma revisão atrasada! 🎉</p></div>` : dueReviews.slice(0, 5).map(c => {
-                const sub = State.getSubjectById(c.subjectId);
-                return `
-                  <div class="academic-review-row" style="padding:10px 0;border-bottom:1px solid var(--border-color);display:flex;justify-content:space-between;align-items:center;gap:10px;">
-                    <div>
-                      <span class="badge" style="background:${sub?.color || '#64748b'}22;color:${sub?.color || '#64748b'};margin-bottom:4px;">${Utils.escapeHTML(sub?.code || 'Disc')}</span>
-                      <div style="font-weight:600;font-size:0.88rem;">${Utils.escapeHTML(c.title)}</div>
-                      <div style="font-size:0.76rem;color:var(--text-muted);">Estágio ${c.reviewStage || 1} • Venceu em ${Utils.formatDate(c.nextReviewDate)}</div>
-                    </div>
-                    <button class="btn btn-success btn-sm" onclick="Actions.completeSpacedReview('${c.id}')">✓ Revisado</button>
-                  </div>
-                `;
-              }).join('')}
-              ${lowAttendanceSubs.length > 0 ? `<div style="margin-top:14px;padding:10px;border-radius:8px;background:var(--danger-soft);color:var(--danger);font-size:0.82rem;font-weight:600;">⚠️ Atenção: ${lowAttendanceSubs.length} disciplina(s) com frequência abaixo de ${minAtt}%!</div>` : ''}
-            </div>
-          </div>
         `;
       },
 
+      auroraCalendar(today, items) {
+        const [year,month,day]=today.split('-').map(Number);
+        const first=new Date(year,month-1,1), count=new Date(year,month,0).getDate(), offset=(first.getDay()+6)%7;
+        const dates=new Set(items.map(i=>i.dueDate));
+        return `<div class="aurora-calendar-title">${first.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}</div><div class="aurora-calendar" role="group" aria-label="Calendário do mês atual">${['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].map(d=>`<small>${d}</small>`).join('')}${Array.from({length:offset},()=>'<span aria-hidden="true"></span>').join('')}${Array.from({length:count},(_,i)=>{const n=i+1,key=`${year}-${String(month).padStart(2,'0')}-${String(n).padStart(2,'0')}`;return `<span class="${n===day?'today ':''}${dates.has(key)?'has-deadline':''}" aria-label="${n}${n===day?', hoje':''}${dates.has(key)?', com prazo':''}">${n}</span>`;}).join('')}</div>`;
+      },
       curriculum() {
         const subjects = State.getFilteredSubjects(true);
         const days = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
