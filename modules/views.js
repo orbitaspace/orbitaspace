@@ -74,7 +74,7 @@
         return `
           ${onboardingBanner}
 
-          <div class="grid-kpi">
+          <div class="grid-kpi academic-kpi">
             <div class="kpi-card">
               <div class="kpi-label"><span>Média Geral / CR</span><span>🎓</span></div>
               <div class="kpi-value">${overallAvg}</div>
@@ -106,7 +106,7 @@
                 <h2 class="card-title">📅 Prazos, Provas, Trabalhos & Atrasos</h2>
                 <p style="font-size:0.8rem;color:var(--text-secondary);margin-top:2px;">Acompanhamento unificado com contagem regressiva de dias.</p>
               </div>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <div class="academic-actions" style="display:flex;gap:8px;flex-wrap:wrap;">
                 ${overdueCount > 0 ? `<span class="badge badge-danger">⚠️ ${overdueCount} Atrasado(s)</span>` : `<span class="badge badge-success">✓ Sem atrasos</span>`}
                 <button class="btn btn-secondary btn-sm" onclick="App.navigate('contents')">+ Conteúdo</button>
                 <button class="btn btn-secondary btn-sm" onclick="App.navigate('grades')">+ Prova</button>
@@ -156,7 +156,7 @@
             `}
           </div>
 
-          <div class="grid-2">
+          <div class="grid-2 academic-grid">
             <div class="card">
               <div class="card-header">
                 <h2 class="card-title">📖 Continuar Leitura</h2>
@@ -167,7 +167,7 @@
                 return `
                   <div style="padding:12px 0;border-bottom:1px solid var(--border-color);display:flex;justify-content:space-between;align-items:center;gap:12px;">
                     <div style="min-width:0;flex:1;">
-                      <div style="font-weight:600;font-size:0.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${Utils.escapeHTML(b.title)}</div>
+                      <div style="font-weight:600;font-size:0.9rem;overflow-wrap:anywhere;min-width:0;">${Utils.escapeHTML(b.title)}</div>
                       <div style="font-size:0.78rem;color:var(--text-muted);margin:3px 0 6px;">Pág. ${b.currentPage || 1} de ${b.totalPages || '?'} (${pct}%)</div>
                       <div class="progress-track"><div class="progress-fill" style="width:${pct}%;background:var(--primary);"></div></div>
                     </div>
@@ -185,7 +185,7 @@
               ${dueReviews.length === 0 ? `<div class="empty-state" style="padding:24px;"><p>Nenhuma revisão atrasada! 🎉</p></div>` : dueReviews.slice(0, 5).map(c => {
                 const sub = State.getSubjectById(c.subjectId);
                 return `
-                  <div style="padding:10px 0;border-bottom:1px solid var(--border-color);display:flex;justify-content:space-between;align-items:center;gap:10px;">
+                  <div class="academic-review-row" style="padding:10px 0;border-bottom:1px solid var(--border-color);display:flex;justify-content:space-between;align-items:center;gap:10px;">
                     <div>
                       <span class="badge" style="background:${sub?.color || '#64748b'}22;color:${sub?.color || '#64748b'};margin-bottom:4px;">${Utils.escapeHTML(sub?.code || 'Disc')}</span>
                       <div style="font-weight:600;font-size:0.88rem;">${Utils.escapeHTML(c.title)}</div>
@@ -206,7 +206,7 @@
         const days = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
 
         return `
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap;">
+          <div class="academic-heading" style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap;">
             <div>
               <h2 style="font-size:1.1rem;font-weight:700;">Semestres, Grade & Ementa</h2>
               <p style="font-size:0.84rem;color:var(--text-secondary);">Gerencie períodos letivos, horários e os tópicos programáticos das disciplinas.</p>
@@ -220,7 +220,7 @@
           <div class="card" style="margin-bottom:20px;">
             <div class="card-header"><h3 class="card-title">🗓️ Semestres / Períodos</h3></div>
             ${State.semesters.length === 0 ? `<div class="empty-state"><h3>Nenhum semestre cadastrado</h3></div>` : `
-              <div class="grid-3">
+              <div class="grid-3 academic-grid">
                 ${State.semesters.map(sem => {
                   const count = State.subjects.filter(s => s.semesterId === sem.id).length;
                   const statusMap = { active: ['Em Andamento', 'badge-success'], completed: ['Concluído', 'badge-neutral'], planned: ['Planejado', 'badge-primary'] };
@@ -232,7 +232,7 @@
                         <span class="badge ${stClass}">${stLabel}</span>
                       </div>
                       <div style="font-size:0.78rem;color:var(--text-muted);margin:6px 0 10px;">${Utils.formatDate(sem.startDate)} até ${Utils.formatDate(sem.endDate)} • ${count} disciplina(s)</div>
-                      <div style="display:flex;gap:8px;">
+                      <div class="academic-actions" style="display:flex;gap:8px;">
                         <button class="btn btn-secondary btn-sm" onclick="App.changeActiveSemester('${sem.id}')">Filtrar</button>
                         <button class="btn btn-secondary btn-sm" onclick="Actions.openSemesterModal('${sem.id}')">Editar</button>
                         <button class="btn btn-danger btn-sm" onclick="Actions.deleteSemester('${sem.id}')">Excluir</button>
@@ -246,7 +246,7 @@
 
           <div class="card" style="margin-bottom:20px;">
             <div class="card-header"><h3 class="card-title">🕒 Grade Horária Semanal</h3></div>
-            <div class="schedule-grid">
+            <div class="schedule-grid academic-schedule" aria-label="Grade horária por dia">
               ${days.map(day => {
                 const daySubs = subjects.filter(s => !s.archived && s.day === day);
                 return `
@@ -269,7 +269,7 @@
           <div class="card">
             <div class="card-header"><h3 class="card-title">📘 Disciplinas & Tópicos de Ementa (${subjects.length})</h3></div>
             ${subjects.length === 0 ? `<div class="empty-state"><h3>Nenhuma disciplina neste filtro</h3></div>` : `
-              <div class="grid-3">
+              <div class="grid-3 academic-grid">
                 ${subjects.map(sub => {
                   const sem = State.getSemesterById(sub.semesterId);
                   const topics = sub.topics || [];
@@ -296,16 +296,16 @@
                                 <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:0.79rem;padding:4px 6px;border-radius:6px;background:var(--bg-surface-2);">
                                   <label style="display:flex;align-items:center;gap:6px;cursor:pointer;flex:1;min-width:0;">
                                     <input type="checkbox" ${t.completed ? 'checked' : ''} onchange="Actions.toggleSubjectTopic('${sub.id}', '${t.id}')" />
-                                    <span style="${t.completed ? 'text-decoration:line-through;color:var(--text-muted);' : ''}white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${Utils.escapeHTML(t.title)}">${Utils.escapeHTML(t.title)}</span>
+                                    <span style="${t.completed ? 'text-decoration:line-through;color:var(--text-muted);' : ''}overflow-wrap:anywhere;min-width:0;" title="${Utils.escapeHTML(t.title)}">${Utils.escapeHTML(t.title)}</span>
                                   </label>
-                                  <button onclick="Actions.deleteSubjectTopic('${sub.id}', '${t.id}')" style="color:var(--danger);font-size:0.75rem;padding:0 4px;" title="Remover">✕</button>
+                                  <button onclick="Actions.deleteSubjectTopic('${sub.id}', '${t.id}')" style="color:var(--danger);font-size:0.75rem;padding:0 4px;" aria-label="Remover tópico" title="Remover">✕</button>
                                 </div>
                               `).join('')}
                             </div>
                           `}
                         </div>
                       </div>
-                      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                      <div class="academic-actions" style="display:flex;gap:8px;flex-wrap:wrap;">
                         <button class="btn btn-secondary btn-sm" onclick="Actions.openSubjectModal('${sub.id}')">Editar</button>
                         <button class="btn btn-danger btn-sm" onclick="Actions.deleteSubject('${sub.id}')">Excluir</button><button class="btn btn-secondary btn-sm" onclick="Integrity.archive('subjects','${sub.id}')">${sub.archived?'Reativar':'Arquivar'}</button>
                       </div>
@@ -324,7 +324,7 @@
         const items = State.contents.filter(c => subjectIds.has(c.subjectId));
 
         return `
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap;">
+          <div class="academic-heading" style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap;">
             <div>
               <h2 style="font-size:1.1rem;font-weight:700;">Conteúdos & Atividades</h2>
               <p style="font-size:0.84rem;color:var(--text-secondary);">Vincule tópicos e múltiplos livros da Biblioteca a cada conteúdo.</p>
@@ -333,7 +333,7 @@
           </div>
 
           ${items.length === 0 ? `<div class="empty-state"><h3>Nenhum conteúdo cadastrado</h3></div>` : `
-            <div class="grid-3">
+            <div class="grid-3 academic-grid">
               ${items.map(item => {
                 const sub = State.getSubjectById(item.subjectId);
                 const topic = item.topicId ? State.getTopicById(item.topicId) : null;
@@ -363,8 +363,8 @@
                         <div style="font-size:0.74rem;font-weight:700;color:var(--text-secondary);margin-bottom:6px;">📚 Livros Vinculados (${linkedBooks.length}):</div>
                         ${linkedBooks.length === 0 ? `<div style="font-size:0.76rem;color:var(--text-muted);">Nenhum livro.</div>` :
                           linkedBooks.map(b => `
-                            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px;font-size:0.8rem;">
-                              <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${Utils.escapeHTML(b.title)}</span>
+                            <div class="academic-book-row" style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px;font-size:0.8rem;">
+                              <span style="overflow-wrap:anywhere;min-width:0;">${Utils.escapeHTML(b.title)}</span>
                               <button class="btn btn-primary btn-sm" style="padding:3px 8px;font-size:0.72rem;" onclick="PDFReader.openBook('${b.id}', ${item.targetPage || b.currentPage || 1})">Abrir</button>
                             </div>
                           `).join('')
@@ -372,7 +372,7 @@
                       </div>
                     </div>
 
-                    <div style="display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--border-color);padding-top:10px;">
+                    <div class="academic-actions" style="display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid var(--border-color);padding-top:10px;">
                       <button class="btn btn-success btn-sm" onclick="Actions.toggleContentStatus('${item.id}')">${isDone ? 'Reabrir' : '✓ Concluir'}</button>
                       <button class="btn btn-secondary btn-sm" onclick="Actions.openContentModal('${item.id}')">Editar</button>
                       <button class="btn btn-danger btn-sm" onclick="Actions.deleteContent('${item.id}')">Excluir</button>
@@ -488,7 +488,7 @@
         const minGrade = State.config?.minPassingGrade || 7.0;
 
         return `
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap;">
+          <div class="academic-heading" style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap;">
             <div>
               <h2 style="font-size:1.1rem;font-weight:700;">Controle de Notas & Avaliações</h2>
               <p style="font-size:0.84rem;color:var(--text-secondary);">Cálculo ponderado automático (Média mínima: ${minGrade.toFixed(1)}).</p>
@@ -497,7 +497,7 @@
           </div>
 
           ${subjects.length === 0 ? `<div class="empty-state"><h3>Cadastre disciplinas primeiro</h3></div>` : `
-            <div class="grid-2">
+            <div class="grid-2 academic-grid">
               ${subjects.map(sub => {
                 const subGrades = State.grades.filter(g => g.subjectId === sub.id);
                 const validGrades = subGrades.filter(g => g.score !== '' && g.score !== null && !isNaN(parseFloat(g.score)));
@@ -524,18 +524,18 @@
                     </div>
 
                     ${subGrades.length === 0 ? `<p style="font-size:0.82rem;color:var(--text-muted);">Nenhuma avaliação.</p>` : `
-                      <div class="table-responsive">
-                        <table>
+                      <div class="table-responsive academic-grade-table" tabindex="0" role="region" aria-label="Avaliações">
+                        <table aria-label="Notas e avaliações">
                           <thead><tr><th>Avaliação</th><th>Peso</th><th>Nota</th><th>Ações</th></tr></thead>
                           <tbody>
                             ${subGrades.map(g => `
                               <tr>
                                 <td><strong>${Utils.escapeHTML(g.title)}</strong><div style="font-size:0.72rem;color:var(--text-muted);">${Utils.formatDate(g.date)}</div></td>
-                                <td>${g.weight || 1}</td>
-                                <td><strong>${g.score !== '' && g.score !== null ? Number(g.score).toFixed(1) : 'Pendente'}</strong></td>
-                                <td>
-                                  <button class="btn btn-secondary btn-sm" onclick="Actions.openGradeModal('${g.id}')">✎</button>
-                                  <button class="btn btn-danger btn-sm" onclick="Actions.deleteGrade('${g.id}')">✕</button>
+                                <td data-label="Peso">${g.weight || 1}</td>
+                                <td data-label="Nota"><strong>${g.score !== '' && g.score !== null ? Number(g.score).toFixed(1) : 'Pendente'}</strong></td>
+                                <td data-label="Ações" class="academic-grade-actions">
+                                  <button class="btn btn-secondary btn-sm" aria-label="Editar avaliação" onclick="Actions.openGradeModal('${g.id}')">✎</button>
+                                  <button class="btn btn-danger btn-sm" aria-label="Excluir avaliação" onclick="Actions.deleteGrade('${g.id}')">✕</button>
                                 </td>
                               </tr>
                             `).join('')}
@@ -556,7 +556,7 @@
         const minPct = State.config?.minAttendancePct || 75;
 
         return `
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap;">
+          <div class="academic-heading" style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap;">
             <div>
               <h2 style="font-size:1.1rem;font-weight:700;">Controle de Frequência & Faltas</h2>
               <p style="font-size:0.84rem;color:var(--text-secondary);">Monitoramento do limite mínimo de ${minPct}% de presença.</p>
@@ -564,7 +564,7 @@
           </div>
 
           ${subjects.length === 0 ? `<div class="empty-state"><h3>Nenhuma disciplina encontrada</h3></div>` : `
-            <div class="grid-3">
+            <div class="grid-3 academic-grid">
               ${subjects.map(sub => {
                 const att = State.attendance.find(a => a.subjectId === sub.id) || { subjectId: sub.id, totalClasses: 0, absences: 0 };
                 const total = parseInt(att.totalClasses || 0, 10);
@@ -589,14 +589,14 @@
                       <div class="progress-fill" style="width:${Math.min(100, pct)}%;background:${barColor};"></div>
                     </div>
 
-                    <div style="display:flex;justify-content:space-between;font-size:0.82rem;color:var(--text-secondary);margin-bottom:14px;">
+                    <div class="academic-attendance-stats" style="display:flex;justify-content:space-between;font-size:0.82rem;color:var(--text-secondary);margin-bottom:14px;">
                       <span>Aulas: <strong>${total}</strong></span>
                       <span>Faltas: <strong style="color:${isDanger ? 'var(--danger)' : 'inherit'}">${abs}</strong></span>
                     </div>
 
                     ${isDanger ? `<div style="font-size:0.76rem;color:var(--danger);background:var(--danger-soft);padding:6px 10px;border-radius:6px;margin-bottom:12px;font-weight:600;">⚠️ Abaixo de ${minPct}%!</div>` : ''}
 
-                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <div class="academic-actions" style="display:flex;gap:8px;flex-wrap:wrap;">
                       <button class="btn btn-secondary btn-sm" onclick="Actions.adjustAttendance('${sub.id}', 1, 0)">+1 Aula</button>
                       <button class="btn btn-danger btn-sm" onclick="Actions.adjustAttendance('${sub.id}', 1, 1)">+1 Falta</button>
                       <button class="btn btn-secondary btn-sm" onclick="Actions.openAttendanceEditModal('${sub.id}')">Ajustar</button>
@@ -674,7 +674,7 @@
           .sort((a, b) => a.nextReviewDate.localeCompare(b.nextReviewDate));
 
         return `
-          <div class="grid-kpi">
+          <div class="grid-kpi academic-kpi">
             <div class="kpi-card">
               <div class="kpi-label"><span>Meta Diária</span><span>⏳</span></div>
               <div class="kpi-value">${dailyHours}h / dia</div>
@@ -692,14 +692,14 @@
             </div>
           </div>
 
-          <div class="grid-2">
+          <div class="grid-2 academic-grid">
             <div class="card">
               <div class="card-header"><h3 class="card-title">🧠 Fila de Revisão de Hoje</h3></div>
               ${dueToday.length === 0 ? `<div class="empty-state" style="padding:20px;"><p>Tudo em dia! Conclua conteúdos para gerar revisões.</p></div>` :
                 dueToday.map(c => {
                   const sub = State.getSubjectById(c.subjectId);
                   return `
-                    <div style="padding:10px 0;border-bottom:1px solid var(--border-color);display:flex;justify-content:space-between;align-items:center;gap:10px;">
+                    <div class="academic-review-row" style="padding:10px 0;border-bottom:1px solid var(--border-color);display:flex;justify-content:space-between;align-items:center;gap:10px;">
                       <div>
                         <span class="badge" style="background:${sub?.color || '#64748b'}22;color:${sub?.color || '#64748b'};">${Utils.escapeHTML(sub?.code || 'Tópico')}</span>
                         <div style="font-weight:600;font-size:0.9rem;margin-top:3px;">${Utils.escapeHTML(c.title)}</div>
@@ -718,7 +718,7 @@
                 upcoming.slice(0, 8).map(c => {
                   const sub = State.getSubjectById(c.subjectId);
                   return `
-                    <div style="padding:10px 0;border-bottom:1px solid var(--border-color);display:flex;justify-content:space-between;align-items:center;">
+                    <div class="academic-review-row" style="padding:10px 0;border-bottom:1px solid var(--border-color);display:flex;justify-content:space-between;align-items:center;">
                       <div>
                         <div style="font-weight:600;font-size:0.88rem;">${Utils.escapeHTML(c.title)}</div>
                         <div style="font-size:0.75rem;color:var(--text-muted);">${Utils.escapeHTML(sub?.name || '')} • Estágio ${c.reviewStage || 1}</div>

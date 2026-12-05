@@ -45,6 +45,7 @@
       renderCurrentView() {
         const container = document.getElementById('viewContainer');
         const renderer = Views[State.currentView] || Views.dashboard;
+        container.dataset.module = State.currentView;
         container.innerHTML = renderer();
       }
     };

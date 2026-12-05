@@ -60,3 +60,8 @@ Publicação: backup ZIP, sincronizar, desativar automático, manter uma janela 
 
 FASE 04.4.2 — Navegação adaptativa
 Desktop: botão no cabeçalho recolhe ou expande o menu. Tablet: atalhos laterais. Celular: atalhos inferiores. Mais abre todos os módulos e controles. Preferência desktop local. Sem alteração de dados acadêmicos.
+
+FASE 04.4.3 — Adaptação dos módulos acadêmicos
+Base: 04.4.2. Indicadores compactos, grades acadêmicas flexíveis, horários por dia em telas estreitas, listas de revisão e livros com quebra de texto, avaliações em cards CSS no celular (mesma tabela e ações), frequência e formulários adaptados. O filtro de semestre existente foi preservado; não foram adicionados filtros pedagógicos novos. O planejador mantém as filas existentes, sem criar um calendário novo. Banco, serviços de sincronização, PDFs e backups inalterados.
+Atualize pela Central de atualizações após backup ZIP e pausa da sincronização. Teste os seis módulos em 320, 390, 600, 768, 960, 1024 e 1366 px, temas claro/escuro, dados longos, formulários, ações e rotação. Testes Node simulados não substituem inspeção visual real.
+Pendências: 69 critérios físicos da etapa C da 04.4.2 no Galaxy Tab S10 FE, multitarefa e integração/regressão com tablet; testes reais de interrupção e corrupção de atualização em ambiente isolado. Validar também a 04.4.3 no tablet quando disponível. Não limpar dados do navegador.

@@ -1047,3 +1047,44 @@
 }
 .adaptive-nav .nav-item { flex-direction:column; justify-content:center; gap:4px; padding:6px 2px; min-height:52px; font-size:0.68rem; text-align:center; white-space:nowrap; }
 .adaptive-nav .nav-item svg { width:22px; height:22px; }
+
+/* 04.4.3 — Academic modules, same records and actions at every width. */
+.academic-heading > *, .academic-grid > *, .academic-kpi > *, .academic-review-row > *, .academic-book-row > * { min-width:0; }
+.academic-grid .badge, .academic-kpi .kpi-label, .academic-heading { overflow-wrap:anywhere; }
+.academic-grid .badge { max-width:100%; }
+.academic-grid .card-header > * { min-width:0; }
+.academic-actions, .academic-attendance-stats { flex-wrap:wrap; gap:8px; }
+.academic-review-row, .academic-book-row { flex-wrap:wrap; gap:8px; }
+.academic-review-row > div:first-child, .academic-book-row > span { flex:1 1 150px; overflow-wrap:anywhere; }
+.academic-grid .academic-actions .btn { flex:1 1 auto; }
+.academic-grade-actions .btn { min-width:44px; min-height:44px; }
+.academic-grade-table table { min-width:420px; }
+.academic-schedule { overflow-wrap:anywhere; }
+@media (max-width:960px) {
+ .academic-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:12px; }
+ .academic-schedule { grid-template-columns:repeat(2,minmax(0,1fr)); overflow-x:visible; }
+ .academic-schedule .schedule-day-col { min-height:0; }
+ .academic-kpi { gap:10px; margin-bottom:16px; }
+ .academic-kpi .kpi-card { padding:12px; }
+}
+@media (max-width:600px) {
+ .academic-grid, .academic-schedule { grid-template-columns:minmax(0,1fr); }
+ .academic-kpi { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .academic-kpi .kpi-value { font-size:1.35rem; overflow-wrap:anywhere; }
+ .academic-kpi .kpi-label { gap:4px; align-items:flex-start; }
+ .academic-heading > div, .academic-heading > .btn { width:100%; }
+ .academic-heading > div > .btn { flex:1 1 120px; }
+ .academic-actions .btn { min-height:44px; }
+ .academic-review-row .btn, .academic-book-row .btn { min-height:44px; }
+ .academic-schedule .schedule-day-title { text-align:left; }
+ .academic-grade-table { overflow:visible; }
+ .academic-grade-table table { min-width:0; display:block; width:100%; }
+ .academic-grade-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+ .academic-grade-table tbody { display:grid; gap:10px; }
+ .academic-grade-table tr { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; border:1px solid var(--border-color); border-radius:var(--radius-sm); padding:10px; background:var(--bg-surface-2); }
+ .academic-grade-table td { display:block; min-width:0; padding:0; border:0; overflow-wrap:anywhere; }
+ .academic-grade-table td:first-child, .academic-grade-table td:last-child { grid-column:1/-1; }
+ .academic-grade-table td[data-label]::before { content:attr(data-label); display:block; color:var(--text-secondary); font-size:.75rem; margin-bottom:4px; }
+ .academic-grade-actions .btn { margin-right:6px; }
+ .modal-body .form-grid { grid-template-columns:minmax(0,1fr); }
+}
