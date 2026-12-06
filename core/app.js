@@ -27,6 +27,7 @@
       VIEW_TITLES: {
         dashboard: 'Painel Geral',
         station: 'Estação de estudos',
+        flashcards: 'Flashcards',
         profile: 'Meu Espaço',
         notifications: 'Notificações',
         curriculum: 'Grade & Semestres',
@@ -53,6 +54,7 @@
           await DB.init();
           await State.reloadAll();
           StudyStation.init();
+          Flashcards.init();
           Alerts.init();
           GlobalSearch.init();
           this.renderCurrentView();
