@@ -90,6 +90,7 @@
         container.classList.toggle("station-focus",State.currentView=== "station" && typeof StudyStation!=="undefined" && StudyStation.focus && !!StudyStation.draft);
         container.innerHTML = renderer();
         UI.enhanceControls(container);
+        if(typeof Equations!=="undefined")Equations.renderText(container);
         if(typeof Alerts!=='undefined')Alerts.refresh();
       }
     };

@@ -33,7 +33,7 @@
           DB.getAll('projects')
         ]);
 
-        this.exerciseRecords=meta.filter(r=>typeof r.id==='string'&&/^ex(q|list|attempt)_/.test(r.id));
+        this.exerciseRecords=meta.filter(r=>typeof r.id==='string'&&/^ex(q|list|attempt|err)_/.test(r.id));
         this.config = config;
         this.profile = profile;
         this.flashDecks=meta.filter(r=>r.id.startsWith('fcdeck_'));
