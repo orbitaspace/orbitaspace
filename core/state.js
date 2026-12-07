@@ -38,6 +38,7 @@
         this.flashDecks=meta.filter(r=>r.id.startsWith('fcdeck_'));
         this.flashCards=meta.filter(r=>r.id.startsWith('fccard_'));
         this.flashReviews=meta.filter(r=>r.id.startsWith('fcreview_'));
+        this.contentReviewHistory=meta.filter(r=>r.id.startsWith("contentreview_"));
         this.studySessions = meta.filter(r=>typeof r.id==='string'&&r.id.startsWith('study_'));
         this.planning = meta.filter(r=>r.id.startsWith("planning_"));
         this.semesters = semesters.sort((a, b) => (a.order || 0) - (b.order || 0));
