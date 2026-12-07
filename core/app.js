@@ -93,6 +93,7 @@
         UI.enhanceControls(container);
         if(typeof Equations!=="undefined")Equations.renderText(container);
         if(typeof Alerts!=='undefined')Alerts.refresh();
+        if(typeof MasteryAnalytics!=='undefined')void MasteryAnalytics.auto();
       }
     };
 
