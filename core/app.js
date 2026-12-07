@@ -29,6 +29,7 @@
         station: 'Estação de estudos',
         flashcards: 'Flashcards',
         exercises: 'Central de exercícios',
+        mastery: 'Central de domínio',
         profile: 'Meu Espaço',
         notifications: 'Notificações',
         curriculum: 'Grade & Semestres',

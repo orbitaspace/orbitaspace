@@ -34,6 +34,8 @@
         ]);
 
         this.exerciseRecords=meta.filter(r=>typeof r.id==='string'&&/^ex(q|list|attempt|err)_/.test(r.id));
+        this.masteryPrefs=meta.find(r=>r.id==='mastery_preferences')||null;
+        this.masteryHistory=meta.filter(r=>r.id.startsWith('mastery_snapshot_'));
         this.config = config;
         this.profile = profile;
         this.flashDecks=meta.filter(r=>r.id.startsWith('fcdeck_'));
