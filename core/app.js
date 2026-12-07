@@ -28,6 +28,7 @@
         dashboard: 'Painel Geral',
         station: 'Estação de estudos',
         flashcards: 'Flashcards',
+        exercises: 'Central de exercícios',
         profile: 'Meu Espaço',
         notifications: 'Notificações',
         curriculum: 'Grade & Semestres',
