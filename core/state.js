@@ -34,6 +34,7 @@
         ]);
 
         this.exerciseRecords=meta.filter(r=>typeof r.id==='string'&&/^ex(q|list|attempt|err)_/.test(r.id));
+        this.knowledgeEdges=meta.filter(r=>typeof r.id==='string'&&r.id.startsWith('knowledge_edge_'));
         this.masteryPrefs=meta.find(r=>r.id==='mastery_preferences')||null;
         this.masteryHistory=meta.filter(r=>r.id.startsWith('mastery_snapshot_'));
         this.config = config;

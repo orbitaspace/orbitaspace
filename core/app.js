@@ -30,6 +30,7 @@
         flashcards: 'Flashcards',
         exercises: 'Central de exercícios',
         mastery: 'Central de domínio',
+        knowledgeMap: 'Mapa de conhecimentos',
         profile: 'Meu Espaço',
         notifications: 'Notificações',
         curriculum: 'Grade & Semestres',
