@@ -39,6 +39,9 @@
         this.knowledgePaths=meta.filter(r=>typeof r.id==='string'&&r.id.startsWith('knowledge_path_'));
         this.libraryCollections=meta.filter(r=>typeof r.id==='string'&&r.id.startsWith('libcol_'));
         this.libraryAnnotations=meta.filter(r=>typeof r.id==='string'&&r.id.startsWith('libann_'));
+        this.libraryCitations=meta.filter(r=>typeof r.id==='string'&&r.id.startsWith('libcite_'));
+        this.libraryFiches=meta.filter(r=>typeof r.id==='string'&&r.id.startsWith('libfic_'));
+        this.libraryTemplates=meta.filter(r=>typeof r.id==='string'&&r.id.startsWith('libtpl_'));
         this.libraryReading=meta.filter(r=>typeof r.id==='string'&&r.id.startsWith('libread_'));
         this.masteryPrefs=meta.find(r=>r.id==='mastery_preferences')||null;
         this.masteryHistory=meta.filter(r=>r.id.startsWith('mastery_snapshot_'));

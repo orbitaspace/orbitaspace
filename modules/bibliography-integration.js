@@ -1,0 +1,17 @@
+/* 13.2 — academic entry points and read-only global-search records. */
+const bibSearchText=AcademicLibrary.searchText;AcademicLibrary.searchText=function(b){return bibSearchText.call(this,b)+' '+Bibliography.extra.map(k=>b[k]||'').join(' ')};
+Actions.openBibliography=()=>{AcademicLibrary.tab='references';App.navigate('library')};
+Actions.openFiches=()=>{AcademicLibrary.tab='fiches';App.navigate('library')};
+Actions.openDocumentSearch=()=>{AcademicLibrary.tab='documents';App.navigate('library')};
+Actions.openReadingAnalytics=()=>{AcademicLibrary.tab='analytics';App.navigate('library')};
+Actions.libraryFiche=id=>Bibliography.editFiche(id);Actions.libraryCitation=id=>Bibliography.editCitation(id);
+const bibSearchIndex=GlobalSearch.index;GlobalSearch.index=function(){const rows=bibSearchIndex.call(this);return [...rows,...Bibliography.fiches().map(r=>({id:r.id,cat:'Fichamento estruturado',view:'library',action:'libraryFiche',title:r.title,parent:'',detail:r.source?.title||'',text:[r.templateName,r.locator,...(r.sections||[]).map(s=>s.label+' '+s.text)].join(' ')})),...Bibliography.citations().map(r=>({id:r.id,cat:'Citação acadêmica',view:'library',action:'libraryCitation',title:r.source?.title||'Citação',parent:'',detail:r.style,text:r.formatted+' '+r.reference}))]};
+const bibNotebook=Views.notebook;Views.notebook=function(...args){return '<section class="card al-context bib-headline"><div><h3>Fichamentos estruturados</h3><p>Modelos, fontes, citações e seções personalizáveis.</p></div><div class="al-actions">'+Bibliography.btn('Abrir fichamentos','Actions.openFiches()',true)+Bibliography.btn('Referências bibliográficas','Actions.openBibliography()')+'</div></section>'+bibNotebook.apply(this,args)};
+const bibLearning=Views.learning;Views.learning=function(...args){return bibLearning.apply(this,args)+Bibliography.context(Learning.subjectId,'')};
+const bibContent=Views.contentLearning;Views.contentLearning=function(...args){return bibContent.apply(this,args)+Bibliography.context('',ContentLearning.id)};
+const bibMap=KnowledgeMap.render;KnowledgeMap.render=function(...args){const html=bibMap.apply(this,args),node=KnowledgeMap.nodes().find(n=>n.key===KnowledgeMap.selected);return html+(node?Bibliography.context(node.subjectId,node.kind==='Conteúdo'?node.id:''):'')};
+const bibDashboard=Views.dashboard;Views.dashboard=function(...args){return bibDashboard.apply(this,args)+ReadingAnalytics.summary()};
+const bibProductivity=Productivity.render;Productivity.render=function(...args){return bibProductivity.apply(this,args)+ReadingAnalytics.summary(this.subject||'')};
+HelpCenter.sections.push(['Referências, fichamentos e pesquisa em PDFs','library','Na biblioteca, use Referências para importar/exportar BibTeX, RIS, JSON e textos formatados; Fichamentos para modelos e vínculos acadêmicos; Pesquisa em PDFs para busca local em documentos selecionados; Análises para páginas estudadas e atividade por período. Metadados e citações precisam de conferência. Não há OCR nem envio de documentos.']);
+
+const bibGlobalUpdate=GlobalSearch.update;GlobalSearch.update=function(...args){const out=bibGlobalUpdate.apply(this,args),el=document.getElementById("globalResults");if(el?.insertAdjacentHTML)el.insertAdjacentHTML("beforeend",'<div class="al-actions">'+Bibliography.btn('Pesquisar texto dos PDFs locais','UI.closeModal();Actions.openDocumentSearch()')+'</div>');return out};

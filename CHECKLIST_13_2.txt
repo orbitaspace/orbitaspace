@@ -1,0 +1,58 @@
+ÓRBITA SPACE — FASE 13.2 | CHECKLIST DE VALIDAÇÃO (40 critérios)
+Marque somente após testar. Testes automatizados: tests/RESULTADOS_13_2.txt.
+Antes de publicar, guarde um backup ZIP da 13.1. Use dados e PDFs fictícios.
+Valide no computador, Safari do iPhone e Chrome do tablet.
+
+A — Atualização e preservação (8)
+01 [ ] Atualização prepara e instala 13.2 sem interrupção.
+02 [ ] Dados acadêmicos, livros, coleções e anotações anteriores permanecem.
+03 [ ] PDFs e leitor 13.1 abrem online e offline após preparo.
+04 [ ] Novos módulos funcionam offline sem serviços externos.
+05 [ ] Backup JSON restaura novos metadados, citações, modelos e fichamentos.
+06 [ ] Backup ZIP restaura também PDFs; histórico de versões permanece.
+07 [ ] Sincronização bidirecional preserva novos registros e protege conflitos.
+08 [ ] Temas, interface e módulos anteriores funcionam em PC, celular e tablet.
+
+B — Referências e portabilidade (10)
+09 [ ] Metadados adicionais (local, obra coletiva, organizadores, data, ISSN) salvam sem apagar dados antigos.
+10 [ ] Autoria pessoal/institucional e múltiplos autores são tratados; campos faltantes são sinalizados.
+11 [ ] Modelos textuais ABNT e APA 7 formatam livro, artigo, capítulo, tese e outras fontes.
+12 [ ] Prévia HTML da referência enfatiza o elemento bibliográfico e permite copiar.
+13 [ ] Busca bibliográfica, disciplina, favoritos, arquivos e seleção funcionam.
+14 [ ] Exportação de lista selecionada em TXT e HTML funciona.
+15 [ ] Exportação e importação BibTeX literal preservam caracteres e campos suportados.
+16 [ ] Exportação e importação RIS preservam campos suportados.
+17 [ ] Portabilidade JSON de referências preserva os metadados, sem incluir dados privados.
+18 [ ] Prévia não grava; inválidos/duplicatas são sinalizados e importação não substitui referências ou PDFs.
+
+C — Citações e fichamentos (12)
+19 [ ] Criar citação direta exige fonte, texto e localizador impresso.
+20 [ ] Criar citação indireta e alternar estilo/posição do autor funciona.
+21 [ ] Citações a partir do leitor/anotações preservam o trecho e exigem conferência da página.
+22 [ ] Listagem, filtros, cópia e exportação das citações funcionam.
+23 [ ] Editar fonte não altera silenciosamente o snapshot de citações já criadas.
+24 [ ] Arquivar e reativar citação preserva dados e dependências.
+25 [ ] Fichamentos de resumo, crítico, temático, citação e metodológico funcionam.
+26 [ ] Criar, editar e arquivar modelo personalizado de quatro seções funciona.
+27 [ ] Títulos personalizados, texto, referência, páginas e vínculos acadêmicos são preservados.
+28 [ ] Fichamento vinculado a anotação/citação e exportação Markdown funcionam.
+29 [ ] Envio ao Caderno de conhecimentos não duplica nem sobrescreve nota existente.
+30 [ ] Edição concorrente e arquivamento/reativação de fichamentos são protegidos.
+
+D — Pesquisa e análises (7)
+31 [ ] Busca em PDFs selecionados com filtros de coleção e disciplina funciona.
+32 [ ] Busca de expressão, todas ou qualquer palavra, sem distinção de acentos, funciona.
+33 [ ] Resultados mostram trecho, referência e página e permitem abrir o PDF correto.
+34 [ ] Cancelamento, PDFs sem texto, erros e limites apresentam informação de cobertura.
+35 [ ] PDF substituído após busca é identificado; resultado antigo não abre silenciosamente outro arquivo.
+36 [ ] Gráficos e dados por dia/referência refletem registros reais, filtros de 7/30/90 dias e versões.
+37 [ ] CSV de atividade funciona; releituras, páginas únicas e duração não são confundidas.
+
+E — Integração e proteção (3)
+38 [ ] Fichamentos e citações aparecem na pesquisa global; atalho de busca de PDFs abre a Biblioteca.
+39 [ ] Caderno, centrais de aprendizagem/conteúdos, mapa, Painel Geral e produtividade refletem vínculos/indicadores.
+40 [ ] Exclusão de fonte com registros bibliográficos dependentes é bloqueada; arquivamento preserva os dados.
+
+Ressalvas: modelos bibliográficos de apoio, não certificação ABNT/APA; confirme normas da instituição e dados impressos.
+Busca local por camada textual, sem OCR nem índice persistente.
+Limites da busca: 20 PDFs, 100 MB por arquivo, 4.000 páginas e 200 resultados.

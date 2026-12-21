@@ -99,7 +99,7 @@
             if(generation!==this.generation)return;
             if(typeof ReaderStudio!=='undefined')await ReaderStudio.begin(book.id,arrayBuffer,generation);
             if(generation!==this.generation)return;
-            const loading=pdfjsLib.getDocument({data:arrayBuffer}); this.loadingTask=loading;
+            const loading=pdfjsLib.getDocument({data:arrayBuffer,isEvalSupported:false}); this.loadingTask=loading;
             const doc=await loading.promise;
             if(generation!==this.generation) { await doc.destroy(); return; }
             this.pdfDoc = doc;
