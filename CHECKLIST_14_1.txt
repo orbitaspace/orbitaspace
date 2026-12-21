@@ -1,0 +1,58 @@
+ÓRBITA SPACE — FASE 14.1 | CHECKLIST DE VALIDAÇÃO (40 critérios)
+Marque somente após testar. Use dados e arquivos fictícios. Mantenha backup ZIP da 13.2.
+Valide PC, Safari no iPhone e Chrome no tablet.
+Relatório técnico: tests/RESULTADOS_14_1.txt.
+
+A — Atualização e segurança (8)
+01 [ ] Atualização prepara e instala 14.1 sem interrupção.
+02 [ ] Dados, biblioteca, fichamentos, PDFs, notas e módulos anteriores permanecem.
+03 [ ] PDFs abrem online e offline após atualização preparada.
+04 [ ] Ferramentas funcionam offline sem serviços externos.
+05 [ ] Backup JSON preserva cálculos, tabelas, modelos e formulários.
+06 [ ] Backup ZIP restaura também os PDFs; registros anteriores permanecem.
+07 [ ] Sincronização bidirecional preserva registros e protege conflitos.
+08 [ ] Tema claro/escuro, navegação e responsividade em PC, iPhone e tablet.
+
+B — Calculadora, conversão e estatística (10)
+09 [ ] Calculadora aceita teclado e botões com prioridades, parênteses e potências.
+10 [ ] DEG/RAD, trigonometria, raízes, logaritmos, exponencial e constantes funcionam.
+11 [ ] Fatorial, porcentagem, vírgula decimal, notação científica e Ans funcionam.
+12 [ ] Divisão por zero, domínio inválido e sintaxe incorreta exibem avisos.
+13 [ ] Histórico da sessão, cópia e salvamento de cálculos funcionam.
+14 [ ] Conversor de unidades permite escolher grandeza, origem/destino e inverter.
+15 [ ] Temperatura, unidades científicas/laboratoriais e limites de domínio funcionam.
+16 [ ] Estatística descritiva calcula média, mediana, quartis, moda, variâncias e desvios.
+17 [ ] Regressão linear e Pearson calculam pares X/Y e tratam dados insuficientes.
+18 [ ] Dados da análise podem virar tabela; resultados podem ser salvos.
+
+C — Simulações acadêmicas (6)
+19 [ ] Simulação de notas aceita dados manuais e copia avaliações da disciplina.
+20 [ ] Média ponderada atual, nota necessária, pesos pendentes e projeção funcionam.
+21 [ ] Cenários impossíveis e notas/pesos inválidos são sinalizados.
+22 [ ] Simulação de frequência carrega aulas/faltas e calcula presença projetada.
+23 [ ] Limite de faltas restantes e cenários abaixo do mínimo são identificados.
+24 [ ] Simulações não alteram notas/faltas reais; cenários podem ser salvos.
+
+D — Tabelas e gráficos (8)
+25 [ ] Criar/editar tabela em grade, adicionar/remover linhas e colunas.
+26 [ ] Importar CSV/TSV com prévia/editável; validar cabeçalhos e limites.
+27 [ ] Visualização de tabelas grandes usa paginação sem apagar dados.
+28 [ ] Gráficos de barras, linhas e dispersão funcionam com dados reais.
+29 [ ] Seleção de eixos, cor, título e rótulos atualiza a prévia.
+30 [ ] Tabela de função f(x) calcula pontos e deixa valores indefinidos vazios.
+31 [ ] Exportação CSV/JSON e análise da coluna Y/pares funcionam.
+32 [ ] Valores vazios, negativos, texto e limites são tratados sem inventar dados.
+
+E — Formulários, integração e persistência (8)
+33 [ ] Modelos de prática, aula, plano de estudo, projeto e checklist podem ser preenchidos.
+34 [ ] Criar modelo personalizado e copiar/editar modelos funciona.
+35 [ ] Campos texto, número, data, seleção e obrigatoriedade são validados.
+36 [ ] Alterar modelo não altera registros de formulários já preenchidos.
+37 [ ] Arquivar/reativar cálculos, tabelas, modelos e formulários preserva dados.
+38 [ ] Enviar cópia ao Caderno (sem duplicação ou sobrescrita) e usar Editor Matemático.
+39 [ ] Registros podem ser associados a disciplinas/conteúdos e encontrados pela pesquisa global.
+40 [ ] Atalhos do Painel, Caderno, notas e frequência; fichas vinculadas nas centrais e mapa.
+
+Ressalvas: cálculos numéricos de ponto flutuante, sem álgebra simbólica; simulações simplificadas,
+sem substituir regras universitárias. Gráficos de dados limitados visualmente, sem truncar a tabela.
+Testes reais de navegador, Drive, restauração e dispositivos não foram declarados aprovados.

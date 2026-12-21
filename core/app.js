@@ -43,6 +43,7 @@
         grades: 'Notas & Avaliações',
         attendance: 'Frequência & Faltas',
         projects: 'Projetos & Pesquisas',
+        tools: 'Ferramentas acadêmicas',
         settings: 'Privacidade, G. Drive & Backup'
       },
 
