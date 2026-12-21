@@ -1,0 +1,51 @@
+ÓRBITA SPACE — FASE 12.2 | CHECKLIST DE VALIDAÇÃO (38 itens)
+Marque somente após testar. Nenhum item abaixo representa aprovação prévia do usuário.
+Use dados fictícios, mantenha backup ZIP da 12.1 e valide em PC, Safari iPhone e tablet Android.
+
+A — Atualização e preservação
+01 [ ] Atualização prepara e instala 12.2 sem interrupção.
+02 [ ] Disciplinas, conteúdos, conexões, histórico e dados anteriores preservados.
+03 [ ] PDFs online e offline existentes abrem.
+04 [ ] Plataforma e funções novas funcionam sem internet após preparo.
+05 [ ] Backup JSON/ZIP e restauração em ambiente de teste preservam novos registros e PDFs.
+06 [ ] Sincronização bidirecional e conflito protegido preservam registros novos.
+
+B — Rede avançada
+07 [ ] Quatro abas abrem no mapa; tema claro/escuro seguem interface.
+08 [ ] Organizar automaticamente agrupa conexões e preserva os dados.
+09 [ ] Arraste individual reposiciona e persiste após recarregar.
+10 [ ] Zoom, enquadrar, centralizar e deslocar funcionam.
+11 [ ] Filtros disciplina, tipo, nível, relação, busca e conectados funcionam.
+12 [ ] Vizinhança direta/indireta mostra relações pertinentes.
+13 [ ] Caminho direcionado destacado, inclusive estado sem caminho.
+14 [ ] Criação/edição/exclusão de vínculo preservam conteúdo e bloqueiam duplicação/ciclo.
+15 [ ] Sugestões explicam termos e menções e não salvam sem confirmação.
+16 [ ] Detalhes mostram pré-requisitos fracos e relacionados; navegação abre origem.
+
+C — Percursos, planejamento e relatórios
+17 [ ] Objetivo e modo lacunas/todos geram sequência ordenada.
+18 [ ] Estimativa e divisão de datas usam capacidade informada.
+19 [ ] Confirmação cria compromissos na Agenda e meta opcional, sem duplicar.
+20 [ ] Segunda criação para mesmo objetivo ativo é recusada.
+21 [ ] Reavaliação acrescenta pré-requisitos e redistribui pendentes sem apagar concluídos.
+22 [ ] Estação abre sessão planejada com vínculo de etapa.
+23 [ ] Conclusão de compromisso reflete na meta e percurso.
+24 [ ] Arquivar percurso preserva histórico, compromissos e metas.
+25 [ ] Relatório mostra densidade, isolados, lacunas e relações interdisciplinares.
+26 [ ] Evolução usa snapshots reais; exportação JSON funciona.
+27 [ ] Pesquisa global encontra percursos e conexões.
+28 [ ] Centrais, Painel Geral, Domínio, planejamento e exercícios abrem integrações.
+29 [ ] Notificações de compromissos usam registros reais sem duplicações.
+
+D — Revisões e produtividade
+30 [ ] Reaprendizagem retorna após intervalo na mesma sessão.
+31 [ ] Avaliações não duplicam ao interromper, retomar e recarregar.
+32 [ ] Desfazer marca anulação; nova avaliação não sobrescreve a anterior.
+33 [ ] Tempo ativo pausa ao ocultar/sair e não inclui espera de reaprendizagem.
+34 [ ] Estatísticas mostram retenções observada e estimada, previsão e histórico.
+35 [ ] Filtros de período, disciplina, baralho e conteúdo funcionam.
+36 [ ] Produtividade mostra tempo de resposta separado sem duplicar horas.
+37 [ ] Flashcards reversíveis, lacunas, fórmulas e sessões anteriores permanecem.
+38 [ ] Interface utilizável em PC, celular e tablet; módulos anteriores permanecem.
+
+TESTES TÉCNICOS: ver LEIA-ME e tests/RESULTADOS_12_2.txt.

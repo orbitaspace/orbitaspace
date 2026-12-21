@@ -1,0 +1,78 @@
+tests/test_academic_responsive.cjs
+PASS: seis módulos, dados, ações, notas, frequência e escape
+tests/test_accessibility.cjs
+PASS: landmarks, labels, live region, focus CSS, discard guard, six contrast pairs
+tests/test_adaptive.cjs
+PASS: recomendações, distribuição, SVG, estados vazios e sessões distintas
+PASS: renderização lógica da visão geral
+tests/test_adaptive_review.cjs
+PASS: reaprendizagem, limite de repetições, fila pronta, estimativa anterior, exclusão de anuladas, direção independente, duração e IDs
+tests/test_aurora.cjs
+PASS: layout, dados reais, escape, calendário bissexto, ordem de leitura
+tests/test_companion.cjs
+PASS: quatro módulos complementares, referências, ações, ajuste PDF, resolução, página, persistência e fechamento
+tests/test_content_learning.cjs
+PASS: sequência, status, revisão, progresso, materiais, URL e escape
+tests/test_deadlines.cjs
+PASS: 3 categorias, dados, ações, atraso, escape e estado vazio
+tests/test_detached.cjs
+PASS: preservation, immutability, integrity, cloud exclusion, stability, attach, overwrite guard
+tests/test_device.cjs
+PASS: diagnóstico, rede, cota, persistência explícita, compartilhamento e fallback
+tests/test_equations.cjs
+PASS: conversão simples, estruturas, matriz, rejeição de comandos no modo simples, biblioteca
+tests/test_error_notebook.cjs
+PASS: deterministic error records, snapshot links, statistics, pending self-grading
+tests/test_exercises.cjs
+Exercícios: validação, seleção múltipla, autocorreção e matemática básica OK
+tests/test_flashcards.cjs
+PASS flashcards: hierarchy, duplicates, validation, CSV, archive, stale edit
+tests/test_fsrs.cjs
+FSRS checks OK
+tests/test_header.cjs
+PASS: seletor exclusivo, cronômetro, filtro, área futura oculta e persistência dos temas
+tests/test_integrity.cjs
+PASS: book, subject guard, semester guard, topic, content, unlink, upload guard, optional repair, required preservation
+tests/test_interdisciplinary.cjs
+PASS: percursos, ordem de dependências, ciclos, caminhos direcionais, posições, organização, densidade, sugestões, datas e deduplicação do progresso
+tests/test_knowledge_map.cjs
+PASS knowledge graph validation
+tests/test_learning.cjs
+Learning hierarchy and safe deletion OK
+tests/test_mastery.cjs
+PASS: evidências, pesos, hierarquia, ausência de dados, repetição, janela e critérios
+tests/test_mastery_analytics.cjs
+PASS: histórico, critérios, escopo, ausência de dados, deduplicação de sessões e flashcards
+tests/test_mobile.cjs
+PASS: viewport móvel simulado, foco, rolagem, zoom, PDF, fechamento e desktop; CSS/viewport estáticos
+tests/test_navigation.cjs
+PASS: 13 módulos, atalhos, recolhimento, preferência, menu móvel, inert e seção ativa
+tests/test_notifications.cjs
+PASS: antecedência, recorrência, conclusão, categorias, silêncio, persistência local e escape
+tests/test_offline.cjs
+PASS: instalação interrompida, hash incorreto, espera sem skipWaiting, versão, múltiplas janelas, origem da autorização, cache incompleto, reparo, ativação autorizada, limpeza seletiva, cobertura HTML, abertura offline, JSZip, PDF.js, worker, cache anterior, isolamento de versão, isolamento privado, corrupção e recuperação
+tests/test_pdf_release.cjs
+PASS: PDF.js release pinned consistently in HTML, worker and reader
+tests/test_phase122_integration.cjs
+PASS: carregamento conjunto dos scripts locais na ordem do HTML, renderização de quatro abas, integração flashcards, pesquisa, agenda e painel (VM, não navegador)
+tests/test_planning.cjs
+PASS: calendário, recorrência, conclusão por ocorrência, escape, filtros, painel e abas
+tests/test_productivity.cjs
+PASS productivity
+tests/test_productivity_721.cjs
+PASS academic semester and filtered goal
+tests/test_profile.cjs
+PASS: perfil, escape, foto segura, gravação atômica, preferências preservadas e edição concorrente rejeitada
+tests/test_reading.cjs
+PASS: progresso sem sobrescrever metadados, escrita redundante evitada, marcadores, exclusão remota, cronômetro suspenso e retomado
+tests/test_recovery.cjs
+PASS: grouping, names, read-only preview, invalid destination, duplicates, stale preview, group recovery, replay guard, individual recovery, semester recovery
+tests/test_review_center.cjs
+Review center date and interval checks OK
+tests/test_search_help.cjs
+PASS: pesquisa local, acentos, categorias, referências, histórico limitado, exclusão de avisos ocultos, abertura de registro, escape e ajuda
+tests/test_study_station.cjs
+PASS: elapsed, phase caps, separate breaks, backwards clock
+Reexecução test_phase122_integration.cjs: PASS criação de percurso + dois compromissos + meta, datas, bloqueio de segunda criação (transação simulada).
+Sintaxe JavaScript: PASS.
+Testes Python test_browser.py, test_responsive.py, test_sync_apply.py: bloqueados no lançamento (Chromium ausente, código 127). Nenhuma validação de navegador real efetuada.

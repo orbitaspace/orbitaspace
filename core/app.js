@@ -67,6 +67,7 @@
       },
 
       navigate(viewKey) {
+        if(viewKey!=='flashcards'&&typeof AdaptiveReview!=='undefined')AdaptiveReview.pause(Flashcards.session);
         State.currentView = viewKey;
         const profileButton=document.getElementById('profileAccess');
         if(viewKey==='profile')profileButton?.setAttribute('aria-current','page');else profileButton?.removeAttribute('aria-current');

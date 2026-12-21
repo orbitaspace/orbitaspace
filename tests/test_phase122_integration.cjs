@@ -1,0 +1,48 @@
+const vm=require('vm'),fs=require('fs'),assert=require('node:assert/strict'),storage=new Map();
+const document={addEventListener(){},hidden:false,hasFocus:()=>true,querySelector:()=>null,getElementById:()=>null};
+const context=vm.createContext({console,document,localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},navigator:{onLine:true},addEventListener(){},structuredClone,setTimeout(){},clearTimeout(){},setInterval(){},clearInterval(){},crypto:require('node:crypto').webcrypto,performance,confirm:()=>true});
+context.window=context;
+const html=fs.readFileSync('index.html','utf8');for(const [,p] of html.matchAll(/<script src="((?:core|modules|services)\/[^"?]+)\?v=122"/g))vm.runInContext(fs.readFileSync(p,'utf8'),context,{filename:p});
+vm.runInContext(`
+State.semesters=[{id:'s',name:'Teste'}];State.subjects=[{id:'a',name:'Física',semesterId:'s',topics:[]},{id:'b',name:'Biologia',semesterId:'s',topics:[]}];
+State.contents=[{id:'a1',title:'Campo elétrico',subjectId:'a',prerequisites:'',estimatedMinutes:40},{id:'b1',title:'Potencial elétrico',subjectId:'b',prerequisites:'Campo elétrico',estimatedMinutes:30}];
+State.config={dailyStudyHours:4};State.knowledgeEdges=[{id:'knowledge_edge_e',from:KnowledgeMap.key('Conteúdo','a','a1'),to:KnowledgeMap.key('Conteúdo','b','b1'),type:'prerequisite',note:''}];State.knowledgePositions=[];State.knowledgePaths=[];State.contentReviewHistory=[];State.masteryHistory=[];State.exerciseRecords=[];
+State.flashDecks=[{id:'fcdeck_x',name:'Teste',subjectId:'a',contentId:'a1'}];State.flashCards=[{id:'fccard_x',deckId:'fcdeck_x',type:'Pergunta e resposta',front:'Pergunta',back:'Resposta'}];State.flashReviews=[];
+`,context);
+const run=s=>vm.runInContext(s,context);
+assert(run('KnowledgeMap.render()').includes('Mapa avançado'));
+assert(run("KnowledgeMap.selected=KnowledgeMap.key('Conteúdo','a','a1');KnowledgeMap.render()").includes('Conhecimentos relacionados'));
+assert(run("Interdisciplinary.tab='paths';Interdisciplinary.target=KnowledgeMap.key('Conteúdo','b','b1');KnowledgeMap.render()").includes('70 minutos estimados'));
+assert(run("Interdisciplinary.tab='reports';KnowledgeMap.render()").includes('Densidade'));
+assert(run("Interdisciplinary.tab='suggestions';KnowledgeMap.render()").includes('Sugestões de conexões'));
+assert(run("Flashcards.contentScope='a1';Flashcards.filtered().length")===1);
+assert(run('AdaptiveReview.statsView()').includes('Sem respostas no período'));
+assert(run('GlobalSearch.index().some(r=>r.cat==="Conexão")'));
+assert(run('Views.reviewPlanner()').includes('Revisão adaptativa e interdisciplinar'));
+assert(run('Views.dashboard()').includes('Percursos de conhecimento'));
+console.log('PASS: carregamento conjunto dos scripts locais na ordem do HTML, renderização de quatro abas, integração flashcards, pesquisa, agenda e painel (VM, não navegador)');
+// Exercise the plan save flow, including the transactional guard, with a fake store.
+(async()=>{
+ const meta=new Map();
+ context.FormData=class{constructor(f){this.f=f}get(k){return this.f[k]??null}has(k){return Object.hasOwn(this.f,k)}};
+ context.fakeMeta=meta;
+ run(`UI.toast=()=>{};UI.closeModal=()=>{};App.renderCurrentView=()=>{};
+ DB.db={transaction(){const tx={error:null,aborted:false,pending:[],abort(){this.aborted=true;this.onabort()},objectStore(name){return {getAll(){const q={};queueMicrotask(()=>{q.result=structuredClone(name==='meta'?[...fakeMeta.values()]:name==='subjects'?State.subjects:State.contents);q.onsuccess()});return q},put(r){tx.pending.push(structuredClone(r))}}}};queueMicrotask(()=>queueMicrotask(()=>{if(!tx.aborted){for(const r of tx.pending)fakeMeta.set(r.id,r);tx.oncomplete()}}));return tx}};
+ State.reloadAll=async()=>{State.knowledgePaths=[...fakeMeta.values()].filter(r=>r.id.startsWith('knowledge_path_'));State.planning=[...fakeMeta.values()].filter(r=>r.id.startsWith('planning_'))};
+ for(const e of State.knowledgeEdges)fakeMeta.set(e.id,e);
+ Interdisciplinary.target=KnowledgeMap.key('Conteúdo','b','b1');
+ const setDraft=()=>Interdisciplinary.planDraft={base:null,steps:Interdisciplinary.preview(Interdisciplinary.nodes(),Interdisciplinary.edges()),edges:JSON.stringify(Interdisciplinary.edges()),target:Interdisciplinary.target};
+ setDraft();`);
+ context.queueMicrotask=queueMicrotask;
+ const event={preventDefault(){},currentTarget:{title:'Plano de teste',date:'2026-12-21',capacity:'60',kind:'study',goal:'on'}};
+ context.fakeEvent=event;
+ await run('Interdisciplinary.savePath(fakeEvent)');
+ assert.equal(run('State.knowledgePaths.length'),1);
+ assert.equal(run('State.planning.length'),3);
+ assert.equal(run('State.planning.filter(p=>p.kind==="study").map(p=>p.date).join(",")'),'2026-12-21,2026-12-22');
+ await run('setDraft();Interdisciplinary.savePath(fakeEvent)');
+ assert.equal(run('State.planning.length'),3);
+ const path=run('State.knowledgePaths[0]');
+ assert.equal(run('Productivity.goal(State.planning.find(r=>r.kind==="goal"))'),0);
+ console.log('PASS: criação de percurso + dois compromissos + meta, datas, bloqueio de segunda criação (transação simulada)');
+})().catch(e=>{console.error(e);process.exitCode=1});
