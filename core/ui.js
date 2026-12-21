@@ -92,6 +92,7 @@
         return Array.from(document.querySelectorAll('#modalBody input,#modalBody textarea,#modalBody select')).map(el=>el.type==='file'?Array.from(el.files||[]).map(f=>f.name+':'+f.size):el.type==='checkbox'||el.type==='radio'?el.checked:el.value);
       },
       requestCloseModal() {
+        if(typeof ReaderStudio!=='undefined'&&document.getElementById('genericModalBox').classList.contains('pdf-reader-modal')&&!ReaderStudio.beforeClose())return;
         if(!document.getElementById('genericModalBox').classList.contains('pdf-reader-modal') && this.modalBaseline!==JSON.stringify(this.modalFields()) && !confirm('Descartar as alterações não salvas?'))return;
         this.closeModal();
       },
@@ -135,6 +136,7 @@
       },
 
       closeModal() {
+        const wasReader=document.getElementById('genericModalBox').classList.contains('pdf-reader-modal');
         const overlay = document.getElementById('genericModal');
         overlay.classList.remove('active');
         overlay.style.removeProperty('--mobile-visible-height');
@@ -148,6 +150,7 @@
         document.getElementById('genericModalBox').classList.remove('pdf-reader-modal');
         if(this.modalReturnFocus?.getClientRects().length)this.modalReturnFocus.focus();
         else document.getElementById('viewContainer')?.focus();
+        if(wasReader&&typeof AcademicLibrary!=='undefined'&&['library','dashboard'].includes(State.currentView))App.renderCurrentView();
       },
 
       syncHeaderAndBadges() {

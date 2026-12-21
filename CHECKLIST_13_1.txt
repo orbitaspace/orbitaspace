@@ -1,0 +1,57 @@
+ÓRBITA SPACE — FASE 13.1 | CHECKLIST DE VALIDAÇÃO (40 critérios)
+Marque somente após testar. Os resultados técnicos estão separados em tests/RESULTADOS_13_1.txt.
+Antes de publicar, guarde um backup ZIP da 12.2. Teste com referências e PDFs fictícios.
+Valide no computador, Safari no iPhone e Chrome no tablet.
+
+A — Atualização, segurança e preservação (8)
+01 [ ] Preparação e instalação da versão 13.1 sem interrupção.
+02 [ ] Dados, sessões, flashcards, mapa, planejamento e módulos anteriores preservados.
+03 [ ] PDFs anteriores abrem online e offline, incluindo marcadores e posição.
+04 [ ] Biblioteca e leitor carregam offline após preparar a atualização.
+05 [ ] Backup JSON restaura referências, coleções, anotações e histórico.
+06 [ ] Backup ZIP restaura também os PDFs e vínculos em ambiente de teste.
+07 [ ] Sincronização bidirecional preserva os novos registros e respeita conflitos.
+08 [ ] Temas e interface responsiva funcionam em PC, celular e tablet.
+
+B — Organização e referências (10)
+09 [ ] Criar, editar e navegar em coleções e subcoleções.
+10 [ ] Bloquear ciclos e exclusão de coleção com dependências; não excluir livros indevidamente.
+11 [ ] Associar referências a múltiplas coleções, disciplinas, semestres, tópicos e conteúdos.
+12 [ ] Categorias, etiquetas, favoritos e ordenação funcionam.
+13 [ ] Filtros e busca por título, autor, metadata, categoria e associação funcionam.
+14 [ ] Cadastro de livro, artigo e demais tipos de referência funciona mesmo sem PDF.
+15 [ ] Autoria, ano, edição, editora, periódico, instituição, DOI, ISBN e URL são preservados.
+16 [ ] DOI duplicado, URL inválida e edição local concorrente são tratados.
+17 [ ] Edição de cadastro antigo preserva campos, marcadores e vínculos existentes.
+18 [ ] Arquivar/reativar, retirar PDF local, anexar e recuperar PDF do Drive continuam funcionando.
+
+C — Leitor e anotações (10)
+19 [ ] Navegação, zoom, rolagem e fechamento do PDF continuam funcionando.
+20 [ ] Miniaturas próximas à página atual permitem navegação.
+21 [ ] Pesquisa textual local encontra páginas e trechos em documento com camada textual.
+22 [ ] Cancelar busca, trocar documento e navegar pelo resultado funcionam.
+23 [ ] Texto extraído permite selecionar trecho e criar citação.
+24 [ ] Destaques retangulares preservam posição após navegação e zoom.
+25 [ ] Comentários, destaques e citações podem ser editados e excluídos com confirmação.
+26 [ ] Anotações aparecem na página correspondente e na aba de anotações.
+27 [ ] Favoritar, renomear, remover e abrir marcador de página funcionam.
+28 [ ] Trocar o binário não aplica anotações antigas ao novo PDF; históricos permanecem consultáveis.
+
+D — Acompanhamento de leitura (6)
+29 [ ] Histórico distingue páginas visitadas de páginas explicitamente estudadas.
+30 [ ] Marcações repetidas não duplicam a página no mesmo dia.
+31 [ ] Desfazer marcação de estudo de hoje atualiza os indicadores.
+32 [ ] Meta diária e porcentagem de páginas estudadas usam registros reais.
+33 [ ] Registro manual de intervalos e datas funciona e rejeita páginas fora dos limites.
+34 [ ] Histórico por versão e produtividade refletem a leitura sem inventar tempo de estudo.
+
+E — Integrações acadêmicas (6)
+35 [ ] Referência associada ao conteúdo aparece na bibliografia da Central de conteúdos.
+36 [ ] Abertura a partir da Central de aprendizagem e acesso aos conteúdos associados funcionam.
+37 [ ] Converter anotação em fichamento no Caderno preserva referência e evita duplicação.
+38 [ ] Criar flashcard a partir de uma referência e vincular livro e páginas a exercício funciona.
+39 [ ] Navegação do detalhe para o mapa e buscas globais pelas referências/anotações funcionam.
+40 [ ] Painel Geral e produtividade mostram leitura; exclusão de referências com histórico/dependências é protegida.
+
+Limitações: sem OCR; miniaturas em janela local; destaques são sobreposições, não alterações do PDF.
+Teste do CDN, navegador real, sincronização real, dispositivos físicos e restauração real deve ser feito nesta validação.

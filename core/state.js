@@ -37,6 +37,9 @@
         this.knowledgeEdges=meta.filter(r=>typeof r.id==='string'&&r.id.startsWith('knowledge_edge_'));
         this.knowledgePositions=meta.filter(r=>typeof r.id==='string'&&r.id.startsWith('knowledge_position_'));
         this.knowledgePaths=meta.filter(r=>typeof r.id==='string'&&r.id.startsWith('knowledge_path_'));
+        this.libraryCollections=meta.filter(r=>typeof r.id==='string'&&r.id.startsWith('libcol_'));
+        this.libraryAnnotations=meta.filter(r=>typeof r.id==='string'&&r.id.startsWith('libann_'));
+        this.libraryReading=meta.filter(r=>typeof r.id==='string'&&r.id.startsWith('libread_'));
         this.masteryPrefs=meta.find(r=>r.id==='mastery_preferences')||null;
         this.masteryHistory=meta.filter(r=>r.id.startsWith('mastery_snapshot_'));
         this.config = config;

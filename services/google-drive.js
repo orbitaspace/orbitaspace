@@ -177,10 +177,10 @@ const GoogleDrive = (() => {
         if(!f.id || f.shared!==false || Number(f.size)!==local.blob.size) throw new Error('Envio não confirmado. Verifique o Drive.');
         UI.toast('PDF enviado.','success');
       } else {
-        const f=files[0];
+        const f=(book.pdfFingerprint&&files.find(x=>x.appProperties?.sha256===book.pdfFingerprint&&x.shared===false&&x.mimeType==='application/pdf'))||files[0];
         if(!f || f.shared!==false || f.mimeType!=='application/pdf' || !f.appProperties?.sha256 || !(Number(f.size)>5 && Number(f.size)<=limit)) throw new Error('PDF remoto ausente, inválido, compartilhado ou acima de 100 MB.');
         if(await DB.get('bookBlobs',id)) throw new Error('Já existe PDF local. Nenhum arquivo será substituído.');
-        if(!confirm('Recuperar PDF de '+book.title+' para este dispositivo?')) return;
+        if(!confirm('Recuperar PDF de '+book.title+' para este dispositivo?'+(book.pdfFingerprint&&f.appProperties.sha256!==book.pdfFingerprint?' A versão disponível difere da referência atual; anotações e progresso serão separados.':''))) return;
         const blob=await (await request(api+'files/'+encodeURIComponent(f.id)+'?alt=media')).blob();
         if(!await valid(blob) || blob.size!==Number(f.size) || await hash(blob)!==f.appProperties.sha256) throw new Error('Integridade do PDF não confirmada.');
         if(!active()) throw new Error('Sessão encerrada.');
