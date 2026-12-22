@@ -45,6 +45,7 @@
         projects: 'Projetos & Pesquisas',
         tools: 'Ferramentas acadêmicas',
         research: 'Pesquisa & Laboratório',
+        writing: 'Escrita científica',
         settings: 'Privacidade, G. Drive & Backup'
       },
 

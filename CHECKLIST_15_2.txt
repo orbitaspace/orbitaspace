@@ -1,0 +1,61 @@
+ÓRBITA SPACE — FASE 15.2 | CHECKLIST SIMPLIFICADO (40 critérios)
+Base: Fase 15.1 aprovada. Validação pelo usuário ainda pendente.
+Marque cada item após testar. Utilize registros fictícios e preserve seu backup.
+Antes de publicar: exporte backup ZIP completo, finalize sessões e edições, pause sincronização automática. Extraia o pacote na pasta do repositório (index.html na raiz), publique pelo GitHub Desktop, aguarde a publicação, prepare/ative a atualização pela plataforma. Não limpe armazenamento do navegador.
+
+A — Instalação e identidade (8)
+[ ] 01. ZIP baixa, extrai e contém index.html na raiz.
+[ ] 02. A atualização é preparada e ativada sem interrupção; versão 15.2 aparece.
+[ ] 03. Dados anteriores e vínculos permanecem disponíveis.
+[ ] 04. Escrita científica aparece no menu e abre.
+[ ] 05. Visual Aurora Space Minimal e tema claro funcionam.
+[ ] 06. Tema escuro, navegação e contraste funcionam.
+[ ] 07. No celular e tablet, editor e tabelas são utilizáveis sem corte de tela.
+[ ] 08. Modo foco e prévia alternam sem perder texto.
+
+B — Documentos, modelos e edição (8)
+[ ] 09. Criação em branco e cinco estruturas iniciais (artigo, relatório, projeto, resumo e trabalho).
+[ ] 10. Título, autores, afiliação e associação a projeto/disciplina/conteúdo.
+[ ] 11. Texto, negrito, itálico, sublinhado, alinhamento e três níveis de título.
+[ ] 12. Listas com marcadores e numeração, ordem dos blocos e remoção confirmada.
+[ ] 13. Inserção/edição de tabelas, linhas, colunas e legenda.
+[ ] 14. Figuras locais PNG/JPEG/WebP até 750 KB e descrição.
+[ ] 15. Editor matemático visual, equações e prévia offline.
+[ ] 16. Modelo personalizado, reutilização e duplicação independente.
+
+C — Pesquisa científica e referências (8)
+[ ] 17. Seleção de livros e referências cadastradas.
+[ ] 18. Inserção de citação previamente salva, inclusive fonte e localizador.
+[ ] 19. Bibliografia automática sem repetir a mesma fonte.
+[ ] 20. Troca ABNT/APA 7 atualiza as citações e a bibliografia.
+[ ] 21. Registro de pesquisa/protocolo/resultado copiado para documento com identificação.
+[ ] 22. Tabela e gráfico reais provenientes das ferramentas acadêmicas.
+[ ] 23. Atalhos no Painel, Projetos, Biblioteca, Caderno, Pesquisa e Ferramentas.
+[ ] 24. Documentos vinculados na aprendizagem/conteúdos e encontrados na pesquisa global.
+
+D — Segurança, histórico e organização (8)
+[ ] 25. Salvamento automático após pausa na digitação; reabrir confirma a edição.
+[ ] 26. Versão nomeada, consulta e ausência de duplicação imediata sem alterações.
+[ ] 27. Restauração histórica cria nova revisão sem apagar as antigas.
+[ ] 28. Arquivamento/reativação preservam referências e versões.
+[ ] 29. Filtro, busca e listas de documentos/modelos/arquivados.
+[ ] 30. Rascunho não salvo recuperável quando o armazenamento local está disponível.
+[ ] 31. Em duas abas, edição obsoleta não sobrescreve dados; permite cópia independente.
+[ ] 32. Exclusão de projeto/disciplina/conteúdo com vínculos científicos é protegida.
+
+E — Exportação e regressão (8)
+[ ] 33. HTML autônomo apresenta conteúdo, tabela, figura, gráfico e matemática.
+[ ] 34. Impressão / salvar PDF pelo navegador, com paginação e conteúdo completos.
+[ ] 35. DOCX abre em editor compatível e mantém texto, tabela e imagem; fórmulas são fonte textual e gráficos dados tabulares.
+[ ] 36. TXT e JSON exportam; importação do JSON cria cópia independente.
+[ ] 37. Plataforma e escrita abrem offline após preparação online.
+[ ] 38. PDFs anteriores abrem online e offline (PDF.js 3.11.174).
+[ ] 39. Backups JSON/ZIP incluem documentos/versões e restauração preserva dados e PDFs.
+[ ] 40. Sincronização bidirecional entre dispositivos e módulos anteriores continuam funcionando.
+
+Resultado final: ____ / 40
+Observações:
+Não considere aprovado o que não foi efetivamente testado.
+
+TESTES TÉCNICOS: relatório em tests/RESULTADOS_15_2.txt.
+A Fase 14.2 e a reformulação dos relatórios foram ADIADAS para a Fase 16 conforme decisão do usuário.

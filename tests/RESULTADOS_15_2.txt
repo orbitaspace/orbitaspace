@@ -1,0 +1,101 @@
+ÓRBITA SPACE — FASE 15.2 | RELATÓRIO TÉCNICO
+43/43 suítes Node concluídas com exit=0 (42 regressões + suíte de escrita científica).
+DOM, IndexedDB, sincronização e Service Worker simulados conforme a suíte; não equivalem a testes físicos.
+Sintaxe: node --check em todos os JS de core, modules, services e sw.js.
+DOCX: arquivo de teste produzido por WritingExport/JSZip e reaberto com verificação CRC; XML e relações analisados por xml.etree.ElementTree, sem erro. Não foi aberto no Word/LibreOffice.
+Service Worker: 63 hashes locais SHA-256 recalculados; teste de ciclo de vida e integridade aprovado em simulação. PDF.js: versão 3.11.174 consistente; CDN e leitor real não exercitados.
+
+tests/test_academic_responsive.cjs exit=0
+PASS: seis módulos, dados, ações, notas, frequência e escape
+tests/test_academic_tools_141.cjs exit=0
+PASS: cálculo seguro (prioridade, funções, domínio, graus/radianos), unidades, estatística e regressão, média/frequência, CSV/TSV, gráficos, tabela de função, modelos e formulários, persistência e conflitos, notas, busca, backups e renderização lógica (VM/IDB/DOM simulados)
+tests/test_accessibility.cjs exit=0
+PASS: landmarks, labels, live region, focus CSS, discard guard, six contrast pairs
+tests/test_adaptive.cjs exit=0
+PASS: recomendações, distribuição, SVG, estados vazios e sessões distintas
+PASS: renderização lógica da visão geral
+tests/test_adaptive_review.cjs exit=0
+PASS: reaprendizagem, limite de repetições, fila pronta, estimativa anterior, exclusão de anuladas, direção independente, duração e IDs
+tests/test_aurora.cjs exit=0
+PASS: layout, dados reais, escape, calendário bissexto, ordem de leitura
+tests/test_bibliography_132.cjs exit=0
+PASS: formatação ABNT/APA, BibTeX/RIS/JSON, prévia e importação atômica sem sobrescrita, citações, fichamentos, modelos, arquivamento, caderno, pesquisa global, backup, análise por período/versão, busca textual local, cobertura, limites e cancelamento (IDB/DOM/PDF.js simulados)
+tests/test_companion.cjs exit=0
+PASS: quatro módulos complementares, referências, ações, ajuste PDF, resolução, página, persistência e fechamento
+tests/test_content_learning.cjs exit=0
+PASS: sequência, status, revisão, progresso, materiais, URL e escape
+tests/test_deadlines.cjs exit=0
+PASS: 3 categorias, dados, ações, atraso, escape e estado vazio
+tests/test_detached.cjs exit=0
+PASS: preservation, immutability, integrity, cloud exclusion, stability, attach, overwrite guard
+tests/test_device.cjs exit=0
+PASS: diagnóstico, rede, cota, persistência explícita, compartilhamento e fallback
+tests/test_equations.cjs exit=0
+PASS: conversão simples, estruturas, matriz, rejeição de comandos no modo simples, biblioteca
+tests/test_error_notebook.cjs exit=0
+PASS: deterministic error records, snapshot links, statistics, pending self-grading
+tests/test_exercises.cjs exit=0
+Exercícios: validação, seleção múltipla, autocorreção e matemática básica OK
+tests/test_flashcards.cjs exit=0
+PASS flashcards: hierarchy, duplicates, validation, CSV, archive, stale edit
+tests/test_fsrs.cjs exit=0
+FSRS checks OK
+tests/test_header.cjs exit=0
+PASS: seletor exclusivo, cronômetro, filtro, área futura oculta e persistência dos temas
+tests/test_integrity.cjs exit=0
+PASS: book, subject guard, semester guard, topic, content, unlink, upload guard, optional repair, required preservation
+tests/test_interdisciplinary.cjs exit=0
+PASS: percursos, ordem de dependências, ciclos, caminhos direcionais, posições, organização, densidade, sugestões, datas e deduplicação do progresso
+tests/test_knowledge_map.cjs exit=0
+PASS knowledge graph validation
+tests/test_learning.cjs exit=0
+Learning hierarchy and safe deletion OK
+tests/test_library_131.cjs exit=0
+PASS: coleções hierárquicas, rejeição de ciclo/duplicata, metadados, edição legada e concorrente, PDF, vínculos recíprocos, busca, filtros, metas, idempotência, marcação e desfazimento, anotações, fichamento, versões de PDF, backup e proteção de exclusão (IDB simulado)
+tests/test_mastery.cjs exit=0
+PASS: evidências, pesos, hierarquia, ausência de dados, repetição, janela e critérios
+tests/test_mastery_analytics.cjs exit=0
+PASS: histórico, critérios, escopo, ausência de dados, deduplicação de sessões e flashcards
+tests/test_mobile.cjs exit=0
+PASS: viewport móvel simulado, foco, rolagem, zoom, PDF, fechamento e desktop; CSS/viewport estáticos
+tests/test_navigation.cjs exit=0
+PASS: navegação com novo módulo de ferramentas, atalhos, recolhimento, preferência, menu móvel, inert e seção ativa
+tests/test_notifications.cjs exit=0
+PASS: antecedência, recorrência, conclusão, categorias, silêncio, persistência local e escape
+tests/test_offline.cjs exit=0
+PASS: instalação interrompida, hash incorreto, espera sem skipWaiting, versão, múltiplas janelas, origem da autorização, cache incompleto, reparo, ativação autorizada, limpeza seletiva, cobertura HTML, abertura offline, JSZip, PDF.js, worker, cache anterior, isolamento de versão, isolamento privado, corrupção e recuperação
+tests/test_pdf_release.cjs exit=0
+PASS: PDF.js release pinned consistently in HTML, worker and reader
+tests/test_phase122_integration.cjs exit=0
+PASS: carregamento conjunto dos scripts locais na ordem do HTML, renderização de quatro abas, integração flashcards, pesquisa, agenda e painel (VM, não navegador)
+PASS: criação de percurso + dois compromissos + meta, datas, bloqueio de segunda criação (transação simulada)
+tests/test_planning.cjs exit=0
+PASS: calendário, recorrência, conclusão por ocorrência, escape, filtros, painel e abas
+tests/test_productivity.cjs exit=0
+PASS productivity
+tests/test_productivity_721.cjs exit=0
+PASS academic semester and filtered goal
+tests/test_profile.cjs exit=0
+PASS: perfil, escape, foto segura, gravação atômica, preferências preservadas e edição concorrente rejeitada
+tests/test_reader_131.cjs exit=0
+PASS: identificação do PDF, registro único por página, marcação explícita, pesquisa e escape, cancelamento, extração textual, coordenadas normalizadas, separação de versões e reset (PDF.js/DOM simulados)
+tests/test_reading.cjs exit=0
+PASS: progresso sem sobrescrever metadados, escrita redundante evitada, marcadores, exclusão remota, cronômetro suspenso e retomado
+tests/test_recovery.cjs exit=0
+PASS: grouping, names, read-only preview, invalid destination, duplicates, stale preview, group recovery, replay guard, individual recovery, semester recovery
+tests/test_research_151.cjs exit=0
+PASS: dossiers, validated links, immutable protocol versions, stale edits, experiments, lab journal, results, linked blank tables, note and planning idempotency, archive/restore, protected project deletion, UI, search, backup and original PDF
+tests/test_review_center.cjs exit=0
+Review center date and interval checks OK
+tests/test_search_help.cjs exit=0
+PASS: pesquisa local, acentos, categorias, referências, histórico limitado, exclusão de avisos ocultos, abertura de registro, escape e ajuda
+tests/test_study_station.cjs exit=0
+PASS: elapsed, phase caps, separate breaks, backwards clock
+tests/test_writing_152.cjs exit=0
+PASS: seis modelos, validação e escape, onze blocos, citações ABNT/APA sem repetição, gráfico/figura/tabela/equação e HTML, DOCX OOXML real, transações, autosave, recuperação, conflito e cópia independente, versões/restauração, modelos, arquivamento/reativação, editor lógico, pesquisa, metadados e PDF original (VM/IDB/DOM simulados).
+
+Playwright: três tentativas, falha no lançamento, antes da navegação (binário /usr/lib/chromium/chromium ausente).
+tests/test_browser.py exit=1
+tests/test_responsive.py exit=1
+tests/test_sync_apply.py exit=1
+Pendente: visual browser, interação por toque, impressão/PDF, atualização real, Drive/backup/restauração e sincronização em dispositivos reais. Use CHECKLIST_15_2.txt.
