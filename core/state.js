@@ -35,6 +35,7 @@
 
         this.exerciseRecords=meta.filter(r=>typeof r.id==='string'&&/^ex(q|list|attempt|err)_/.test(r.id));
         this.knowledgeEdges=meta.filter(r=>typeof r.id==='string'&&r.id.startsWith('knowledge_edge_'));
+        this.knowledgeDismissals=meta.filter(r=>typeof r.id==='string'&&r.id.startsWith('knowledge_suggestion_'));
         this.knowledgePositions=meta.filter(r=>typeof r.id==='string'&&r.id.startsWith('knowledge_position_'));
         this.knowledgePaths=meta.filter(r=>typeof r.id==='string'&&r.id.startsWith('knowledge_path_'));
         this.libraryCollections=meta.filter(r=>typeof r.id==='string'&&r.id.startsWith('libcol_'));
@@ -55,6 +56,7 @@
         this.flashDecks=meta.filter(r=>r.id.startsWith('fcdeck_'));
         this.flashCards=meta.filter(r=>r.id.startsWith('fccard_'));
         this.flashReviews=meta.filter(r=>r.id.startsWith('fcreview_'));
+        this.deletedContents=meta.filter(r=>typeof r.id==='string'&&r.id.startsWith('content_deleted_'));
         this.contentReviewHistory=meta.filter(r=>r.id.startsWith("contentreview_"));
         this.studySessions = meta.filter(r=>typeof r.id==='string'&&r.id.startsWith('study_'));
         this.planning = meta.filter(r=>r.id.startsWith("planning_"));

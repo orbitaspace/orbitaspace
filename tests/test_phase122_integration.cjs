@@ -2,7 +2,7 @@ const vm=require('vm'),fs=require('fs'),assert=require('node:assert/strict'),sto
 const document={addEventListener(){},hidden:false,hasFocus:()=>true,querySelector:()=>null,getElementById:()=>null};
 const context=vm.createContext({console,document,localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},navigator:{onLine:true},addEventListener(){},structuredClone,setTimeout(){},clearTimeout(){},setInterval(){},clearInterval(){},crypto:require('node:crypto').webcrypto,performance,confirm:()=>true});
 context.window=context;
-const html=fs.readFileSync('index.html','utf8');for(const [,p] of html.matchAll(/<script src="((?:core|modules|services)\/[^"?]+)\?v=152"/g))vm.runInContext(fs.readFileSync(p,'utf8'),context,{filename:p});
+const html=fs.readFileSync('index.html','utf8');for(const [,p] of html.matchAll(/<script src="((?:core|modules|services)\/[^"?]+)\?v=160"/g))vm.runInContext(fs.readFileSync(p,'utf8'),context,{filename:p});
 vm.runInContext(`
 State.semesters=[{id:'s',name:'Teste'}];State.subjects=[{id:'a',name:'Física',semesterId:'s',topics:[]},{id:'b',name:'Biologia',semesterId:'s',topics:[]}];
 State.contents=[{id:'a1',title:'Campo elétrico',subjectId:'a',prerequisites:'',estimatedMinutes:40},{id:'b1',title:'Potencial elétrico',subjectId:'b',prerequisites:'Campo elétrico',estimatedMinutes:30}];
@@ -13,13 +13,13 @@ const run=s=>vm.runInContext(s,context);
 assert(run('KnowledgeMap.render()').includes('Mapa avançado'));
 assert(run("KnowledgeMap.selected=KnowledgeMap.key('Conteúdo','a','a1');KnowledgeMap.render()").includes('Conhecimentos relacionados'));
 assert(run("Interdisciplinary.tab='paths';Interdisciplinary.target=KnowledgeMap.key('Conteúdo','b','b1');KnowledgeMap.render()").includes('70 minutos estimados'));
-assert(run("Interdisciplinary.tab='reports';KnowledgeMap.render()").includes('Densidade'));
-assert(run("Interdisciplinary.tab='suggestions';KnowledgeMap.render()").includes('Sugestões de conexões'));
+assert(run("Interdisciplinary.tab='reports';KnowledgeMap.render()").includes('Relatórios centralizados'));assert(run('Interdisciplinary.reportsView(Interdisciplinary.nodes(),Interdisciplinary.edges())').includes('Densidade'));
+assert(run("Interdisciplinary.tab='suggestions';KnowledgeMap.render()").includes('Conexões reconhecidas automaticamente'));
 assert(run("Flashcards.contentScope='a1';Flashcards.filtered().length")===1);
 assert(run('AdaptiveReview.statsView()').includes('Sem respostas no período'));
 assert(run('GlobalSearch.index().some(r=>r.cat==="Conexão")'));
 assert(run('Views.reviewPlanner()').includes('Revisão adaptativa e interdisciplinar'));
-assert(run('Views.dashboard()').includes('Percursos de conhecimento'));
+assert(run('Views.dashboard()').includes('Estudo hoje'));assert(run('Views.dashboard()').includes('Domínio acadêmico'));
 console.log('PASS: carregamento conjunto dos scripts locais na ordem do HTML, renderização de quatro abas, integração flashcards, pesquisa, agenda e painel (VM, não navegador)');
 // Exercise the plan save flow, including the transactional guard, with a fake store.
 (async()=>{

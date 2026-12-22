@@ -1,0 +1,55 @@
+ÓRBITA SPACE — CHECKLIST 14.2 (40 critérios)
+Marque somente após testar na plataforma instalada. Os testes Node não substituem os testes físicos.
+Use registros fictícios; guarde um backup ZIP e mantenha a versão 14.1 disponível.
+
+A — Atualização e segurança (8)
+[ ] 01. Preparar a atualização sem interrupção; ativar a Fase 14.2.
+[ ] 02. Dados e preferências anteriores presentes.
+[ ] 03. PDFs online e offline abrem; página e marcadores preservados.
+[ ] 04. Plataforma abre offline depois da preparação online.
+[ ] 05. Backup JSON exporta/restaura sessões e novos planos.
+[ ] 06. Backup ZIP restaura também PDFs e demais recursos.
+[ ] 07. Sincronização bidirecional entre dispositivos preserva registros.
+[ ] 08. Temas claro/escuro, computador, iPhone e tablet mantêm usabilidade.
+
+B — Estação e tempo (8)
+[ ] 09. Sessão livre nova registra tempo efetivo.
+[ ] 10. Pomodoro registra estudo e pausas separadamente.
+[ ] 11. Pausar/retomar não soma tempo pausado.
+[ ] 12. Interrupção e recarga recuperam sessão pausada sem tempo inventado.
+[ ] 13. Cronômetro simples do cabeçalho restaura último checkpoint pausado.
+[ ] 14. Duas sessões com intervalos exatos coincidentes são identificadas; total não duplica.
+[ ] 15. Registro antigo/manual sem intervalo mantém duração e sinalização.
+[ ] 16. Conferir horário manual rejeita duração incompatível; edição recalcula indicadores.
+
+C — Planejamento e metas (10)
+[ ] 17. Filtros e período da automação funcionam.
+[ ] 18. Definir data, horizonte, dias de estudo e minutos disponíveis.
+[ ] 19. Prévia reserva capacidade dos compromissos existentes.
+[ ] 20. Sugestão de tarefa/sessão atrasada move mesmo ID, preservando dados; recorrências antigas não são movidas.
+[ ] 21. Sugestão de preparação de avaliação não altera a data da prova.
+[ ] 22. Revisão de conteúdo e flashcards já vencidos aparecem quando há dados.
+[ ] 23. Conteúdos pendentes com/sem prazo aparecem; falta de capacidade é indicada.
+[ ] 24. Desmarcar item; somente selecionados aplicados mediante confirmação.
+[ ] 25. Repetir prévia/aplicar não duplica planejamento; conflito invalida prévia.
+[ ] 26. Meta adaptativa cria/atualiza registro semanal próprio; metas manuais e automáticas anteriores intactas.
+
+D — Indicadores e relatórios (8)
+[ ] 27. Média ponderada por disciplina e semestre utiliza notas reais.
+[ ] 28. Média necessária nas pendências e alerta quando superior a 10.
+[ ] 29. Frequência acumulada, limite e indicação de recuperação.
+[ ] 30. Evolução das notas datadas sem inventar dados.
+[ ] 31. Gráfico planejamento versus realização com filtros e estado vazio.
+[ ] 32. Indicadores recalculados após alteração dos registros.
+[ ] 33. Exportação CSV de indicadores e de evolução diária.
+[ ] 34. Exportação JSON do relatório integrado.
+
+E — Integração e regressão (6)
+[ ] 35. Atalhos no Painel Geral, Estação, Agenda, aprendizagem e conteúdos.
+[ ] 36. Planejamentos confirmados aparecem em agenda, notificações e pesquisa global.
+[ ] 37. Importação de tabela JSON abre prévia sem substituir original.
+[ ] 38. Exercícios, flashcards e revisão adaptativa permanecem operacionais.
+[ ] 39. Mapa, biblioteca, caderno, formulários e editor matemático continuam operacionais.
+[ ] 40. Recursos anteriores, exportações, PDFs e ausência de serviços pagos/IA confirmados.
+
+Resultado: ___/40. Observações:

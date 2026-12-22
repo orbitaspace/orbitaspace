@@ -102,20 +102,21 @@
             <section class="card"><div class="card-header"><h2 class="card-title">Próximos compromissos</h2><button class="btn btn-secondary btn-sm" onclick="App.navigate('planner')">Agenda</button></div>${deadlineItems.slice(0,3).map(item=>`<div class="aurora-list-row"><div><strong>${Utils.escapeHTML(item.title)}</strong><small>${Utils.formatDate(item.dueDate)} · ${Utils.escapeHTML(item.category)}</small></div><button class="btn btn-secondary btn-sm" onclick="App.navigate('${item.navTarget}')">Abrir</button></div>`).join('') || '<p class="aurora-empty">Nenhum compromisso com prazo.</p>'}</section>
             <section class="card"><div class="card-header"><h2 class="card-title">Calendário</h2></div>${Views.auroraCalendar(today,deadlineItems)}<small class="aurora-empty">Dias destacados: prazos cadastrados.</small></section>
           </div>
+          ${typeof Dashboard16!=='undefined'?Dashboard16.activity():''}
           <div class="grid-2 academic-grid aurora-resources">
             <div class="card">
               <div class="card-header">
                 <h2 class="card-title">📖 Continuar Leitura</h2>
                 <button class="btn btn-secondary btn-sm" onclick="App.navigate('library')">Biblioteca</button>
               </div>
-              ${State.books.length === 0 ? `<div class="empty-state" style="padding:24px;"><p>Nenhum livro importado.</p></div>` : State.books.filter(b=>!b.archived).slice(0, 4).map(b => {
+              ${State.books.filter(b=>!b.archived).length === 0 ? `<div class="empty-state" style="padding:24px;"><p>Nenhum livro importado.</p></div>` : State.books.filter(b=>!b.archived).slice(0, 4).map(b => {
                 const pct = b.totalPages ? Math.min(100, Math.round((b.currentPage / b.totalPages) * 100)) : 0;
                 return `
                   <div style="padding:12px 0;border-bottom:1px solid var(--border-color);display:flex;justify-content:space-between;align-items:center;gap:12px;">
                     <div style="min-width:0;flex:1;">
                       <div style="font-weight:600;font-size:0.9rem;overflow-wrap:anywhere;min-width:0;">${Utils.escapeHTML(b.title)}</div>
                       <div style="font-size:0.78rem;color:var(--text-muted);margin:3px 0 6px;">Pág. ${b.currentPage || 1} de ${b.totalPages || '?'} (${pct}%)</div>
-                      <div class="progress-track"><div class="progress-fill" style="width:${pct}%;background:var(--primary);"></div></div>
+                      <div class="progress-track"><div class="progress-fill" style="width:${pct}%;background:var(--primary);"></div></div>${typeof Dashboard16!=='undefined'?Dashboard16.readingGoal(b):''}
                     </div>
                     <button class="btn btn-primary btn-sm" onclick="PDFReader.openBook('${b.id}')">Abrir</button>
                   </div>
@@ -125,7 +126,7 @@
 
             <div class="card">
               <div class="card-header">
-                <h2 class="card-title">⚡ Revisões para Hoje</h2>
+                <h2 class="card-title">Revisões para hoje</h2>
                 <button class="btn btn-secondary btn-sm" onclick="App.navigate('planner')">Planejador</button>
               </div>
               ${dueReviews.length === 0 ? `<div class="empty-state" style="padding:24px;"><p>Nenhuma revisão atrasada! 🎉</p></div>` : dueReviews.slice(0, 5).map(c => {
@@ -141,9 +142,10 @@
                   </div>
                 `;
               }).join('')}
+               ${typeof Dashboard16!=='undefined'?Dashboard16.flashDue():''}
               ${lowAttendanceSubs.length > 0 ? `<div style="margin-top:14px;padding:10px;border-radius:8px;background:var(--danger-soft);color:var(--danger);font-size:0.82rem;font-weight:600;">⚠️ Atenção: ${lowAttendanceSubs.length} disciplina(s) com frequência abaixo de ${minAtt}%!</div>` : ''}
             </div>
-            <section class="card"><div class="card-header"><h2 class="card-title">Projetos de pesquisa</h2><button class="btn btn-secondary btn-sm" onclick="App.navigate('projects')">Ver projetos</button></div>${State.projects.slice(0,4).map(p=>`<div class="aurora-list-row"><div><strong>${Utils.escapeHTML(p.title)}</strong><small>${p.status==='done'?'Concluído':p.status==='in_progress'?'Em andamento':p.status==='review'?'Revisão':'Planejamento'}</small></div></div>`).join('') || '<p class="aurora-empty">Nenhum projeto cadastrado.</p>'}</section>
+${typeof Dashboard16!=='undefined'?Dashboard16.projects():`<section class="card"><h2 class="card-title">Projetos de pesquisa</h2>${State.projects.slice(0,4).map(p=>`<div class="aurora-list-row"><strong>${Utils.escapeHTML(p.title)}</strong><small>${p.status==='in_progress'?'Em andamento':'Planejamento'}</small></div>`).join('')}</section>`}
           </div>
           <div class="card aurora-deadlines" style="margin-bottom:20px;">
             <div class="card-header">
@@ -861,3 +863,5 @@
     /* ==========================================================================
        MÓDULO 7: AÇÕES CRUD & NEGÓCIO
        ========================================================================== */
+
+const DashboardBase16=Views.dashboard;

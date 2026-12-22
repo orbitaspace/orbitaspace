@@ -1,0 +1,47 @@
+ÓRBITA SPACE 16.0 — CHECKLIST INTEGRADO (40 critérios)
+Base aprovada: 15.2. Marque somente após testar; não representa aprovação prévia.
+A — Atualização e preservação
+[ ] 01 ZIP baixa, extrai e contém index.html na raiz.
+[ ] 02 A atualização é preparada e ativada sem interrupção.
+[ ] 03 Dados e configurações anteriores permanecem.
+[ ] 04 PDFs abrem online e offline após preparo.
+[ ] 05 Plataforma abre offline.
+[ ] 06 Backup JSON/ZIP e restauração preservam dados e PDFs.
+[ ] 07 Sincronização bidirecional funciona sem duplicações.
+[ ] 08 Módulos anteriores permanecem acessíveis.
+B — Tema e Painel Geral
+[ ] 09 Tema escuro tem fundo preto/neutro em vez de azul.
+[ ] 10 Tema claro mantém a identidade original.
+[ ] 11 Estudo hoje usa o padrão do Painel Geral.
+[ ] 12 Flashcards aparecem integrados às revisões.
+[ ] 13 Prática e domínio usam cartões padronizados.
+[ ] 14 Percursos aparecem somente quando relevantes.
+[ ] 15 Pesquisa e escrita aparecem quando há trabalho ativo; ferramentas seguem acessíveis pelo menu.
+[ ] 16 Interface responsiva no computador, iPhone e tablet.
+C — Relatórios
+[ ] 17 Aba Relatórios reúne as seis áreas essenciais na mesma tela.
+[ ] 18 Progresso usa conteúdos e leitura reais.
+[ ] 19 Domínio e evolução usam evidências e snapshots reais.
+[ ] 20 Produtividade distingue tempo de estudo, descanso, sobreposição e registro sem horário.
+[ ] 21 Revisões mostram retenção observada/estimada e atividade real.
+[ ] 22 Desempenho reúne notas, frequência e exercícios.
+[ ] 23 Planejamento reúne metas, percursos, planejado e realizado.
+[ ] 24 Filtros e estados vazios funcionam; exportação CSV/JSON e impressão disponíveis.
+D — Mapa
+[ ] 25 Legenda visível dentro do quadro, com linhas, direção e pontuação.
+[ ] 26 Hierarquia acadêmica é criada visualmente a partir dos cadastros.
+[ ] 27 Sugestões surgem automaticamente e indicam a evidência utilizada.
+[ ] 28 Pré-requisitos sugeridos não alteram percursos antes de confirmação.
+[ ] 29 Confirmar uma sugestão cria vínculo sem duplicar.
+[ ] 30 Ocultar sugestão persiste; restaurar sugestões ocultas funciona.
+[ ] 31 Filtros, zoom, movimentação, enquadrar e organizar rede funcionam.
+[ ] 32 Percursos e vínculos anteriores são preservados.
+E — Consolidação e proteção
+[ ] 33 Planejamento assistido e sugestões locais de estudo funcionam.
+[ ] 34 Metas manuais e adaptativas coexistem sem duplicação.
+[ ] 35 Estação recupera cronômetro e mede segmentos de estudo/descanso.
+[ ] 36 Sobreposições verificáveis são descontadas, sem apagar sessões.
+[ ] 37 Flashcards exportam/importam histórico e agendamentos compatíveis.
+[ ] 38 Importação repetida ou conflitante não duplica/sobrescreve registros.
+[ ] 39 Histórico de conteúdos excluídos permanece consultável quando disponível.
+[ ] 40 Ajuda, pesquisa, acessibilidade básica e integração dos módulos continuam funcionando.

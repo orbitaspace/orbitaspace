@@ -10,9 +10,12 @@
           const raw = localStorage.getItem(this.STORAGE_KEY);
           if (raw) {
             const saved = JSON.parse(raw);
-            this.elapsedMs = Number(saved.elapsedMs) || 0;
-            this.running = !!saved.running;
-            this.lastStartTimestamp = saved.lastStartTimestamp ? Number(saved.lastStartTimestamp) : null;
+            this.elapsedMs = Math.max(0,Number(saved.elapsedMs)||0);
+            // Recover only the last observed checkpoint; never infer elapsed while closed.
+            if(saved.running&&Number.isFinite(saved.checkpointElapsedMs))this.elapsedMs=Math.max(this.elapsedMs,saved.checkpointElapsedMs);
+            this.running = false;
+            this.lastStartTimestamp = null;
+            if(saved.running)this.save();
           }
         } catch (e) {
           console.warn('Erro ao restaurar cronômetro:', e);
@@ -22,7 +25,7 @@
           this.startTicker();
         }
         document.addEventListener('visibilitychange',()=>{
-          if(document.hidden)this.stopTicker();
+          if(document.hidden){this.save();this.stopTicker();}
           else {if(this.running)this.startTicker();this.render();}
         });
         this.render();
@@ -32,13 +35,14 @@
         localStorage.setItem(this.STORAGE_KEY, JSON.stringify({
           elapsedMs: this.elapsedMs,
           running: this.running,
-          lastStartTimestamp: this.lastStartTimestamp
+          lastStartTimestamp: this.lastStartTimestamp,
+          checkpointElapsedMs: this.getCurrentMs()
         }));
       },
 
       getCurrentMs() {
         if (this.running && this.lastStartTimestamp) {
-          return this.elapsedMs + (Date.now() - this.lastStartTimestamp);
+          return this.elapsedMs + Math.max(0,Date.now() - this.lastStartTimestamp);
         }
         return this.elapsedMs;
       },
@@ -54,7 +58,7 @@
       startTicker() {
         if (this.intervalId) clearInterval(this.intervalId);
         if(document.hidden)return;
-        this.intervalId = setInterval(() => this.render(), 1000);
+        this.intervalId = setInterval(() => {this.save();this.render();}, 1000);
       },
 
       stopTicker() {
@@ -68,7 +72,7 @@
         if(typeof StudyStation!=='undefined'&&StudyStation.load())return StudyStation.toggle();
         if (this.running) {
           if (this.lastStartTimestamp) {
-            this.elapsedMs += (Date.now() - this.lastStartTimestamp);
+            this.elapsedMs += Math.max(0,Date.now() - this.lastStartTimestamp);
           }
           this.running = false;
           this.lastStartTimestamp = null;

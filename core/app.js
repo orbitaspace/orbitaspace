@@ -46,6 +46,8 @@
         tools: 'Ferramentas acadêmicas',
         research: 'Pesquisa & Laboratório',
         writing: 'Escrita científica',
+        reports: 'Relatórios',
+        automation: 'Automação acadêmica',
         settings: 'Privacidade, G. Drive & Backup'
       },
 
