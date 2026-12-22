@@ -1,0 +1,47 @@
+ÓRBITA SPACE — FASE 17.1 | Refinamento visual, usabilidade e acessibilidade
+Base aprovada: Fase 16.0. Marque após testar; não equivale a aprovação automática.
+A — Atualização e preservação (8)
+[ ] 01 ZIP baixa, extrai e abre com index.html na raiz.
+[ ] 02 Preparação e ativação da atualização ocorrem sem interrupção.
+[ ] 03 Dados acadêmicos e preferências anteriores preservados.
+[ ] 04 PDFs abrem online e offline após preparo.
+[ ] 05 Plataforma abre sem internet.
+[ ] 06 Backup JSON/ZIP restaura dados e PDFs.
+[ ] 07 Sincronização bidirecional mantém registros e evita duplicações.
+[ ] 08 Vinte módulos do menu e centrais contextuais anteriores continuam acessíveis.
+B — Navegação (8)
+[ ] 09 Menu organizado em cinco grupos lógicos.
+[ ] 10 Grupos podem ser recolhidos e reabertos.
+[ ] 11 Estado manual dos grupos permanece ao recarregar neste dispositivo.
+[ ] 12 Grupo da seção atual abre quando é acessado.
+[ ] 13 Busca no menu reconhece nome, acentos e termos equivalentes.
+[ ] 14 Busca sem resultados mostra mensagem e limpar restaura os grupos.
+[ ] 15 Enter abre resultado único; seta para baixo foca o primeiro visível.
+[ ] 16 Menu móvel, atalhos e recolhimento/preferência desktop funcionam.
+C — Formulários e seleção (8)
+[ ] 17 Listas longas de seleção apresentam filtro e contador.
+[ ] 18 O filtro encontra títulos com e sem acentos.
+[ ] 19 Itens marcados permanecem mesmo quando ocultos no filtro.
+[ ] 20 Limpar filtro mostra os mesmos itens e seleções.
+[ ] 21 Filtro por si só não provoca confirmação de perda de alterações.
+[ ] 22 Alteração real do formulário ainda exige confirmação ao fechar sem salvar.
+[ ] 23 Campos com rótulos ficam nomeados; obrigatórios declarados são identificados.
+[ ] 24 Formulários complexos, editor matemático e escrita continuam funcionando.
+D — Visual e acessibilidade (8)
+[ ] 25 Aurora Black mantém os fundos neutros escuros; tema claro preservado.
+[ ] 26 Exercícios, flashcards, mapa, biblioteca, ferramentas, relatórios e produção científica mantêm unidade visual.
+[ ] 27 Botões e filtros não cortam textos em telas pequenas.
+[ ] 28 Alvos de toque e entradas de texto são confortáveis no celular e tablet.
+[ ] 29 Tabelas continuam roláveis por toque e teclado.
+[ ] 30 Foco visível, navegação Tab/Shift+Tab e Escape funcionam.
+[ ] 31 Foco retorna ao contexto correto após fechar janela e após atualização de campo.
+[ ] 32 Mensagens permanecem legíveis e não desaparecem durante foco/hover.
+E — Regressão (8)
+[ ] 33 Seletor de semestre e navegação contextual funcionam.
+[ ] 34 Painel Geral mantém indicadores e recursos da Fase 16.
+[ ] 35 Central de relatórios mantém filtros, gráficos e exportação.
+[ ] 36 Mapa mantém legenda, sugestões, confirmação e percursos.
+[ ] 37 Estação mantém cronômetro, modo foco e sessões.
+[ ] 38 Flashcards, FSRS, revisão e histórico continuam funcionando.
+[ ] 39 Planejamento, automação e metas continuam funcionando.
+[ ] 40 Pesquisa global, ajuda, notificações e ajustes do aplicativo continuam acessíveis.

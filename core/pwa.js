@@ -4,7 +4,7 @@ const OrbitaPWA = (() => {
   let offlineText = 'Verificando recursos…';
   let registration;
   let sequence = 0;
-  const VERSION = '16.0';
+  const VERSION = '17.0.1';
   let updateText = 'Verificando versão…', checking = false, applying = false;
   function showUpdate(text) {
     updateText=text;
@@ -13,7 +13,7 @@ const OrbitaPWA = (() => {
     const status=document.getElementById('orbUpdateDetail');
     if(status) status.textContent=text;
   }
-  function ask(worker,type,timeout=5000) {
+  function ask(worker,type,timeout=15000) {
     return new Promise(resolve=>{
       if(!worker)return resolve(null);
       const channel=new MessageChannel();
@@ -46,10 +46,11 @@ const OrbitaPWA = (() => {
     if(applying)return;
     const worker=registration?.waiting;
     if(!worker){showUpdate('Nenhuma atualização preparada');return;}
+    if(BackupManager.restoring||BackupManager.exporting||BackupManager.resetting){showUpdate('Aguarde o backup ou a restauração');return;}
     if(GoogleDrive.syncBusy||GoogleDrive.storageBusy||GoogleDrive.busy){showUpdate('Aguarde a operação do Google Drive');return;}
     if(!confirm('Finalize edições, leitura, backups e transferências. Feche outras janelas da Órbita Space. Autoriza ativar a nova versão e recarregar?'))return;
     applying=true;showUpdate('Validando atualização…');
-    const result=await ask(worker,'ORB_ACTIVATE_UPDATE',15000);
+    const result=await ask(worker,'ORB_ACTIVATE_UPDATE',30000);
     if(!result?.accepted){applying=false;showUpdate(result?.reason==='clients'?'Feche as outras janelas da Órbita Space':'Atualização não autorizada ou cache incompleto');return;}
     showUpdate('Atualização autorizada. Aguardando ativação…');
     setTimeout(()=>{if(applying){applying=false;showUpdate('Ativação ainda não confirmada. Reabra quando for seguro.');}},20000);
@@ -72,8 +73,8 @@ const OrbitaPWA = (() => {
       ok=await new Promise(resolve=>{
         const channel=new MessageChannel();
         const finish=value=>{clearTimeout(timer);channel.port1.close();resolve(value);};
-        const timer=setTimeout(()=>finish(false),3000);
-        channel.port1.onmessage=e=>finish(e.data?.version==='16.0'&&e.data.ready===true);
+        const timer=setTimeout(()=>finish(false),15000);
+        channel.port1.onmessage=e=>finish(e.data?.version==='17.0.1'&&e.data.ready===true);
         try {controller.postMessage({type:'ORB_OFFLINE_STATUS'},[channel.port2]);} catch {finish(false);}
       });
     }
@@ -90,7 +91,7 @@ const OrbitaPWA = (() => {
       const channel=new MessageChannel();
       await new Promise(resolve=>{
         const finish=()=>{clearTimeout(timer);channel.port1.close();resolve();};
-        const timer=setTimeout(finish,30000);
+        const timer=setTimeout(finish,60000);
         channel.port1.onmessage=finish;
         try{navigator.serviceWorker.controller.postMessage({type:'ORB_OFFLINE_REPAIR'},[channel.port2]);}catch{finish();}
       });

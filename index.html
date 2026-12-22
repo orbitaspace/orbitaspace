@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Órbita Space 3.0 — Fase 16.0</title>
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/orbita-32.png?v=160" />
+  <title>Órbita Space 3.0 — Fase 17 consolidada · 17.0.1</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/orbita-32.png?v=1701" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="apple-touch-icon" href="assets/icons/orbita-180.png?v=160" />
-  <meta name="theme-color" content="#08091b" />
+  <link rel="apple-touch-icon" href="assets/icons/orbita-180.png?v=1701" />
+  <meta name="theme-color" content="#f5f6fc" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Órbita Space" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <!-- JSZip para Backup Completo ZIP (dados + PDFs binários) -->
-  <script src="assets/vendor/jszip.min.js?v=160" defer></script>
+  <script src="assets/vendor/jszip.min.js?v=1701" defer></script>
   <!-- PDF.js para renderização avançada de PDF com fallback nativo iframe -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" defer></script>
-  <link rel="stylesheet" href="styles/main.css?v=160" />
+  <link rel="stylesheet" href="styles/main.css?v=1701" />
 </head>
 <body>
   <a class="skip-link" href="#viewContainer">Ir para o conteúdo principal</a>
@@ -29,7 +29,7 @@
     <aside id="sidebar" class="sidebar" aria-label="Navegação Principal">
       <div class="sidebar-header">
         <div class="brand">
-          <img class="brand-icon" src="assets/icons/orbita-192.png?v=160" alt="órbita logo" />
+          <img class="brand-icon" src="assets/icons/orbita-192.png?v=1701" alt="órbita logo" />
           <div>
             <span class="brand-name">Órbita Space</span><small class="brand-subtitle">Plataforma Acadêmica</small>
           </div>
@@ -42,86 +42,84 @@
         <div class="course-name" id="navCourseName">Curso Universitário</div>
       </div>
 
-      <nav class="nav-scroll" id="sidebarNav">
-        <div class="nav-section-label">Visão Geral</div>
-        <button class="nav-item active" data-view="dashboard" onclick="App.navigate('dashboard')">
+      <nav class="nav-scroll nav17" id="sidebarNav" aria-label="Módulos">
+<div class="nav17-search"><label class="sr17" for="navModuleSearch">Localizar módulo</label><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input id="navModuleSearch" type="search" maxlength="80" placeholder="Localizar módulo" autocomplete="off" spellcheck="false"><button type="button" id="navModuleClear" aria-label="Limpar busca do menu" hidden>×</button></div><p id="navModuleStatus" role="status" class="nav17-status" hidden></p>
+<details class="nav17-group" data-nav-group="daily" open><summary>Dia a dia<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></summary><div class="nav17-items">
+<button type="button" class="nav-item active" data-view="dashboard" onclick="App.navigate('dashboard')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
           <span>Painel Geral</span>
         </button>
-
-        <button class="nav-item" data-view="curriculum" onclick="App.navigate('curriculum')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-          <span>Grade & Semestres</span>
-          <span class="nav-badge" id="badgeSubjects">0</span>
-        </button>
-
-        <button class="nav-item" data-view="planner" onclick="App.navigate('planner')">
+<button type="button" class="nav-item" data-view="planner" onclick="App.navigate('planner')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
           <span>Agenda & Planejamento</span>
           <span class="nav-badge" id="badgeReviews">0</span>
         </button>
-
-        <div class="nav-section-label">Estudos & Conteúdo</div><button class="nav-item" data-view="knowledgeMap" onclick="App.navigate('knowledgeMap')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 5M6 18l12-7M6 6v12"/><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="11" r="3"/></svg><span>Mapa de conhecimentos</span></button><button class="nav-item" data-view="mastery" onclick="App.navigate('mastery')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><span>Domínio acadêmico</span></button><button class="nav-item" data-view="exercises" onclick="App.navigate('exercises')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>Exercícios</span></button><button class="nav-item" data-view="flashcards" onclick="App.navigate('flashcards')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="14" height="16" rx="2"/><path d="M8 22h12V7M7 8h8M7 12h6"/></svg><span>Flashcards</span></button><button class="nav-item" data-view="station" onclick="App.navigate('station')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Estação de estudos</span></button>
-        <button class="nav-item" data-view="contents" onclick="App.navigate('contents')">
+<button type="button" class="nav-item" data-view="station" onclick="App.navigate('station')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Estação de estudos</span></button>
+<button type="button" class="nav-item" data-view="contents" onclick="App.navigate('contents')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
           <span>Conteúdos & Atividades</span>
+        </button></div></details>
+<details class="nav17-group" data-nav-group="learn" open><summary>Aprendizagem<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></summary><div class="nav17-items">
+<button type="button" class="nav-item" data-view="curriculum" onclick="App.navigate('curriculum')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          <span>Grade & Semestres</span>
+          <span class="nav-badge" id="badgeSubjects">0</span>
         </button>
-
-        <button class="nav-item" data-view="library" onclick="App.navigate('library')">
+<button type="button" class="nav-item" data-view="flashcards" onclick="App.navigate('flashcards')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="14" height="16" rx="2"/><path d="M8 22h12V7M7 8h8M7 12h6"/></svg><span>Flashcards</span></button>
+<button type="button" class="nav-item" data-view="exercises" onclick="App.navigate('exercises')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>Exercícios</span></button>
+<button type="button" class="nav-item" data-view="mastery" onclick="App.navigate('mastery')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><span>Domínio acadêmico</span></button>
+<button type="button" class="nav-item" data-view="knowledgeMap" onclick="App.navigate('knowledgeMap')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 5M6 18l12-7M6 6v12"/><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="11" r="3"/></svg><span>Mapa de conhecimentos</span></button></div></details>
+<details class="nav17-group" data-nav-group="resources" open><summary>Acervo e produção<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></summary><div class="nav17-items">
+<button type="button" class="nav-item" data-view="library" onclick="App.navigate('library')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
           <span>Biblioteca & PDFs</span>
           <span class="nav-badge" id="badgeBooks">0</span>
         </button>
-
-        <button class="nav-item" data-view="notebook" onclick="App.navigate('notebook')">
+<button type="button" class="nav-item" data-view="notebook" onclick="App.navigate('notebook')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
           <span>Caderno & Referências</span>
         </button>
-
-        <div class="nav-section-label">Desempenho & Pesquisa</div>
-        <button class="nav-item" data-view="reports" onclick="App.navigate('reports')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 16v-4m5 4V8m5 8v-6"/></svg><span>Relatórios</span></button>
-        <button class="nav-item" data-view="automation" onclick="AcademicAutomation.open('plan')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/><circle cx="12" cy="12" r="5"/></svg><span>Automação acadêmica</span></button>
-        <button class="nav-item" data-view="grades" onclick="App.navigate('grades')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-          <span>Notas & Avaliações</span>
-        </button>
-
-        <button class="nav-item" data-view="attendance" onclick="App.navigate('attendance')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          <span>Frequência & Faltas</span>
-        </button>
-
-        <button class="nav-item" data-view="projects" onclick="App.navigate('projects')">
+<button type="button" class="nav-item" data-view="projects" onclick="App.navigate('projects')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
           <span>Projetos & Pesquisas</span>
         </button>
-
-        <button class="nav-item" data-view="tools" onclick="App.navigate('tools')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h2m4 0h2m-8 4h2m4 0h2m-8 4h8"/></svg>
-          <span>Ferramentas acadêmicas</span>
-        </button>
-        <button class="nav-item" data-view="research" onclick="App.navigate('research')">
+<button type="button" class="nav-item" data-view="research" onclick="App.navigate('research')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 3h6m-5 0v7L4 19a1.5 1.5 0 0 0 1.5 2h13a1.5 1.5 0 0 0 1.5-2l-6-9V3M7 15h10"/></svg>
           <span>Pesquisa & Laboratório</span>
         </button>
-        <button class="nav-item" data-view="writing" onclick="App.navigate('writing')">
+<button type="button" class="nav-item" data-view="writing" onclick="App.navigate('writing')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8M8 16h8"/></svg>
           <span>Escrita científica</span>
         </button>
-        <div class="nav-section-label">Sistema & Privacidade</div>
-        <button class="nav-item" data-view="settings" onclick="App.navigate('settings')">
+<button type="button" class="nav-item" data-view="tools" onclick="App.navigate('tools')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h2m4 0h2m-8 4h2m4 0h2m-8 4h8"/></svg>
+          <span>Ferramentas acadêmicas</span>
+        </button></div></details>
+<details class="nav17-group" data-nav-group="results" open><summary>Desempenho<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></summary><div class="nav17-items">
+<button type="button" class="nav-item" data-view="reports" onclick="App.navigate('reports')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 16v-4m5 4V8m5 8v-6"/></svg><span>Relatórios</span></button>
+<button type="button" class="nav-item" data-view="grades" onclick="App.navigate('grades')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Notas & Avaliações</span>
+        </button>
+<button type="button" class="nav-item" data-view="attendance" onclick="App.navigate('attendance')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Frequência & Faltas</span>
+        </button>
+<button type="button" class="nav-item" data-view="automation" onclick="AcademicAutomation.open('plan')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/><circle cx="12" cy="12" r="5"/></svg><span>Automação acadêmica</span></button></div></details>
+<details class="nav17-group" data-nav-group="system" open><summary>Sistema e privacidade<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></summary><div class="nav17-items">
+<button type="button" class="nav-item" data-view="settings" onclick="App.navigate('settings')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           <span>Privacidade, G. Drive & Backup</span>
-        </button>
-      </nav>
+        </button></div></details>
+</nav>
 
       <button class="nav-item" id="offlineStatus" type="button" style="margin:4px 12px;flex-shrink:0;white-space:normal" onclick="OrbitaPWA.offlineInfo()" aria-live="polite">Offline: verificando…</button>
       <button class="nav-item" id="updateStatus" type="button" style="margin:4px 12px;flex-shrink:0;white-space:normal" onclick="OrbitaPWA.updateInfo()" aria-live="polite">Central de atualizações</button>
       <button class="nav-item" id="pwaInstallButton" type="button" style="margin:8px 12px;flex-shrink:0" onclick="OrbitaPWA.install()">Instalar aplicativo</button>
       <div class="aurora-theme" role="group" aria-label="Tema da plataforma"><button type="button" onclick="ThemeManager.apply('light')" aria-label="Tema claro" data-theme-choice="light">☀ Claro</button><button type="button" onclick="ThemeManager.apply('dark')" aria-label="Tema escuro" data-theme-choice="dark">☾ Escuro</button></div>
       <div class="sidebar-footer">
-        <span>Órbita Space 3.0 • 16.0</span>
-        <span style="color:var(--success);font-weight:600;">● 100% Privado</span>
+        <span>Órbita Space 3.0 • 17.0.1</span>
+        <span style="color:var(--success);font-weight:600;">● Dados locais</span>
       </div>
     </aside>
 
@@ -186,63 +184,64 @@
   <!-- TOAST CONTAINER -->
   <div id="toastContainer" class="toast-container" aria-live="polite" aria-relevant="additions"></div>
 
-  <script src="core/utils.js?v=160"></script>
-<script src="core/stopwatch.js?v=160"></script>
-<script src="core/theme.js?v=160"></script>
-<script src="core/database.js?v=160"></script>
-<script src="core/state.js?v=160"></script>
-<script src="modules/biophysics-template.js?v=160"></script>
-<script src="core/ui.js?v=160"></script>
-<script src="modules/pdf-reader.js?v=160"></script>
-<script src="modules/planning.js?v=160"></script>
-<script src="modules/notifications.js?v=160"></script>
-<script src="modules/views.js?v=160"></script>
-<script src="modules/actions.js?v=160"></script>
+  <script src="core/utils.js?v=1701"></script>
+<script src="core/stopwatch.js?v=1701"></script>
+<script src="core/theme.js?v=1701"></script>
+<script src="core/database.js?v=1701"></script>
+<script src="core/state.js?v=1701"></script>
+<script src="core/ui.js?v=1701"></script>
+<script src="modules/pdf-reader.js?v=1701"></script>
+<script src="modules/planning.js?v=1701"></script>
+<script src="modules/notifications.js?v=1701"></script>
+<script src="modules/views.js?v=1701"></script>
+<script src="modules/actions.js?v=1701"></script>
 <script src="https://accounts.google.com/gsi/client" async></script>
-<script src="services/google-drive.js?v=160"></script>
-<script src="services/backup.js?v=160"></script>
-<script src="services/integrity.js?v=160"></script>
-<script src="services/detached-pdfs.js?v=160"></script>
-<script src="modules/search-help.js?v=160"></script>
-<script src="modules/learning.js?v=160"></script>
-<script src="modules/content-learning.js?v=160"></script>
-<script src="modules/study-station.js?v=160"></script>
-<script src="modules/study-ledger.js?v=160"></script>
-<script src="modules/productivity.js?v=160"></script>
-<script src="modules/fsrs.js?v=160"></script>
-<script src="modules/flashcards.js?v=160"></script>
-<script src="modules/review-center.js?v=160"></script>
-<script src="modules/math-local.js?v=160"></script>
-<script src="assets/vendor/mathjax-tex-svg.js?v=160"></script>
-<script src="modules/exercises.js?v=160"></script>
-<script src="modules/equation-editor.js?v=160"></script>
-<script src="modules/mastery.js?v=160"></script>
-<script src="modules/mastery-analytics.js?v=160"></script>
-<script src="modules/adaptive.js?v=160"></script>
-<script src="modules/knowledge-map.js?v=160"></script>
-<script src="modules/interdisciplinary.js?v=160"></script>
-<script src="modules/adaptive-review.js?v=160"></script>
-<script src="modules/library-advanced.js?v=160"></script>
-<script src="modules/reader-studio.js?v=160"></script>
-<script src="modules/bibliography.js?v=160"></script>
-<script src="modules/library-research.js?v=160"></script>
-<script src="modules/bibliography-integration.js?v=160"></script>
-<script src="modules/academic-math.js?v=160"></script>
-<script src="modules/academic-tools.js?v=160"></script>
-<script src="modules/academic-workspace.js?v=160"></script>
-<script src="modules/academic-tools-integration.js?v=160"></script>
-<script src="modules/research-lab.js?v=160"></script>
-<script src="modules/research-integration.js?v=160"></script>
-<script src="modules/writing-model.js?v=160"></script>
-<script src="modules/writing-export.js?v=160"></script>
-<script src="modules/scientific-writing.js?v=160"></script>
-<script src="modules/writing-interface.js?v=160"></script>
-<script src="modules/academic-automation.js?v=160"></script>
-<script src="modules/automatic-map.js?v=160"></script>
-<script src="modules/unified-reports.js?v=160"></script>
-<script src="modules/history-portability.js?v=160"></script>
-<script src="modules/consolidation.js?v=160"></script>
-<script src="core/app.js?v=160"></script>
-<script src="core/pwa.js?v=160"></script>
+<script src="services/google-drive.js?v=1701"></script>
+<script src="services/backup.js?v=1701"></script>
+<script src="services/integrity.js?v=1701"></script>
+<script src="services/detached-pdfs.js?v=1701"></script>
+<script src="modules/search-help.js?v=1701"></script>
+<script src="modules/learning.js?v=1701"></script>
+<script src="modules/content-learning.js?v=1701"></script>
+<script src="modules/study-station.js?v=1701"></script>
+<script src="modules/study-ledger.js?v=1701"></script>
+<script src="modules/productivity.js?v=1701"></script>
+<script src="modules/fsrs.js?v=1701"></script>
+<script src="modules/flashcards.js?v=1701"></script>
+<script src="modules/review-center.js?v=1701"></script>
+<script src="modules/math-local.js?v=1701"></script>
+<script src="assets/vendor/mathjax-tex-svg.js?v=1701"></script>
+<script src="modules/exercises.js?v=1701"></script>
+<script src="modules/equation-editor.js?v=1701"></script>
+<script src="modules/mastery.js?v=1701"></script>
+<script src="modules/mastery-analytics.js?v=1701"></script>
+<script src="modules/adaptive.js?v=1701"></script>
+<script src="modules/knowledge-map.js?v=1701"></script>
+<script src="modules/interdisciplinary.js?v=1701"></script>
+<script src="modules/adaptive-review.js?v=1701"></script>
+<script src="modules/library-advanced.js?v=1701"></script>
+<script src="modules/reader-studio.js?v=1701"></script>
+<script src="modules/bibliography.js?v=1701"></script>
+<script src="modules/library-research.js?v=1701"></script>
+<script src="modules/bibliography-integration.js?v=1701"></script>
+<script src="modules/academic-math.js?v=1701"></script>
+<script src="modules/academic-tools.js?v=1701"></script>
+<script src="modules/academic-workspace.js?v=1701"></script>
+<script src="modules/academic-tools-integration.js?v=1701"></script>
+<script src="modules/research-lab.js?v=1701"></script>
+<script src="modules/research-integration.js?v=1701"></script>
+<script src="modules/writing-model.js?v=1701"></script>
+<script src="modules/writing-export.js?v=1701"></script>
+<script src="modules/scientific-writing.js?v=1701"></script>
+<script src="modules/writing-interface.js?v=1701"></script>
+<script src="modules/academic-automation.js?v=1701"></script>
+<script src="modules/automatic-map.js?v=1701"></script>
+<script src="modules/unified-reports.js?v=1701"></script>
+<script src="modules/history-portability.js?v=1701"></script>
+<script src="modules/consolidation.js?v=1701"></script>
+<script src="modules/help-guides.js?v=1701"></script>
+<script src="core/refinement.js?v=1701"></script>
+<script src="core/app.js?v=1701"></script>
+<script src="core/pwa.js?v=1701"></script>
 </body>
 </html>

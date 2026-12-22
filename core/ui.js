@@ -15,19 +15,20 @@
         document.getElementById('navMore').setAttribute('aria-expanded', String(open && !desktop));
         sb.inert = !desktop && !open;
         document.querySelector('.main-wrapper').inert = !desktop && open;
-        document.querySelector('.adaptive-nav').inert = !desktop && open;
+        document.querySelector('.adaptive-nav').inert = (!desktop && open) || !!document.getElementById('genericModal')?.classList.contains('active');
         document.querySelectorAll('.nav-item[data-view]').forEach(btn => {
           const active = btn.dataset.view === State.currentView;
           btn.classList.toggle('active', active);
           if (active) btn.setAttribute('aria-current','page'); else btn.removeAttribute('aria-current');
         });
         document.getElementById('navMore').classList.toggle('active', !['dashboard','contents','planner','library'].includes(State.currentView));
+        if(typeof Interface17!=='undefined')Interface17.sync(State.currentView);
       },
       initNavigation() {
         try { document.body.classList.toggle('nav-collapsed',localStorage.getItem('orbita_nav_collapsed')==='true'); } catch (_) {}
         const mq = matchMedia('(min-width: 961px)');
         mq.addEventListener('change',()=>this.toggleSidebar(false));
-        document.addEventListener('keydown',e=>{if(e.key==='Escape' && !document.getElementById('genericModal')?.classList.contains('active') && document.getElementById('sidebar').classList.contains('open'))this.toggleSidebar(false);});
+        document.addEventListener('keydown',e=>{if(!e.defaultPrevented && !e.isComposing && e.key==='Escape' && !document.getElementById('genericModal')?.classList.contains('active') && document.getElementById('sidebar').classList.contains('open'))this.toggleSidebar(false);});
         this.syncNavigation();
       },
       toggleSidebar(open) {
@@ -87,9 +88,10 @@
           }
         });
         root.querySelectorAll('button[title],select[title],input[title]').forEach(el=>{if(!el.hasAttribute('aria-label') && !el.textContent.trim())el.setAttribute('aria-label',el.title);});
+        if(typeof Interface17!=='undefined')Interface17.enhance(root);
       },
       modalFields() {
-        return Array.from(document.querySelectorAll('#modalBody input,#modalBody textarea,#modalBody select')).map(el=>el.type==='file'?Array.from(el.files||[]).map(f=>f.name+':'+f.size):el.type==='checkbox'||el.type==='radio'?el.checked:el.value);
+        return Array.from(document.querySelectorAll('#modalBody input,#modalBody textarea,#modalBody select')).filter(el=>!el.dataset?.uiFilter).map(el=>el.type==='file'?Array.from(el.files||[]).map(f=>f.name+':'+f.size):el.type==='checkbox'||el.type==='radio'?el.checked:el.value);
       },
       requestCloseModal() {
         if(typeof ReaderStudio!=='undefined'&&document.getElementById('genericModalBox').classList.contains('pdf-reader-modal')&&!ReaderStudio.beforeClose())return;
@@ -97,10 +99,10 @@
         this.closeModal();
       },
       modalKey(e) {
-        const overlay=document.getElementById('genericModal');if(!overlay?.classList.contains('active'))return;
+        const overlay=document.getElementById('genericModal');if(!overlay?.classList.contains('active')||e.defaultPrevented||e.isComposing||document.querySelector?.('dialog[open]'))return;
         if(e.key==='Escape'){e.preventDefault();this.requestCloseModal();return;}
         if(e.key!=='Tab')return;
-        const items=Array.from(overlay.querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),a[href],[tabindex="0"]')).filter(el=>el.getClientRects().length);
+        const items=Array.from(overlay.querySelectorAll('button:not([disabled]),input:not([disabled]):not([type=hidden]),select:not([disabled]),textarea:not([disabled]),a[href],summary,[contenteditable=true],[tabindex="0"]')).filter(el=>el.getClientRects().length&&!el.closest('[inert],[hidden]')&&el.tabIndex>=0);
         if(!items.length)return;
         if(e.shiftKey && (document.activeElement===items[0]||!overlay.contains(document.activeElement))){e.preventDefault();items.at(-1).focus();}
         else if(!e.shiftKey && (document.activeElement===items.at(-1)||!overlay.contains(document.activeElement))){e.preventDefault();items[0].focus();}
@@ -111,9 +113,12 @@
         el.className = `toast ${type}`;
         el.innerHTML = `<span>${Utils.escapeHTML(message)}</span><button onclick="this.parentElement.remove()" aria-label="Dispensar mensagem" style="font-weight:700;">✕</button>`;
         container.appendChild(el);
-        setTimeout(() => {
-          if (el.parentElement) el.remove();
-        }, 4200);
+        const duration=['warning','danger','error'].includes(type)?12000:7000;
+        let timer;
+        const pause=()=>clearTimeout(timer), resume=()=>{pause();if(!el.matches(':hover,:focus-within'))timer=setTimeout(()=>el.remove(),duration);};
+        el.addEventListener('pointerenter',pause);el.addEventListener('pointerleave',resume);
+        el.addEventListener('focusin',pause);el.addEventListener('focusout',()=>setTimeout(resume,0));
+        resume();
       },
 
       openModal({ title, bodyHTML, footerHTML = '', xl = false }) {
@@ -148,9 +153,9 @@
         document.getElementById('modalFooter').innerHTML = '';
         PDFReader.close();
         document.getElementById('genericModalBox').classList.remove('pdf-reader-modal');
-        if(this.modalReturnFocus?.getClientRects().length)this.modalReturnFocus.focus();
-        else document.getElementById('viewContainer')?.focus();
         if(wasReader&&typeof AcademicLibrary!=='undefined'&&['library','dashboard'].includes(State.currentView))App.renderCurrentView();
+        if(this.modalReturnFocus?.isConnected&&this.modalReturnFocus.getClientRects().length)this.modalReturnFocus.focus({preventScroll:true});
+        else document.getElementById('viewContainer')?.focus({preventScroll:true});
       },
 
       syncHeaderAndBadges() {

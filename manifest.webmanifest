@@ -7,8 +7,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#08091b",
-  "theme_color": "#08091b",
+  "background_color": "#080808",
+  "theme_color": "#080808",
   "icons": [
     {
       "src": "assets/icons/orbita-192.png",

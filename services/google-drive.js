@@ -89,7 +89,7 @@ const GoogleDrive = (() => {
   // Immutable snapshots: no remote overwrite, no automatic local replacement.
   let syncBusy = false;
   async function sync(mode) {
-    if (!connected() || !storage || storageBusy || syncBusy) return;
+    if (!connected() || !storage || storageBusy || syncBusy || BackupManager.restoring || BackupManager.resetting) return;
     const session = generation, access = token, parent = storage.data.id;
     const active = () => session === generation && connected() && token === access;
     syncBusy = true; render();
@@ -135,7 +135,7 @@ const GoogleDrive = (() => {
   }
   // Individual immutable PDFs, matched by stable book ID and SHA-256.
   async function pdf(mode) {
-    if (!connected() || !storage || storageBusy || syncBusy) return;
+    if (!connected() || !storage || storageBusy || syncBusy || BackupManager.restoring || BackupManager.resetting) return;
     const id = document.getElementById('drivePdfBook')?.value;
     if (!id) return UI.toast('Selecione um livro.','warning');
     const session = generation, access = token, folders = storage;
@@ -252,7 +252,7 @@ const GoogleDrive = (() => {
     saveAuto(storage.root.id);retryAt=0;failures=0;render();reconcile('check',false);
   }
   async function reconcile(mode='check',manual=true){
-    if(!connected()||!storage||storageBusy||syncBusy){if(manual)setStatus('Conecte o Drive e prepare o armazenamento.',true);return;} if(!navigator.onLine){setStatus('Sem internet. Dados locais preservados; sincronização automática aguardando conexão.',manual);return;}
+    if(BackupManager.restoring||BackupManager.resetting){if(manual)setStatus('Aguarde a restauração ou limpeza local.',true);return;}if(!connected()||!storage||storageBusy||syncBusy){if(manual)setStatus('Conecte o Drive e prepare o armazenamento.',true);return;} if(!navigator.onLine){setStatus('Sem internet. Dados locais preservados; sincronização automática aguardando conexão.',manual);return;}
     const session=generation,access=token,folders=storage,key='orbita-sync37:'+folders.root.id;
     const active=()=>session===generation&&connected()&&token===access&&storage===folders;
     const api='https://www.googleapis.com/drive/v3/';syncBusy=true;lastCheck=new Date().toLocaleString();
@@ -263,7 +263,7 @@ const GoogleDrive = (() => {
       const files=await heads(), latest=files[0];
       // Detect siblings even when a later version exists. Never choose a branch silently.
       const parents=new Set();for(const f of files){const parent=f.appProperties?.orbitaParent;if(parent){if(parents.has(parent))throw Error('Conflito: versões concorrentes no Drive. Preserve as cópias e resolva manualmente.');parents.add(parent);}}
-      const local=await DB.snapshot(), hash=await digest(local);let base=null;try{base=JSON.parse(localStorage.getItem(key));}catch{}
+      const local=await DB.metadataSnapshot(), hash=await digest(local);let base=null;try{base=JSON.parse(localStorage.getItem(key));}catch{}
       let remote=null,rhash=null;
       if(latest){if(latest.shared!==false||!(Number(latest.size)>0&&Number(latest.size)<=20*1024*1024))throw Error('Cópia remota inválida ou compartilhada.');remote=await(await req(api+'files/'+encodeURIComponent(latest.id)+'?alt=media')).json();BackupManager.validate(remote);rhash=await digest(remote);}
       const remember=(id,h)=>localStorage.setItem(key,JSON.stringify({id,hash:h}));
@@ -306,7 +306,7 @@ const GoogleDrive = (() => {
       setStatus((!connected()?'Reconecte sua conta. ':!navigator.onLine?'Sem internet. ':'Sincronização pausada. ')+detail+' Dados locais preservados.'+(auto?' Nova verificação automática quando possível.':''),manual);
     }finally{syncBusy=false;}
   }
-  const tick=()=>{if(auto&&connected()&&storage&&autoRoot===storage.root.id&&!syncBusy&&!storageBusy&&document.visibilityState==='visible'&&navigator.onLine&&Date.now()>=retryAt)reconcile('check',false);};
+  const tick=()=>{if(auto&&connected()&&storage&&autoRoot===storage.root.id&&!syncBusy&&!storageBusy&&!BackupManager.restoring&&!BackupManager.resetting&&document.visibilityState==='visible'&&navigator.onLine&&Date.now()>=retryAt)reconcile('check',false);};
   setInterval(tick,15000);
   const retryVisible=()=>{if(document.visibilityState!=='visible')return;if(token&&!connected()){clear();render();return;}tick();};
   const retryOnline=()=>{retryAt=0;retryVisible();};

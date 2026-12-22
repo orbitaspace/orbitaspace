@@ -72,14 +72,13 @@
           <div class="card" style="margin-bottom:20px;border-left:4px solid var(--primary);background:var(--primary-soft);">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;">
               <div>
-                <h2 style="font-size:1.05rem;margin-bottom:4px;">✨ Bem-vindo à órbita (100% Privado & Sincronizável)</h2>
+                <h2 style="font-size:1.05rem;margin-bottom:4px;">Bem-vindo à Órbita Space</h2>
                 <p style="font-size:0.86rem;color:var(--text-secondary);">
-                  Seus dados ficam isolados no IndexedDB do navegador. Nenhum dado pessoal é exposto. Você pode carregar o template de Biofísica UFRJ ou criar seu semestre do zero.
+                  Crie seu primeiro semestre e organize as disciplinas conforme seu curso. Seus registros ficam armazenados localmente, com sincronização opcional.
                 </p>
               </div>
               <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                <button class="btn btn-primary" onclick="BiophysicsTemplate.load()">🧬 Carregar Template Biofísica UFRJ</button>
-                <button class="btn btn-secondary" onclick="App.navigate('curriculum')">+ Criar Semestre</button>
+                <button class="btn btn-primary" onclick="App.navigate('curriculum')">+ Criar Semestre</button>
               </div>
             </div>
           </div>
@@ -846,10 +845,9 @@ ${typeof Dashboard16!=='undefined'?Dashboard16.projects():`<section class="card"
               </div>
 
               <div style="border-top:1px solid var(--border-color);padding-top:12px;">
-                <h4 style="font-size:0.9rem;margin-bottom:8px;">🛡️ Diagnóstico & Templates</h4>
+                <h4 style="font-size:0.9rem;margin-bottom:8px;">🛡️ Diagnóstico e segurança</h4>
                 <div style="display:flex;gap:10px;flex-wrap:wrap;">
                   <button class="btn btn-secondary btn-sm" onclick="BackupManager.runIntegrityCheck()">🔍 Verificar Integridade</button>
-                  <button class="btn btn-secondary btn-sm" onclick="BiophysicsTemplate.load()">🧬 Carregar Template Biofísica UFRJ</button>
                   <button class="btn btn-danger btn-sm" onclick="BackupManager.confirmResetAll()">🗑️ Resetar Tudo</button>
                 </div>
                 <button class="btn btn-secondary" onclick="DetachedPDFs.panel()">📁 PDFs desvinculados</button><button class="btn btn-secondary" onclick="OrbitaPWA.updateInfo()">Central de atualizações</button><div id="integrityReportBox" style="margin-top:10px;"></div>

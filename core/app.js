@@ -54,6 +54,7 @@
       async init() {
         ThemeManager.init();
         UI.initNavigation();
+        if(typeof Interface17!=='undefined')Interface17.init();
         UI.initMobileViewport();
         UI.enhanceControls(document);
         document.addEventListener("keydown",e=>UI.modalKey(e));
@@ -67,12 +68,15 @@
           GlobalSearch.init();
           this.renderCurrentView();
         } catch (err) {
-          console.error('Erro no IndexedDB:', err);
+          console.error('Erro na inicialização:', err);
+          this.showLoadError('Não foi possível carregar os registros. Nenhuma limpeza automática será executada.',true);
         }
       },
 
       navigate(viewKey) {
         if(viewKey!=='flashcards'&&typeof AdaptiveReview!=='undefined')AdaptiveReview.pause(Flashcards.session);
+        const changed=State.currentView!==viewKey;
+        if(typeof Interface17!=='undefined'&&Interface17.query)Interface17.clear();
         State.currentView = viewKey;
         const profileButton=document.getElementById('profileAccess');
         if(viewKey==='profile')profileButton?.setAttribute('aria-current','page');else profileButton?.removeAttribute('aria-current');
@@ -82,25 +86,36 @@
         document.getElementById('topbarTitle').textContent = this.VIEW_TITLES[viewKey] || 'órbita';
         UI.toggleSidebar(false);
         this.renderCurrentView();
+        if(changed&&!document.getElementById('genericModal')?.classList.contains('active')){
+          const main=document.getElementById('viewContainer');main?.focus({preventScroll:true});window.scrollTo?.(0,0);
+        }
       },
 
       changeActiveSemester(semId) {
         State.activeSemesterId = semId;
-        localStorage.setItem('orbita_v2_active_sem', semId);
+        try{localStorage.setItem('orbita_v2_active_sem', semId)}catch{}
         UI.syncHeaderAndBadges();
         this.renderCurrentView();
+      },
+
+      showLoadError(message,startup=false){
+        const container=document.getElementById('viewContainer');if(!container)return;
+        container.innerHTML='<section class="card" role="alert"><h2 class="card-title">'+Utils.escapeHTML(message)+'</h2><p>Você pode tentar novamente. Não apague o armazenamento do navegador.</p><div class="learning-actions"><button class="btn btn-primary" onclick="'+(startup?'location.reload()':'App.renderCurrentView()')+'">Tentar novamente</button>'+(!startup?'<button class="btn btn-secondary" onclick="App.navigate(\'settings\')">Abrir backup e configurações</button>':'')+'</div></section>';
       },
 
       renderCurrentView() {
         const container = document.getElementById('viewContainer');
         const renderer = Views[State.currentView] || Views.dashboard;
+        const snap=typeof Interface17!=='undefined'&&container.dataset.module===State.currentView?Interface17.focusSnapshot(container):null;
         container.dataset.module = State.currentView;
         container.classList.toggle("station-focus",State.currentView=== "station" && typeof StudyStation!=="undefined" && StudyStation.focus && !!StudyStation.draft);
-        container.innerHTML = renderer();
+        try{container.innerHTML = renderer();
         UI.enhanceControls(container);
         if(typeof Equations!=="undefined")Equations.renderText(container);
         if(typeof Alerts!=='undefined')Alerts.refresh();
-        if(typeof MasteryAnalytics!=='undefined')void MasteryAnalytics.auto();
+        if(typeof MasteryAnalytics!=='undefined')void Promise.resolve(MasteryAnalytics.auto()).catch(err=>console.warn('Histórico automático:',err));
+        if(typeof Interface17!=='undefined')Interface17.restoreFocus(container,snap);
+        }catch(err){console.error('Falha ao abrir módulo:',err);this.showLoadError('Não foi possível abrir esta área agora.');}
       }
     };
 

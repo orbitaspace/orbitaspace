@@ -1,0 +1,48 @@
+ÓRBITA SPACE — FASE 17 CONSOLIDADA — versão 17.0.1 | Refinamento + desempenho + proteção
+Base funcionalmente aprovada: 16.0. Incorpora as entregas 17.1, 17.2 e o guia por área. Atualize diretamente a partir da 16.0; não instale versões intermediárias.
+Marque somente depois de testar. Use dados fictícios para testes destrutivos.
+A — Instalação e preservação (8)
+[ ] 01 ZIP baixa, extrai; index.html e sw.js estão na raiz.
+[ ] 02 Atualização direta da 16.0 é preparada e ativada.
+[ ] 03 Dados, semestres, livros e configurações anteriores permanecem.
+[ ] 04 Template de Biofísica não está nas configurações nem nas boas-vindas.
+[ ] 05 Disciplinas/conteúdos de Biofísica já cadastrados permanecem.
+[ ] 06 PDFs abrem online e offline após preparo.
+[ ] 07 Plataforma abre offline; temas claro e Aurora Black funcionam.
+[ ] 08 Menu, perfil, centrais contextuais e demais módulos permanecem acessíveis.
+B — Interface e navegação (8)
+[ ] 09 Menu tem cinco grupos, recolhimento e preferência por dispositivo.
+[ ] 10 Busca do menu reconhece termos equivalentes, acentos e caixa.
+[ ] 11 Enter abre resultado único, Escape limpa pesquisa e grupo ativo fica visível.
+[ ] 12 Listas longas têm filtro e contador de marcação.
+[ ] 13 Seleções ocultas permanecem marcadas e são salvas corretamente.
+[ ] 14 Foco, rótulos, estados de seção, mensagens e aviso de alterações funcionam.
+[ ] 15 Formulários, abas, painéis, texto e alvos de toque seguem padrão visual.
+[ ] 16 Computador, iPhone e tablet exibem interface legível e rolável.
+C — Desempenho e offline (8)
+[ ] 17 Inicialização e troca de módulos não exibem tela em branco.
+[ ] 18 Pesquisa global funciona com digitação rápida e resultados corretos.
+[ ] 19 Semestres e filtros atualizam o contexto sem perder dados.
+[ ] 20 Painel Geral, relatórios e mapa mantêm cálculos reais e integrações.
+[ ] 21 Recarregamento de dados e exportação JSON funcionam com biblioteca de PDFs.
+[ ] 22 Preparação offline e reparo de recursos funcionam após reconectar.
+[ ] 23 Atualização permanece protegida se outra janela deste navegador estiver aberta.
+[ ] 24 Tentativa de atualização interrompida preserva a versão anterior.
+D — Backup e segurança (8)
+[ ] 25 Backup JSON e ZIP são gerados sem duplicações.
+[ ] 26 Novo ZIP contém integrity.json, database.json, PDFs e dados desvinculados.
+[ ] 27 ZIP novo restaura dados, arquivos locais e PDFs desvinculados.
+[ ] 28 ZIP legado sem manifesto e JSON antigo continuam aceitos.
+[ ] 29 Identificador inválido/duplicado e ZIP com manifesto divergente são bloqueados.
+[ ] 30 Mudança acadêmica concorrente durante restauração impede substituição.
+[ ] 31 Restauração JSON preserva PDFs locais e desvincula arquivos sem cadastro.
+[ ] 32 Reset local exige APAGAR e sincronização pausada (não testar com dados reais).
+E — Regressões e integração (8)
+[ ] 33 Sincronização bidirecional preserva dados, PDFs e conflitos.
+[ ] 34 Estação, cronômetro, planejamento, automação e metas funcionam.
+[ ] 35 Flashcards, revisão, agendamento e histórico funcionam.
+[ ] 36 Central de domínio e histórico permanecem acessíveis.
+[ ] 37 Exercícios, avaliações, caderno de erros e editor matemático funcionam.
+[ ] 38 Biblioteca, caderno, referências, projetos, laboratório e escrita funcionam.
+[ ] 39 Relatórios unificados e mapa automático permanecem funcionais.
+[ ] 40 Central de Ajuda: 30 guias, 6 áreas, pesquisa sem acentos, filtro, passo a passo, guia contextual, atalho Abrir área e consulta offline; teste no computador e celular.
