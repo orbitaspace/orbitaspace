@@ -1,0 +1,53 @@
+ÓRBITA SPACE — FASE 15.1 | CHECKLIST (40 critérios)
+Validação da instalação pelo usuário. Faça backup ZIP da 14.1 primeiro. Use registros de teste.
+A — Instalação e segurança (8)
+[ ] 01. Preparação e ativação da Fase 15.1 pela atualização interna.
+[ ] 02. Registros acadêmicos e preferências da 14.1 preservados.
+[ ] 03. PDF abre online e offline, com progresso preservado.
+[ ] 04. Aplicativo abre offline após preparar os recursos.
+[ ] 05. Sincronização bidirecional mantém dados antigos e novos.
+[ ] 06. Backup JSON inclui dados científicos e histórico; restauração verificada.
+[ ] 07. Backup ZIP inclui também os PDFs; restauração verificada.
+[ ] 08. Temas claro/escuro e interface adaptável no PC, iPhone e tablet.
+
+B — Projetos e experimentos (8)
+[ ] 09. Menu Pesquisa & Laboratório abre a nova central.
+[ ] 10. Projetos da versão anterior aparecem sem duplicar registros.
+[ ] 11. Criar projeto pelo botão e manter quadro Kanban existente.
+[ ] 12. Criar dossiê com questão, objetivos, hipóteses, metodologia e equipe.
+[ ] 13. Não permite segundo dossiê do mesmo projeto.
+[ ] 14. Criar experimento com variáveis, controles, materiais e observações.
+[ ] 15. Alterar situação entre planejado, em execução, concluído e interrompido.
+[ ] 16. Filtros por projeto, situação e pesquisa; progresso de experimentos.
+
+C — Protocolos e laboratório (8)
+[ ] 17. Cadastrar protocolo com finalidade, método, materiais e critérios.
+[ ] 18. Criar segunda versão mantendo primeira intacta.
+[ ] 19. Experimento mantém a versão exata originalmente escolhida.
+[ ] 20. Não permite revisão de versão superada nem edição desatualizada.
+[ ] 21. Caderno de laboratório: registrar data, natureza, observações e próximos passos.
+[ ] 22. Associar anotação a experimento ou ao projeto em geral.
+[ ] 23. Alterar anotação e consultar revisão anterior.
+[ ] 24. Arquivar e reativar registro, mantendo vínculos e histórico.
+
+D — Resultados e integração (10)
+[ ] 25. Resultado registra medidas, unidades, análise, interpretação e limitações.
+[ ] 26. Resultado exige experimento correspondente.
+[ ] 27. Criar tabela de dados vazia vinculada ao registro, sem duplicação.
+[ ] 28. Editar dados na ferramenta de tabelas e gerar gráfico com dados numéricos.
+[ ] 29. Associar múltiplas referências, citações, fichamentos, notas e ferramentas.
+[ ] 30. Navegar pelos vínculos de conteúdos e referências da biblioteca.
+[ ] 31. Copiar registro ao Caderno sem duplicar a mesma revisão.
+[ ] 32. Criar tarefa na Agenda, com vínculo ao projeto e prevenção de duplicatas.
+[ ] 33. Pesquisa global encontra registros de pesquisa.
+[ ] 34. Exportar TXT individual, CSV e JSON do conjunto de pesquisa.
+
+E — Proteção e regressão (6)
+[ ] 35. Projeto com registros/histórico não pode ser excluído.
+[ ] 36. Referência, disciplina ou conteúdo com vínculo protegido não pode ser excluído.
+[ ] 37. Vínculo indisponível após alteração externa é sinalizado sem apagar o registro.
+[ ] 38. Ferramentas acadêmicas, flashcards, exercícios e aprendizagem operam.
+[ ] 39. PDFs, biblioteca, agenda, produtividade e demais módulos mantidos.
+[ ] 40. Nenhuma IA generativa ou serviço pago; pendências e roadmap preservados.
+
+Resultado: ___/40. Observações:

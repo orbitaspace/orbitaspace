@@ -42,6 +42,8 @@
         this.libraryCitations=meta.filter(r=>typeof r.id==='string'&&r.id.startsWith('libcite_'));
         this.libraryFiches=meta.filter(r=>typeof r.id==='string'&&r.id.startsWith('libfic_'));
         this.libraryTemplates=meta.filter(r=>typeof r.id==='string'&&r.id.startsWith('libtpl_'));
+        this.researchRecords=meta.filter(r=>typeof r.id==='string'&&/^research_(dossier|experiment|protocol|journal|result)_/.test(r.id));
+        this.researchRevisions=meta.filter(r=>typeof r.id==='string'&&r.id.startsWith('research_revision_'));
         this.academicTools=meta.filter(r=>typeof r.id==='string'&&/^tool(result|data|template|form)_/.test(r.id));
         this.libraryReading=meta.filter(r=>typeof r.id==='string'&&r.id.startsWith('libread_'));
         this.masteryPrefs=meta.find(r=>r.id==='mastery_preferences')||null;

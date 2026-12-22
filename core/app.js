@@ -44,6 +44,7 @@
         attendance: 'Frequência & Faltas',
         projects: 'Projetos & Pesquisas',
         tools: 'Ferramentas acadêmicas',
+        research: 'Pesquisa & Laboratório',
         settings: 'Privacidade, G. Drive & Backup'
       },
 
