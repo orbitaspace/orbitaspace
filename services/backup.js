@@ -224,6 +224,7 @@
         if(document.getElementById('resetPhrase17')?.value!=='APAGAR')return UI.toast('Digite APAGAR para confirmar.','warning');
         if(this.restoring||this.exporting||this.resetting||typeof GoogleDrive!=='undefined'&&(GoogleDrive.auto||GoogleDrive.syncBusy||GoogleDrive.storageBusy||GoogleDrive.busy))return UI.toast('Pause a sincronização e aguarde as operações em andamento.','warning');
         this.resetting=true;try{
+        if(typeof LibraryResearch!=='undefined')LibraryResearch.cancel();
         await DB.replaceAll(Object.fromEntries(DB.STORES.map(n => [n, []])));
         await DB.runMigrations();
         State.activeSemesterId = 'ALL';
@@ -231,7 +232,8 @@
         UI.closeModal();
         await State.reloadAll();
         App.renderCurrentView();
-        UI.toast('Ambiente resetado.', 'info');
+        let indexCleared=true;if(typeof LocalPDFIndex!=='undefined'){indexCleared=await LocalPDFIndex.purge();LocalPDFIndex.languageData=null;LocalPDFIndex.languageName='eng';LocalPDFIndex.languageKey='eng-local-2019';}
+        UI.toast(indexCleared?'Ambiente resetado.':'Dados acadêmicos resetados. O índice de PDFs não pôde ser limpo; feche outras abas e tente limpar o índice na Biblioteca.',indexCleared?'info':'warning');
         }catch(e){UI.toast('Não foi possível concluir a limpeza: '+e.message,'danger')}finally{this.resetting=false}
       }
     };

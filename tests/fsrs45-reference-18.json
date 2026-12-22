@@ -1,0 +1,182 @@
+{
+  "source": "https://github.com/open-spaced-repetition/fsrs4anki/wiki/The-Algorithm/259410b810c39a3bd46f5a2f96e89a4110246813",
+  "scope": "Independent Python evaluation of FSRS 4.5 equations; daily interval rounding and 10-minute Again step are \u00d3rbita policy, not official scheduler equivalence.",
+  "vectors": [
+    {
+      "stability": 3.7145,
+      "difficulty": 5.1618,
+      "elapsed": 4,
+      "desired": 0.9,
+      "rating": 1,
+      "retrievability": 0.8934995006528037,
+      "nextDifficulty": 6.901155,
+      "nextStability": 1.4006056900279984,
+      "delay": 600000
+    },
+    {
+      "stability": 3.7145,
+      "difficulty": 5.1618,
+      "elapsed": 4,
+      "desired": 0.9,
+      "rating": 2,
+      "retrievability": 0.8934995006528037,
+      "nextDifficulty": 6.0314775,
+      "nextStability": 5.8595091133844015,
+      "delay": 518400000
+    },
+    {
+      "stability": 3.7145,
+      "difficulty": 5.1618,
+      "elapsed": 4,
+      "desired": 0.9,
+      "rating": 3,
+      "retrievability": 0.8934995006528037,
+      "nextDifficulty": 5.1618,
+      "nextStability": 14.808100506496405,
+      "delay": 1296000000
+    },
+    {
+      "stability": 3.7145,
+      "difficulty": 5.1618,
+      "elapsed": 4,
+      "desired": 0.9,
+      "rating": 4,
+      "retrievability": 0.8934995006528037,
+      "nextDifficulty": 4.2921225000000005,
+      "nextStability": 40.36602492158949,
+      "delay": 3456000000
+    },
+    {
+      "stability": 0.4872,
+      "difficulty": 7.6214,
+      "elapsed": 0.25,
+      "desired": 0.95,
+      "rating": 1,
+      "retrievability": 0.9447571227608189,
+      "nextDifficulty": 9.284507399999999,
+      "nextStability": 0.2650558782811308,
+      "delay": 600000
+    },
+    {
+      "stability": 0.4872,
+      "difficulty": 7.6214,
+      "elapsed": 0.25,
+      "desired": 0.95,
+      "rating": 2,
+      "retrievability": 0.9447571227608189,
+      "nextDifficulty": 8.4148299,
+      "nextStability": 0.584746264964408,
+      "delay": 86400000
+    },
+    {
+      "stability": 0.4872,
+      "difficulty": 7.6214,
+      "elapsed": 0.25,
+      "desired": 0.95,
+      "rating": 3,
+      "retrievability": 0.9447571227608189,
+      "nextDifficulty": 7.5451524,
+      "nextStability": 1.0609756164622153,
+      "delay": 86400000
+    },
+    {
+      "stability": 0.4872,
+      "difficulty": 7.6214,
+      "elapsed": 0.25,
+      "desired": 0.95,
+      "rating": 4,
+      "retrievability": 0.9447571227608189,
+      "nextDifficulty": 6.6754749,
+      "nextStability": 2.5524136543184124,
+      "delay": 86400000
+    },
+    {
+      "stability": 25,
+      "difficulty": 2,
+      "elapsed": 50,
+      "desired": 0.85,
+      "rating": 1,
+      "retrievability": 0.8250286473253902,
+      "nextDifficulty": 3.8373708,
+      "nextStability": 4.698976386968715,
+      "delay": 600000
+    },
+    {
+      "stability": 25,
+      "difficulty": 2,
+      "elapsed": 50,
+      "desired": 0.85,
+      "rating": 2,
+      "retrievability": 0.8250286473253902,
+      "nextDifficulty": 2.9676933,
+      "nextStability": 55.65062103325642,
+      "delay": 7862400000
+    },
+    {
+      "stability": 25,
+      "difficulty": 2,
+      "elapsed": 50,
+      "desired": 0.85,
+      "rating": 3,
+      "retrievability": 0.8250286473253902,
+      "nextDifficulty": 2.0980157999999998,
+      "nextStability": 174.5124945819199,
+      "delay": 24710400000
+    },
+    {
+      "stability": 25,
+      "difficulty": 2,
+      "elapsed": 50,
+      "desired": 0.85,
+      "rating": 4,
+      "retrievability": 0.8250286473253902,
+      "nextDifficulty": 1.2283383,
+      "nextStability": 496.92443388846937,
+      "delay": 70329600000
+    },
+    {
+      "stability": 3.7145,
+      "difficulty": 5.1618,
+      "elapsed": 0,
+      "desired": 0.97,
+      "rating": 1,
+      "retrievability": 1.0,
+      "nextDifficulty": 6.901155,
+      "nextStability": 1.1828047044017336,
+      "delay": 600000
+    },
+    {
+      "stability": 3.7145,
+      "difficulty": 5.1618,
+      "elapsed": 0,
+      "desired": 0.97,
+      "rating": 2,
+      "retrievability": 1.0,
+      "nextDifficulty": 6.0314775,
+      "nextStability": 3.7145,
+      "delay": 86400000
+    },
+    {
+      "stability": 3.7145,
+      "difficulty": 5.1618,
+      "elapsed": 0,
+      "desired": 0.97,
+      "rating": 3,
+      "retrievability": 1.0,
+      "nextDifficulty": 5.1618,
+      "nextStability": 3.7145,
+      "delay": 86400000
+    },
+    {
+      "stability": 3.7145,
+      "difficulty": 5.1618,
+      "elapsed": 0,
+      "desired": 0.97,
+      "rating": 4,
+      "retrievability": 1.0,
+      "nextDifficulty": 4.2921225000000005,
+      "nextStability": 3.7145,
+      "delay": 86400000
+    }
+  ]
+}

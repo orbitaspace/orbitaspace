@@ -27,7 +27,7 @@
           knowledgeEdges:/^knowledge_edge_/,knowledgeDismissals:/^knowledge_suggestion_/,knowledgePositions:/^knowledge_position_/,knowledgePaths:/^knowledge_path_/,
           libraryCollections:/^libcol_/,libraryAnnotations:/^libann_/,libraryCitations:/^libcite_/,libraryFiches:/^libfic_/,libraryTemplates:/^libtpl_/,libraryReading:/^libread_/,
           writingDocs:/^writing_(document|template)_/,writingVersions:/^writing_revision_/,
-          researchRecords:/^research_(dossier|experiment|protocol|journal|result)_/,researchRevisions:/^research_revision_/,
+          researchRecords:/^research_(dossier|experiment|protocol|journal|result)_/,researchRevisions:/^research_revision_/,researchSamples:/^research_sample_/,researchAnnexes:/^research_annex_/,
           academicTools:/^tool(result|data|template|form)_/,masteryHistory:/^mastery_snapshot_/,
           flashDecks:/^fcdeck_/,flashCards:/^fccard_/,flashReviews:/^fcreview_/,deletedContents:/^content_deleted_/,contentReviewHistory:/^contentreview_/,studySessions:/^study_/,planning:/^planning_/
         };

@@ -1,0 +1,50 @@
+ÓRBITA SPACE — FASE 18 | Consolidação técnica e acadêmica avançada — versão 18.0
+Base 17.0.1 aprovada. Atualização única. Execute em dados fictícios nos testes destrutivos.
+Cada caixa é uma validação do usuário — não representa aprovação prévia.
+A — Atualização, identidade e regressões (8)
+[ ] 01 Faça backup ZIP anterior; o pacote novo extrai com index.html e sw.js na raiz.
+[ ] 02 Atualização direta da 17.0.1 prepara, verifica e ativa a 18.0 sem limpar dados.
+[ ] 03 Dados, vínculos, PDFs e preferências anteriores permanecem.
+[ ] 04 Tema claro, Aurora Black, Painel Geral, menu e relatórios centralizados funcionam.
+[ ] 05 Grade, conteúdos, agenda, estação, revisões, exercícios e domínio funcionam.
+[ ] 06 Mapa, percursos, caderno, ferramentas acadêmicas e pesquisa global funcionam.
+[ ] 07 Interface é utilizável no PC, iPhone e tablet; foco, rótulos, teclado e toque.
+[ ] 08 Ajuda tem 30 guias e explica OCR, referências, DOCX, pesquisa e diagnóstico.
+B — Flashcards e desempenho (6)
+[ ] 09 Baralhos, cartões reversíveis e histórico anterior continuam disponíveis.
+[ ] 10 Avaliação, desfazer, recuperação, limites e preferências por baralho funcionam.
+[ ] 11 Conferência de agendamentos mostra válidos, legados, ausentes e avisos sem alterar vencimentos.
+[ ] 12 Retenção, filas e previsão permanecem coerentes após novas avaliações.
+[ ] 13 Sessões e produtividade não duplicam tempo.
+[ ] 14 Consultas em histórico e biblioteca extensos não travam o navegador nas condições usuais.
+C — Biblioteca, indexação e OCR (9)
+[ ] 15 Pesquisa em documento com texto encontra a página; abrir resultado leva à página correta.
+[ ] 16 Indexar PDFs selecionados registra cobertura sem criar resultados fictícios.
+[ ] 17 Repetir busca reutiliza páginas; reabrir navegador preserva índice no mesmo dispositivo.
+[ ] 18 Trocar PDF faz nova indexação por hash; resultado antigo não abre PDF diferente.
+[ ] 19 PDF digitalizado em inglês: ativar OCR e pesquisar termo da página.
+[ ] 20 Opcional: carregar modelo português por.traineddata; pesquisar página digitalizada em português.
+[ ] 21 Interromper OCR/pesquisa preserva registros acadêmicos e permite nova operação.
+[ ] 22 Limpar índice derivado não apaga PDF, progresso, anotações nem referências.
+[ ] 23 Após preparo offline, PDF.js, busca textual e OCR com modelo incluído funcionam sem rede.
+D — Referências e escrita científica (7)
+[ ] 24 Importar BibTeX literal e com @string/concatenação; conferir prévia, acentos e duplicatas.
+[ ] 25 Importar RIS com tipos/títulos alternativos e datas; exportar e reimportar sem duplicar.
+[ ] 26 Conferir ABNT/APA em livro, artigo e capítulo (revise normas específicas da instituição).
+[ ] 27 Escrever documento, salvar versão e reabrir; modelos e trabalhos anteriores preservados.
+[ ] 28 Exportar DOCX com frações, potências, índices, raízes e matriz; editar no Word/LibreOffice.
+[ ] 29 Equação fora do subconjunto fica identificada como fonte textual, sem desaparecer.
+[ ] 30 Diagramação A4 selecionável, margens e rodapé numerado no DOCX; PDF/HTML exportam.
+E — Pesquisa e segurança (10)
+[ ] 31 Criar amostra por projeto, vincular experimento, impedir código duplicado e alterar situação.
+[ ] 32 Anexar TXT/CSV/PNG/JPEG válido de até 256 KiB e baixar bytes corretos; rejeitar formato/tamanho inválido.
+[ ] 33 Arquivar/reativar amostras e anexos; projeto com dependências é protegido.
+[ ] 34 Exportar JSON científico e importar com prévia em base que possua os mesmos IDs/vínculos.
+[ ] 35 Reimportação idêntica não duplica; conflito/ausência de vínculo/arquivo inválido não sobrescreve.
+[ ] 36 Diagnóstico técnico local mostra metadados e armazenamento sem alterar registros.
+[ ] 37 Backup JSON/ZIP e restauração de dados fictícios preservam amostras, anexos e PDFs.
+[ ] 38 Sincronização bidirecional preserva dados, anexos pequenos, conflitos e política de PDF manual.
+[ ] 39 Interromper preparação/atualização, reparar cache e confirmar versão antiga preservada.
+[ ] 40 Validar PDFs online/offline e demais dispositivos antes de reativar sincronização; reset somente em ambiente fictício, após backup e pausa, inclusive índice derivado.
+
+Observações: a verificação do FSRS compara equações públicas, não certifica equivalência integral ao algoritmo oficial de agendamento. OCR local inclui modelo inglês; português requer arquivo do usuário. OCR é aproximado e atua em páginas sem texto; até 30 tentativas por busca, 20 PDFs/100 MB cada e 4.000 páginas analisadas. Índice derivado local: até 10 mil páginas, 32 mil caracteres por página e sem sincronização. DOCX converte um subconjunto do editor visual. Não declare aprovados testes não realizados.

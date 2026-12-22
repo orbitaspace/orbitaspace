@@ -1474,3 +1474,18 @@ input[aria-invalid=true],textarea[aria-invalid=true],select[aria-invalid=true]{b
 @media(max-width:640px){.guide17-filters { grid-template-columns:minmax(0,1fr); }.guide17-intro {padding:14px;}.guide17-topic summary{padding:14px 12px;}.guide17-body{padding:4px 12px 14px;}.guide17-body button{width:100%;}}
 
 .guide17-context { justify-self:start; white-space:normal; text-align:left; min-height:40px; }
+
+/* 18 — academic tools, accessibility and read-only diagnostics. */
+.phase18-panel{padding:16px;display:grid;gap:12px;min-width:0;overflow-wrap:anywhere}
+.phase18-panel h3,.phase18-panel h4,.phase18-panel p{margin:0}
+.phase18-panel label{min-width:0}
+.phase18-panel input[type=file]{max-width:100%;width:100%;overflow:hidden}
+.phase18-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.phase18-kpis>div{border:1px solid var(--border-color);border-radius:var(--radius-md);padding:12px;background:var(--bg-surface-2);display:grid;gap:6px}
+.phase18-kpis strong{font-size:1.35rem;color:var(--text-primary)}
+.phase18-kpis small{color:var(--text-secondary)}
+.phase18-panel :is(button,input,select,textarea,a):focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+.phase18-panel button{min-height:42px;white-space:normal}
+.phase18-panel .bib-headline{flex-wrap:wrap;gap:8px}
+@media(max-width:640px){.phase18-panel{padding:12px}.phase18-panel .al-actions{flex-wrap:wrap}.phase18-panel button{min-height:44px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
