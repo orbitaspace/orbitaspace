@@ -326,3 +326,65 @@ Corretor local: inglês (EUA), lista SCOWL/hunspell-en-us expandida e verificada
 Cache 190-v1; fallback 180-v1 e releases anteriores mantidos. PDF.js e worker 3.11.174, 88 hashes SHA-256 de recursos locais, incluindo listas e módulos novos. Antes de atualizar faça backup ZIP completo, pause sincronização e feche edições. Nunca limpe os dados como parte da atualização. Checklist manual CHECKLIST_19.txt (40 critérios). Os quatro testes de navegador anteriores e o novo teste da escrita foram tentados, mas o executável Chromium do ambiente está ausente; não há validação em navegador real, dispositivo, Drive real ou Word nesta fase. Valide os critérios manuais antes de uso com dados únicos. Consulte tests/RESULTADOS_19.txt para resultado técnico.
 
 Roadmap: Fase 20 — auditoria final e preparação para uso acadêmico contínuo, após validação da 19. Além de todas as pendências acumuladas anteriores, são pendências expressas: dicionário PT-BR integral embarcado (local), formatos complexos DOCX/PDF/HTML (gráficos sem cache, vetores/objetos, equações e layout completos), reconhecimento de tabelas/gráficos PDF individualmente e posicionamento exato, validação em dispositivos/navegador real, testes de sincronização e backup real das novas importações, OCR português embarcado, e os demais refinamentos técnicos históricos não encerrados. Não se declara conclusão integral de funcionalidades não demonstradas.
+
+=======================================================================
+FASE 20 — MELHORIAS DA ESCRITA CIENTÍFICA E IMPORTAÇÃO
+=======================================================================
+Base: Orbita19.zip. Versão 20.0, cache orbita-shell-200-v1, fallback 190-v1.
+Mantidos o histórico e as pendências anteriores; não é uma reconstrução nem
+uma redefinição dos dados do usuário. As informações desta seção substituem
+os limites e a descrição do corretor da Fase 19.
+
+Corretor: os arquivos completos de correção ortográfica VERO/Hunspell pt_BR
+(312.368 entradas declaradas) e SCOWL/Hunspell en_US (79.013 entradas
+declaradas) incluem regras de afixos e flexões, não apenas listas de erros.
+Motor hunspell-asm 4.0.2, WebAssembly em Worker local, sem IA generativa,
+serviços pagos ou envio do texto. A lista de termos pessoais e o suplemento
+TXT permanecem opcionais e locais. Os dicionários originais e as licenças têm
+origens documentadas em assets/vendor/spelling/hunspell/ORIGEM.txt.
+Escrita científica > abra um documento > Preferências > escolha Português
+brasileiro ou Inglês (EUA). A correção durante a escrita vem ativada: as
+palavras suspeitas são sublinhadas, clique nelas para sugestões. Se o navegador
+não suportar o sublinhado personalizado, use a lista/botão de ocorrências.
+Revisar ortografia permite analisar o documento inteiro, em lotes de 100
+ocorrências; nenhuma substituição é automática. O motor não é um corretor
+gramatical nem um dicionário de definições; termos técnicos, nomes próprios
+e diferenças de variante podem pedir ajustes pessoais.
+
+Novos limites: 1.200 blocos (antes 120), 300 páginas PDF (antes 50),
+50 MB por fonte externa (antes 15 MB), 30 milhões de caracteres na
+estrutura serializada do documento (antes 3,5 milhões), parágrafo até
+250 mil caracteres (antes 100 mil), DOCX expandido até 220 MB e 8.000
+entradas, JSON individual até 100 MB. Os limites são cumulativos: arquivos
+complexos podem exceder o tamanho/quantidade mesmo com menos páginas.
+Use a opção de importar somente texto PDF quando necessário. Nenhum
+resultado acima do limite é silenciosamente truncado ou salvo.
+Editor: 50 blocos por página de edição; isso não altera as páginas
+do arquivo de origem nem o documento exportado. Rascunhos grandes
+podem ser guardados no IndexedDB local; versões finais continuam
+no mecanismo acadêmico existente, com backup e sincronização.
+A prévia mantém a associação a modelos e permite conferir estrutura.
+
+PDF textual: as linhas físicas são recompostas em parágrafos por
+espaçamento, posição, tamanho, recuo e delimitadores. Expressões entre
+parênteses/colchetes/chaves e continuações compatíveis entre páginas
+são mantidas juntas quando inferíveis. Hífens explícitos são preservados
+e hífen discricionário pode ser removido na junção de linha. TXT/Markdown
+reúne linhas quebradas fisicamente e mantém separação e quebras
+intencionais. HTML e DOCX mantêm separação de parágrafos e estilos
+inline compatíveis, inclusive índices e subíndices. O documento de
+origem nunca é alterado. A reconstrução de PDF é heurística: colunas,
+digitalização, cabeçalhos/rodapés, diagramas, tabelas e layouts especiais
+ainda podem demandar correção manual; o OCR e as limitações visuais
+da Fase 19 mantêm-se. Consulte a prévia antes de criar a cópia.
+
+PDF.js 3.11.174 e seu worker foram incluídos no ZIP e no cache do app,
+sem depender de CDN para instalar/ler offline. Hashes SHA-256 recalculados.
+Preservados o tratamento de PDFs anteriores, integração acadêmica,
+backup e mecanismo protegido de sincronização. Checklist: CHECKLIST_20.txt.
+Os resultados realmente executados estão em tests/RESULTADOS_20.txt.
+Pendências: além de todas as acumuladas não encerradas, persistem
+a validação final em dispositivos físicos e Drive real e a fidelidade
+de formatos arbitrários, OCR completo de português e demais melhorias
+de escrita/relatórios anteriormente registradas. Não se declara encerramento
+de todas as pendências por esta entrega concentrada.

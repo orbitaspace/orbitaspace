@@ -1,0 +1,56 @@
+ÓRBITA SPACE — FASE 20 · CORREÇÃO ORTOGRÁFICA E IMPORTAÇÃO APRIMORADAS
+Validação manual (36 critérios). Marque somente após testar.
+Base aprovada: Orbita19.zip. Faça um backup ZIP completo, pause a sincronização
+e feche as edições antes de atualizar. Não apague os dados nem desinstale o app.
+Use documentos fictícios para esses testes. Os testes técnicos estão em
+tests/RESULTADOS_20.txt.
+
+A — Instalação, interface e preservação (6)
+[ ] 1. A preparação termina e instala 20.0 sem interrupção.
+[ ] 2. Disciplinas, livros, dados acadêmicos e documentos anteriores permanecem.
+[ ] 3. Temas claro e Aurora Black continuam funcionando.
+[ ] 4. Escrita científica abre em computador, tablet e celular.
+[ ] 5. A Central de Ajuda explica a correção e a importação.
+[ ] 6. PDFs abrem online e offline após o preparo completo.
+
+B — Revisão ortográfica local (10)
+[ ] 7. PT-BR: digite pesquiza, nescessário e biofisica; a revisão aponta erros.
+[ ] 8. PT-BR: pesquisa, necessário, biofísica e computacionalmente são aceitas.
+[ ] 9. EN-US: reserach, studing e neccessary são identificadas.
+[ ] 10. EN-US: research, studying e necessary são aceitas.
+[ ] 11. Ao digitar, palavras suspeitas aparecem sublinhadas (ou em lista, em navegador incompatível).
+[ ] 12. Clique na palavra ou no botão de ocorrência para ver sugestões.
+[ ] 13. Aplicar sugestão ou correção manual muda somente o termo selecionado.
+[ ] 14. Ignorar ou adicionar termo pessoal funciona; nunca corrige sozinho.
+[ ] 15. Preferências permitem alternar idioma, correção em tempo real e revisão nativa.
+[ ] 16. Sem internet, os dois dicionários e a revisão do documento funcionam.
+
+C — Importação e formatação (12)
+[ ] 17. Importar PDF textual com várias linhas mantém o parágrafo em um único bloco.
+[ ] 18. Expressão dentro de parênteses atravessando uma linha é preservada.
+[ ] 19. Parágrafos com espaçamento/recuo distinto continuam separados.
+[ ] 20. PDF textual grande importa mais de 50 páginas (até 300, sujeito aos demais limites).
+[ ] 21. PDF com 301 páginas é rejeitado com orientação, sem criar documento parcial.
+[ ] 22. TXT/Markdown conserva parágrafos, títulos, listas e quebras intencionais.
+[ ] 23. DOCX conserva parágrafos, negrito, itálico, sublinhado, índices/subíndices compatíveis.
+[ ] 24. HTML conserva parágrafos, estilos inline e alinhamento compatíveis, sem scripts.
+[ ] 25. Documento com mais de 120 blocos importa e abre; limite total de 1.200.
+[ ] 26. Excesso de limites informa o motivo e não cria trabalho parcial.
+[ ] 27. Importação mantém a prévia, o reconhecimento de seções e os modelos.
+[ ] 28. Tabelas, gráficos, imagens e fórmulas compatíveis continuam importáveis; avisos quando necessário.
+
+D — Documentos grandes e integração (8)
+[ ] 29. Navegação paginada no editor mostra 50 blocos por vez, sem mudar o arquivo.
+[ ] 30. Sumário, adicionar e mover blocos continuam funcionando em páginas distantes.
+[ ] 31. Alterações de documentos extensos são salvas e rascunhos recuperados localmente.
+[ ] 32. Exportação JSON e DOCX continuam preservando o conteúdo.
+[ ] 33. Backups JSON e ZIP preservam os documentos anteriores e novos.
+[ ] 34. Sincronização real computador/celular/tablet preserva dados e PDFs locais.
+[ ] 35. Arquivo original opcional continua disponível no dispositivo de importação.
+[ ] 36. Pesquisa, flashcards, exercícios, produtividade, domínio, calendário e demais módulos continuam funcionando.
+
+Observações: PDFs não codificam parágrafos como DOCX. Revise a prévia sobretudo
+para PDF em colunas, digitalizado ou com diagramação complexa. O dicionário
+é ortográfico: não avalia gramática/contexto; nomes técnicos podem precisar de
+inclusão pessoal. Inglês adotado: variante EUA. Os limites não garantem memória
+suficiente em todo dispositivo: prefira texto em PDFs extensos.

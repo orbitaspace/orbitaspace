@@ -1,5 +1,5 @@
 const vm=require('vm'),fs=require('fs'),assert=require('node:assert/strict'),JSZip=require('../assets/vendor/jszip.min.js'),{spawnSync}=require('node:child_process');
-const storage=new Map(),els=new Map(),document={addEventListener(){},hidden:false,hasFocus:()=>true,querySelector:()=>null,getElementById:id=>els.get(id)||null};
+const storage=new Map(),els=new Map(),document={baseURI:"https://orbitaspace.github.io/orbitaspace/",addEventListener(){},hidden:false,hasFocus:()=>true,querySelector:()=>null,getElementById:id=>els.get(id)||null};
 const ctx=vm.createContext({console,document,localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},navigator:{onLine:true},addEventListener(){},structuredClone,setTimeout,clearTimeout,setInterval(){return 1},clearInterval(){},crypto:require('node:crypto').webcrypto,performance,confirm:()=>true,URL,Blob,queueMicrotask,atob,btoa,TextDecoder,Uint8Array,ArrayBuffer,JSZip});
 ctx.window=ctx;
 // Real XML parsing via lxml, adapted to the DOM subset used by the import module.
@@ -17,7 +17,7 @@ except Exception:
 `;
 function adapt(o){o.children=o.children.map(adapt);o.getElementsByTagName=k=>o.children.flatMap(c=>[...(k==='*'||c.localName===k?[c]:[]),...c.getElementsByTagName(k)]);return o}
 ctx.DOMParser=class{parseFromString(s){const p=spawnSync('python',['-c',parser],{input:s,encoding:'utf8'});if(p.status!==0)throw Error(p.stderr);const o=adapt(JSON.parse(p.stdout));return adapt({localName:'#document',attributes:[],textContent:o.textContent,children:[o]})}};
-for(const [,p] of fs.readFileSync('index.html','utf8').matchAll(/<script src="((?:core|modules|services)\/[^"?]+)\?v=190"/g))vm.runInContext(fs.readFileSync(p,'utf8'),ctx,{filename:p});
+for(const [,p] of fs.readFileSync('index.html','utf8').matchAll(/<script src="((?:core|modules|services)\/[^"?]+)\?v=200"/g))vm.runInContext(fs.readFileSync(p,'utf8'),ctx,{filename:p});
 // HTML fixture adapter backed by lxml.html; native template behavior still requires browser validation.
 const htmlParser=`import json,sys
 from lxml import html

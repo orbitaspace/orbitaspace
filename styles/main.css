@@ -1502,3 +1502,15 @@ input[aria-invalid=true],textarea[aria-invalid=true],select[aria-invalid=true]{b
 .wi-section .al-actions{flex-wrap:wrap}
 .wi-section select,.wi-section input{max-width:100%}
 @media(max-width:600px){.wi-section{padding:10px}.wi-source{align-items:flex-start;flex-direction:column}.wi-section .btn{min-height:40px}}
+
+/* Fase 20 — non-destructive corrections. CSS Highlights never enter exported/saved text. */
+::highlight(orbita-spelling){text-decoration-line:underline;text-decoration-style:wavy;text-decoration-color:#ef4444;text-decoration-thickness:1.6px;}
+.ws-live-status{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px;color:var(--text-muted);font-size:.75rem;min-height:0}
+.ws-live-status:empty{display:none}
+.ws-issue-button,.ws-issue-word{font:inherit;color:var(--text-primary);border:1px solid var(--border-color);border-radius:7px;padding:4px 8px;background:var(--card-bg);cursor:pointer}
+.ws-issue-word{text-decoration-line:underline;text-decoration-style:wavy;text-decoration-color:#ef4444}
+.ws-issue-button:hover,.ws-issue-word:hover{border-color:#ef4444}
+.sw-pagebar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px;border:1px solid var(--border-color);border-radius:12px;margin:10px 0;color:var(--text-muted);font-size:.85rem}
+.sw-pagebar .al-actions{align-items:center;flex-wrap:wrap}
+.sw-pagebar label{display:flex;gap:6px;align-items:center}
+.sw-pagebar select{width:auto;min-width:80px}

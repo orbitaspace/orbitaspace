@@ -3,3 +3,6 @@
 *.css text eol=lf
 *.webmanifest text eol=lf
 *.png binary
+# Preserve the exact hashed bytes of original dictionaries/vendor assets.
+assets/vendor/spelling/** -text
+assets/vendor/pdfjs-3.11.174/** -text

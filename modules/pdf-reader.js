@@ -94,7 +94,7 @@
 
         if (typeof pdfjsLib !== 'undefined') {
           try {
-            pdfjsLib.GlobalWorkerOptions.workerSrc = (typeof OrbitaPWA !== 'undefined' && OrbitaPWA.offlineReady) ? new URL('assets/vendor/pdf.worker.offline.js',document.baseURI).href : 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+            pdfjsLib.GlobalWorkerOptions.workerSrc = (typeof OrbitaPWA !== 'undefined' && OrbitaPWA.offlineReady) ? new URL('assets/vendor/pdf.worker.offline.js',document.baseURI).href : new URL('assets/vendor/pdfjs-3.11.174/pdf.worker.min.js',document.baseURI).href;
             const arrayBuffer = await blobRecord.blob.arrayBuffer();
             if(generation!==this.generation)return;
             if(typeof ReaderStudio!=='undefined')await ReaderStudio.begin(book.id,arrayBuffer,generation);

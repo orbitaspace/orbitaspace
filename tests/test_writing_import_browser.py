@@ -1,7 +1,7 @@
 """Real-browser verification (requires Chromium binary and local HTTP server on 8765)."""
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
-    browser=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+    browser=p.chromium.launch(executable_path=__import__('os').environ.get('ORBITA_CHROMIUM','/usr/bin/chromium'),args=['--no-sandbox'])
     page=browser.new_page(viewport={'width':390,'height':844})
     page.route('https://**/*',lambda r:r.abort())
     page.goto('http://127.0.0.1:8765/index.html')

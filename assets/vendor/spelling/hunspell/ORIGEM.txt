@@ -1,0 +1,15 @@
+PT-BR: arquivos VERO do LibreOffice/dictionaries, cópias originais integrais (com regras de afixos).
+https://github.com/LibreOffice/dictionaries/tree/master/pt_BR
+Blob git pt_BR.aff: 4664ad6fc893e5683c1140eab8c1e1faeca802d3
+Blob git pt_BR.dic: 849c1dcaf873e72e364f7a64b6f1f2a679bbb097
+312.368 entradas declaradas. Licenças LGPLv3/MPL e créditos/avisos nos READMEs.
+EN-US: arquivos completos en_US.aff/.dic do pacote Hunspell instalado no ambiente de preparação (SCOWL).
+79.013 entradas declaradas; licença em ../LICENSE-en-US.txt.
+Motor: hunspell-asm 4.0.2, distribuição original (WebAssembly embutido).
+https://github.com/kwonoj/hunspell-asm
+https://registry.npmjs.org/hunspell-asm/-/hunspell-asm-4.0.2.tgz
+Integridade npm SHA512: u3ZuEYKGYnLZlIs+k5S+KdY+Q57mYD46fTwZJCiSXdES+fhxcLNF5mJ0nxjqrPAgE/8Kow6XLxRdRd/HDUPQZg==
+Hunspell fonte: https://github.com/hunspell/hunspell (licenciamento original incluído).
+Código de integração: engine-wrapper.js, spell-worker.js e modules/writing-spell20.js.
+Ambos os idiomas possuem dicionários completos de correção, não enciclopédias exaustivas.
+Nenhum arquivo precisa ser baixado de terceiros pela plataforma instalada: o Service Worker prepara os arquivos locais.
