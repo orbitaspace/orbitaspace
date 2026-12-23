@@ -15,5 +15,5 @@ h.goGuide('reviews');assert.equal(ctx.Planning.tab,'reviews');assert.deepEqual(c
 h.goGuide('automation');assert.deepEqual(calls.slice(-2),[['close'],['automation','plan']]);
 let n=calls.length;h.goGuide('javascript:bad');assert.equal(calls.length,n);assert(h.sections.length>0);
 ctx.State.currentView='contentLearning';h.open();assert.equal(h.selected,'contents');ctx.State.currentView='planner';ctx.Planning.tab='reviews';h.open();assert.equal(h.selected,'reviews');
-assert(html.includes('modules/help-guides.js?v=180'));assert(fs.readFileSync('sw.js','utf8').includes('modules/help-guides.js?v=180'));assert(fs.readFileSync('styles/main.css','utf8').includes('.guide17-filters'));
+assert(html.includes('modules/help-guides.js?v=190'));assert(fs.readFileSync('sw.js','utf8').includes('modules/help-guides.js?v=190'));assert(fs.readFileSync('styles/main.css','utf8').includes('.guide17-filters'));
 console.log('OK: 30 guias, cobertura de menu, filtros, acentos, rotas seguras, contexto, cache e estilos.');

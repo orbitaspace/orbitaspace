@@ -1489,3 +1489,16 @@ input[aria-invalid=true],textarea[aria-invalid=true],select[aria-invalid=true]{b
 .phase18-panel .bib-headline{flex-wrap:wrap;gap:8px}
 @media(max-width:640px){.phase18-panel{padding:12px}.phase18-panel .al-actions{flex-wrap:wrap}.phase18-panel button{min-height:44px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* 19 — writing import and preferences; existing Aurora theme tokens remain authoritative. */
+.wi-preview,.wi-section{min-width:0;overflow-wrap:anywhere}
+.wi-section{display:grid;gap:10px;padding:14px;border:1px solid var(--border-color, rgba(127,127,127,.28));border-radius:14px;margin:8px 0}
+.wi-section p,.wi-section small{margin:0}
+.wi-thumb{display:block;max-width:100%;max-height:180px;object-fit:contain;margin:8px 0;border-radius:8px}
+.wi-source{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.ws-size-compact .sw-rich{font-size:.9rem;line-height:1.45}
+.ws-size-large .sw-rich{font-size:1.2rem;line-height:1.75}
+.ws-size-large .sw-paper textarea{font-size:1.1rem}
+.wi-section .al-actions{flex-wrap:wrap}
+.wi-section select,.wi-section input{max-width:100%}
+@media(max-width:600px){.wi-section{padding:10px}.wi-source{align-items:flex-start;flex-direction:column}.wi-section .btn{min-height:40px}}

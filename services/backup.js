@@ -233,7 +233,8 @@
         await State.reloadAll();
         App.renderCurrentView();
         let indexCleared=true;if(typeof LocalPDFIndex!=='undefined'){indexCleared=await LocalPDFIndex.purge();LocalPDFIndex.languageData=null;LocalPDFIndex.languageName='eng';LocalPDFIndex.languageKey='eng-local-2019';}
-        UI.toast(indexCleared?'Ambiente resetado.':'Dados acadêmicos resetados. O índice de PDFs não pôde ser limpo; feche outras abas e tente limpar o índice na Biblioteca.',indexCleared?'info':'warning');
+        let sourceCleared=true;try{if(typeof WritingSource!=='undefined')await WritingSource.clear();if(typeof WritingSpelling!=='undefined')WritingSpelling.reset()}catch{sourceCleared=false}
+        UI.toast(indexCleared&&sourceCleared?'Ambiente resetado.':'Dados acadêmicos resetados. Algum armazenamento local derivado (índice PDF, originais de escrita ou dicionários) não pôde ser limpo. Feche outras abas e repita a limpeza.',indexCleared&&sourceCleared?'info':'warning');
         }catch(e){UI.toast('Não foi possível concluir a limpeza: '+e.message,'danger')}finally{this.resetting=false}
       }
     };

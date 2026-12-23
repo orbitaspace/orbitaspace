@@ -1,0 +1,64 @@
+ÓRBITA SPACE — FASE 19 · PERSONALIZAÇÃO E ESCRITA CIENTÍFICA
+Validação manual sugerida (40 critérios). Marque somente após testar.
+Base: Orbita18.zip (18.0). Faça backup ZIP antes de atualizar e pause a sincronização.
+Use arquivos externos de teste, não trabalhos únicos.
+
+A — Atualização e interface (7)
+[ ] 1. A atualização prepara todos os recursos e instala 19.0 sem interrupção.
+[ ] 2. Dados anteriores continuam disponíveis; nenhum registro do Drive foi sobrescrito.
+[ ] 3. Escrita científica apresenta Importar arquivo, Revisar ortografia e Preferências.
+[ ] 4. Temas claro e Aurora Black mantêm legibilidade e contraste.
+[ ] 5. Interface de prévia/edição funciona no computador, tablet e celular.
+[ ] 6. Tamanho de texto compacto, padrão e ampliado funciona.
+[ ] 7. Central de Ajuda explica como importar documento e usar a correção.
+
+B — Correção ortográfica (8)
+[ ] 8. A revisão local indica erros frequentes PT-BR (ex.: pesquiza, abimonável).
+[ ] 9. Inglês indica erros com sugestões (ex.: reserach → research).
+[ ] 10. Correção é aplicada somente ao selecionar opção ou confirmar texto manual.
+[ ] 11. Ignorar palavra remove a ocorrência da consulta atual.
+[ ] 12. Termo técnico adicionado ao dicionário pessoal fica aceito em revisões futuras.
+[ ] 13. É possível editar os termos pessoais e alternar idioma.
+[ ] 14. Lista TXT de palavras completas é instalável/removível por idioma.
+[ ] 15. Preferências persistem e revisão local funciona offline; opção nativa é independente.
+
+C — Importação e modelos (10)
+[ ] 16. DOCX identifica título, seções e texto formatado compatível.
+[ ] 17. PDF textual recupera o texto por página.
+[ ] 18. TXT identifica seções comuns; Markdown importa títulos e listas.
+[ ] 19. HTML importa texto e estrutura sem executar scripts nem baixar links externos.
+[ ] 20. Prévia permite editar título e selecionar modelo pronto ou personalizado.
+[ ] 21. Seções reconhecidas sugerem o destino correspondente (Resumo, Métodos etc.).
+[ ] 22. Seções sem correspondência permanecem identificadas; é possível ajustar destino.
+[ ] 23. Documento novo é independente; modelo e trabalhos existentes não mudam.
+[ ] 24. Arquivo repetido sinaliza possibilidade de nova cópia; cancelar não grava.
+[ ] 25. Arquivo inválido, acima do limite ou com estrutura insegura é rejeitado.
+
+D — Elementos e arquivo original (8)
+[ ] 26. DOCX/HTML/Markdown compatível: tabela vira tabela editável.
+[ ] 27. DOCX com gráfico barras, linha ou dispersão e dados em cache recupera gráfico editável.
+[ ] 28. PNG/JPEG/WebP compatível é recuperado como figura e legenda próxima é preservada.
+[ ] 29. Equação DOCX OMML compatível vira bloco editável (ex.: fração, potência, matriz).
+[ ] 30. PDF com imagem simples tenta importar a imagem; página complexa preserva imagem da página.
+[ ] 31. Avisos só aparecem para elementos não recuperados; conteúdo visual recuperado não recebe placeholder.
+[ ] 32. Guardar original é opcional; baixar cópia local funciona; original fora do app fica intacto.
+[ ] 33. Documento importado pode ser editado, versionado e exportado em formatos já oferecidos.
+
+E — Preservação e regressão (7)
+[ ] 34. PDF.js 3.11.174 abre PDF online e offline após preparo completo.
+[ ] 35. Pesquisa global localiza o novo documento e seus textos.
+[ ] 36. Backups JSON/ZIP preservam documentos importados e metadados acadêmicos.
+[ ] 37. Sincronização bidirecional real preserva os dados entre dispositivos.
+[ ] 38. Originais locais e dicionários não são enviados automaticamente (copie-os manualmente).
+[ ] 39. Flashcards, revisões, agenda, mapa, produtividade, biblioteca e demais módulos continuam.
+[ ] 40. Reabra sem internet e confira os recursos de escrita após ativar o cache atualizado.
+
+Limites conhecidos: 15 MB por original, 50 páginas por PDF, 120 blocos e 3,5 milhões de
+caracteres por documento. Layout exato, gráficos sem dados incorporados, elementos
+vetoriais não suportados, tabelas mescladas, fórmulas fora do subconjunto e fontes
+complexas precisam de conferência. Corretores PT-BR local e nativo não são equivalentes
+a um dicionário integral embarcado; a lista auxiliar pode receber palavras completas
+em TXT. OCR português requer modelo local previamente preparado na Biblioteca.
+A cópia de origem e os dicionários locais não participam de backup acadêmico/Drive.
+Os testes de navegador real estão pendentes nesta execução; não marque estes critérios
+como aprovados antes de validar em seus dispositivos.
