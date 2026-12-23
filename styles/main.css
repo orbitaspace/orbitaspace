@@ -1625,3 +1625,15 @@ body.profile-locked{overflow:auto;background:var(--bg-app)}
 .p233-row-identity .p233-avatar{width:45px;height:45px;border-radius:13px;font-size:1rem}
 @media(max-width:440px){.p233-profiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.p233-profile{min-height:170px;padding:12px 8px}.p233-avatar{width:66px;height:66px;border-radius:19px}.p233-main{padding:12px 0}.p233-gate-footer{font-size:.72rem}}
 @media(prefers-reduced-motion:reduce){.p233-profile{transition:none}.p233-profile:hover{transform:none}}
+
+/* 23.4 — portable spaces and recovery */
+.p234-profile-wrap{display:flex;flex-direction:column;gap:5px;min-width:0}
+.p234-profile-wrap .p233-profile{width:100%;flex:1}
+.p234-refresh{font-size:.75rem;color:var(--primary);padding:7px;border-radius:8px;text-align:center}
+.p234-refresh:hover{background:var(--primary-soft)}
+.p234-preview{max-width:540px}
+.p234-preview-stats{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.p234-preview-stats span{display:grid;gap:2px;padding:10px 5px;font-size:.76rem;color:var(--text-secondary);border:1px solid var(--border-color);border-radius:12px;background:var(--bg-surface-2);overflow-wrap:anywhere}
+.p234-preview-stats strong{font-size:1.25rem;color:var(--text-primary)}
+.p234-code{padding:16px;color:var(--text-primary);background:var(--bg-surface-2);border:1px solid var(--border-color);border-radius:12px;overflow-wrap:anywhere;user-select:all;font-family:var(--font-mono);text-align:center;font-weight:600}
+.p233-form select{font:inherit;width:100%;padding:12px;border:1px solid var(--border-color);border-radius:10px;background:var(--bg-surface-2);color:var(--text-primary)}

@@ -541,3 +541,34 @@ opcional; vínculo local validado; nenhuma mistura de contas). Assegure
 backups externos. Termos e política-base ajustados para descrever o PIN.
 Leia CHECKLIST_23_3.txt e tests/RESULTADOS_23_3.txt. Preserve o arquivo de
 verificação Google e confira alterações próprias antes de publicar.
+
+FASE 23.4 — PORTABILIDADE DE PERFIS E RECUPERAÇÃO DO PIN
+Esta seção substitui a limitação de PIN não recuperável da Fase 23.3.
+No navegador original: conecte o Drive do seu perfil, prepare o
+armazenamento e sincronize a cópia acadêmica. Em Meu Espaço >
+Portabilidade do PIN no Drive, escolha PIN compartilhado, PIN por
+dispositivo ou sem PIN; autorize a mesma conta e confirme.
+No navegador novo: na entrada, clique Conectar perfil existente,
+autorize a mesma conta Google, confira nome/foto, data e registros,
+informe o PIN compartilhado ou escolha um PIN local conforme a
+preferência e confirme. Não é necessário exportar/importar manualmente.
+Depois de entrar, conecte o Drive e prepare a sincronização nesse
+navegador. Somente dados já enviados são recuperados; PDFs são referências
+com recuperação individual na biblioteca. Rascunhos exclusivamente
+locais, PDFs não enviados e preferências fora da cópia não são transferidos.
+Atualizar acesso (na seleção) lê a preferência vigente após autorização
+Google. Alterações não são propagadas automaticamente ao dispositivo
+offline; o PIN local permanece válido até atualizar o acesso.
+Gere um código de recuperação em Meu Espaço > Código de recuperação.
+Guarde-o fora do navegador. Ele é local, de uso único, não vai ao Drive.
+Esqueci meu PIN permite redefinir pelo código no mesmo navegador ou
+pela conta Google vinculada. Recuperação offline define um PIN local;
+publique novamente para compartilhar. Nunca compartilhe o código.
+A autorização Google pode recuperar o acesso; o PIN não é criptografia,
+nem substitui conta de sistema/perfil de navegador. O verificador do
+PIN compartilhado é armazenado separadamente em arquivos privados
+de configuração no Drive, com histórico de versões. Nenhum PIN em
+texto claro ou token OAuth é incluído nos backups acadêmicos.
+Ver CHECKLIST_23_4.txt e tests/RESULTADOS_23_4.txt.
+Não apague o arquivo de verificação Google já publicado no seu
+repositório. Mantenha cópias de segurança antes de atualizar.

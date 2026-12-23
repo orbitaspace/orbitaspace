@@ -1,0 +1,40 @@
+ÓRBITA SPACE — FASE 23.4 — CHECKLIST PARA VALIDAÇÃO (30 critérios)
+Base: Orbita23_3.zip. Antes de começar, exporte backup ZIP dos perfis.
+Use primeiro um perfil de teste e uma segunda conta Google própria.
+Copie os arquivos sobre o repositório sem remover o HTML de verificação
+do Google. Teste após publicar e confirmar a atualização da plataforma.
+[ ] 01. Versão 23.4 prepara e instala sem interrupção.
+[ ] 02. Dados e PDFs locais anteriores permanecem.
+[ ] 03. Seleção de perfis mantém nomes/fotos e não entra automaticamente.
+[ ] 04. Botão Conectar perfil existente aparece na seleção.
+[ ] 05. Drive original conectado, preparado e com cópia acadêmica atual.
+[ ] 06. Meu Espaço oferece Portabilidade do PIN no Drive.
+[ ] 07. PIN compartilhado publicado na conta correta após confirmação.
+[ ] 08. Em outro navegador, autorizar a mesma conta abre prévia.
+[ ] 09. Prévia exibe nome/foto, versão e contagens reais.
+[ ] 10. Cancelar a prévia não cria perfil nem altera o Drive.
+[ ] 11. PIN compartilhado errado bloqueia a recuperação.
+[ ] 12. PIN compartilhado certo recupera o perfil sem importar JSON.
+[ ] 13. Outro espaço local e seu Drive permanecem independentes.
+[ ] 14. Segunda recuperação da mesma conta não cria duplicata.
+[ ] 15. Cópia de livros mantém cadastro; PDF remoto recupera manualmente.
+[ ] 16. Reconectar/preparar Drive no novo perfil permite sincronização.
+[ ] 17. Alterações acadêmicas sincronizam nos dois navegadores.
+[ ] 18. Modo PIN por dispositivo permite PIN diferente no novo navegador.
+[ ] 19. Modo sem PIN permite entrada sem digitar código.
+[ ] 20. Atualizar acesso lê nova política após autorizar conta correta.
+[ ] 21. Conta errada não redefine/atualiza o PIN do perfil vinculado.
+[ ] 22. Código de recuperação gerado e guardado fora do navegador.
+[ ] 23. Código errado não muda acesso nem dados.
+[ ] 24. Código certo redefine PIN offline no mesmo navegador.
+[ ] 25. Código usado não funciona novamente.
+[ ] 26. Recuperação Google pelo vínculo redefine PIN sem apagar dados.
+[ ] 27. Offline, PIN local permanece funcional; PDFs locais abrem.
+[ ] 28. Backups JSON e ZIP funcionam; não carregam PIN nem tokens.
+[ ] 29. Computador, celular e tablet: interface, tema e ajuda funcionam.
+[ ] 30. Flashcards, calendário, Web Push e demais módulos preservados.
+
+Testes automáticos executados e limitações em tests/RESULTADOS_23_4.txt.
+Os itens acima são para teste do usuário; não são considerados aprovados
+automaticamente. Pendências anteriores e roadmap mantidos nos arquivos
+históricos. Não é uma conta centralizada e não substitui criptografia.

@@ -46,6 +46,98 @@ const GoogleDrive = (() => {
     try { window.google.accounts.oauth2.revoke(old, response => UI.toast(response?.successful ? 'Acesso Google revogado.' : 'Sessão local encerrada. Revogue o acesso nas configurações da conta Google se necessário.', response?.successful?'success':'warning')); }
     catch { UI.toast('Sessão local encerrada. Revogação remota não confirmada.','warning'); }
   }
+  // Portability uses a separate, short-lived authorization. No token in a URL,
+  // storage, backup or academic record. Read-only until an explicit PIN policy publication.
+  function authorizePortable(){
+    if(location.origin!=='https://orbitaspace.github.io')return Promise.reject(Error('Abra a Órbita publicada para autorizar o Google Drive.'));
+    const oauth=window.google?.accounts?.oauth2;if(!oauth)return Promise.reject(Error('Google indisponível. Verifique a internet e recarregue.'));
+    return new Promise((resolve,reject)=>{
+      let finished=false,timer;const done=(err,value)=>{if(finished)return;finished=true;clearTimeout(timer);err?reject(err):resolve(value)};
+      timer=setTimeout(()=>done(Error('Autorização Google não concluída. Tente novamente.')),120000);
+      try{const client=oauth.initTokenClient({client_id:clientId,scope,include_granted_scopes:false,callback:async response=>{
+        if(finished)return;
+        try{if(response.error||!response.access_token||!oauth.hasGrantedAllScopes(response,scope))throw Error('Autorização Google não concedida.');
+          const sec=Number(response.expires_in);if(!Number.isFinite(sec)||sec<=20)throw Error('Autorização inválida.');
+          const end=Date.now()+Math.min(sec-20,3600)*1000,access=response.access_token;
+          const req=portableRequest(()=>Date.now()<end,access);
+          const user=await (await req('https://www.googleapis.com/drive/v3/about?fields=user(displayName,permissionId)')).json();
+          if(typeof user.user?.permissionId!=='string'||!user.user.permissionId||user.user.permissionId.length>200)throw Error('Não foi possível confirmar a conta Google.');
+          done(null,portableSession(user.user,req));
+        }catch(e){done(e)}
+      },error_callback:()=>done(Error('Janela Google fechada ou bloqueada.'))});client.requestAccessToken({prompt:'select_account'})}catch(e){done(e)}
+    })
+  }
+  const PORT_API='https://www.googleapis.com/drive/v3/',PORT_MAX=20*1024*1024;
+  const safeDriveId=value=>typeof value==='string'&&/^[A-Za-z0-9_-]{1,200}$/.test(value);
+  function portableRequest(active,access){
+    return async(url,options={})=>{
+      if(!active())throw Error('Autorização Google encerrada ou expirada.');
+      if(!url.startsWith(PORT_API)&&!url.startsWith('https://www.googleapis.com/upload/drive/v3/'))throw Error('Destino Google não permitido.');
+      const r=await fetch(url,{...options,headers:{Authorization:'Bearer '+access,...(options.headers||{})},cache:'no-store',signal:timeoutSignal(30000)});
+      if(!active())throw Error('Autorização Google encerrada ou expirada.');
+      if(!r.ok)throw Error('Google Drive: HTTP '+r.status);return r;
+    }
+  }
+  function portableSession(user,req){
+    const userInfo={permissionId:user.permissionId,displayName:String(user.displayName||'').slice(0,100)};
+    async function find(q,orderBy){
+      const params=new URLSearchParams({q,fields:'nextPageToken,files(id,name,mimeType,createdTime,shared,trashed,size,appProperties)',pageSize:'100',spaces:'drive'});
+      if(orderBy)params.set('orderBy',orderBy);const all=[],seen=new Set();
+      do{const r=await(await req(PORT_API+'files?'+params)).json();const files=r.files??[];if(!Array.isArray(files))throw Error('Lista Google inválida.');all.push(...files);if(all.length>10000)throw Error('Histórico muito grande. Confira o Drive.');if(!r.nextPageToken)break;if(seen.has(r.nextPageToken))throw Error('Paginação inválida.');seen.add(r.nextPageToken);params.set('pageToken',r.nextPageToken)}while(true);
+      return all;
+    }
+    async function folder(kind,parent){
+      if(parent!=='root'&&!safeDriveId(parent))throw Error('Pasta inválida.');
+      const r=await find("trashed = false and mimeType = 'application/vnd.google-apps.folder' and '"+parent+"' in parents and appProperties has { key='orbitaStorage' and value='"+kind+"' }");
+      if(r.length!==1||!safeDriveId(r[0].id)||r[0].shared!==false||r[0].trashed)throw Error('Pasta privada da Órbita ausente, duplicada ou compartilhada. Prepare seu Drive no navegador original.');
+      return r[0];
+    }
+    async function roots(){const root=await folder('root-v1','root'),data=await folder('data-v1',root.id);return {root,data}}
+    async function heads(parent,kind){
+      if(!safeDriveId(parent))throw Error('Pasta inválida.');
+      const isAccess=kind==='access',prop=isAccess?'orbitaAccess':'orbitaSnapshot',value=isAccess?'portable-v1':'academic-v1',parentKey=isAccess?'orbitaAccessParent':'orbitaParent';
+      const rows=await find("trashed = false and '"+parent+"' in parents and appProperties has { key='"+prop+"' and value='"+value+"' }",'createdTime desc');
+      const ids=new Set(),parents=new Set();
+      for(const r of rows){if(!safeDriveId(r.id)||ids.has(r.id)||r.shared!==false||r.trashed)throw Error('Versão inválida ou compartilhada no Drive. Nenhuma versão será aplicada.');ids.add(r.id);const p=r.appProperties?.[parentKey];if(p){if(parents.has(p))throw Error('Conflito de versões concorrentes no Drive. Nenhuma versão foi escolhida.');parents.add(p)}}
+      if(isAccess&&rows.length){
+        for(const r of rows){const p=r.appProperties?.[parentKey];if(p!=='initial'&&!ids.has(p))throw Error('Histórico de acesso incompleto. Nenhuma configuração foi aplicada.')}
+        const leaf=rows.filter(r=>!parents.has(r.id));if(leaf.length!==1||!parents.has('initial'))throw Error('Histórico de acesso inconsistente.');
+        const links=new Map(rows.map(r=>[r.id,r.appProperties[parentKey]])),visited=new Set();let p=leaf[0].id;
+        while(p!=='initial'&&!visited.has(p)){visited.add(p);p=links.get(p)}
+        if(p!=='initial'||visited.size!==rows.length)throw Error('Histórico de acesso inconsistente.');
+        return [leaf[0],...rows.filter(r=>r.id!==leaf[0].id)];
+      }
+      return rows;
+    }
+    async function download(file,limit){
+      if(!file||!safeDriveId(file.id)||file.shared!==false||file.mimeType!=='application/json'||!(Number(file.size)>0&&Number(file.size)<=limit))throw Error('Arquivo remoto ausente, inválido, compartilhado ou muito grande.');
+      const r=await req(PORT_API+'files/'+encodeURIComponent(file.id)+'?alt=media');const b=await r.blob();if(b.size!==Number(file.size)||b.size>limit)throw Error('Tamanho da cópia remota não conferiu.');return JSON.parse(await b.text());
+    }
+    function checkPolicy(p,folders){
+      if(!p||p.format!=='orbita-portable-access-1'||p.root!==folders.root.id||p.account!==userInfo.permissionId||!['shared','local','none'].includes(p.mode))throw Error('Preferência de acesso inválida.');
+      if(p.mode==='shared'){const c=p.verifier;if(!c||c.v!==1||c.iterations!==210000||!/^[a-f0-9]{32}$/.test(c.salt)||!/^[a-f0-9]{64}$/.test(c.hash))throw Error('Verificador do PIN inválido.')}
+      else if(p.verifier!==null)throw Error('Política local indevidamente contém verificador.');
+      return {format:p.format,root:p.root,account:p.account,mode:p.mode,verifier:p.verifier,updatedAt:p.updatedAt};
+    }
+    async function read(includeAcademic=true){
+      const f=await roots(), access=(await heads(f.data.id,'access'))[0]||null;
+      const policy=access?checkPolicy(await download(access,16384),f):null;
+      let snapshot=null,data=null;
+      if(includeAcademic){snapshot=(await heads(f.data.id,'academic'))[0]||null;if(!snapshot)throw Error('Nenhuma cópia acadêmica encontrada. Envie uma cópia no navegador original primeiro.');data=await download(snapshot,PORT_MAX);BackupManager.validate(data)}
+      return {user:userInfo,root:f.root.id,dataFolder:f.data.id,accessId:access?.id||null,policy,snapshotId:snapshot?.id||null,snapshotName:snapshot?.name||'',snapshotDate:snapshot?.createdTime||'',data};
+    }
+    async function publish(mode,verifier,expected){
+      const f=await roots(),latest=(await heads(f.data.id,'access'))[0]||null;
+      if((latest?.id||null)!==expected)throw Error('A configuração de acesso mudou no Drive. Leia novamente antes de publicar.');
+      const value=checkPolicy({format:'orbita-portable-access-1',root:f.root.id,account:userInfo.permissionId,mode,verifier:mode==='shared'?verifier:null,updatedAt:new Date().toISOString()},f);
+      const boundary='orbita_'+crypto.randomUUID(),meta={name:'orbita-acesso-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json',mimeType:'application/json',parents:[f.data.id],appProperties:{orbitaAccess:'portable-v1',orbitaAccessParent:latest?.id||'initial'}};
+      const body=new Blob(['--'+boundary+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n',JSON.stringify(meta),'\r\n--'+boundary+'\r\nContent-Type: application/json\r\n\r\n',JSON.stringify(value),'\r\n--'+boundary+'--\r\n']);
+      const file=await(await req('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,shared',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+boundary},body})).json();
+      if(!safeDriveId(file.id)||file.shared!==false)throw Error('Publicação privada não confirmada. Confira o Drive antes de tentar novamente.');
+      const after=await read(false);if(after.accessId!==file.id)throw Error('Nova configuração concorrente. Confira o Drive antes de continuar.');return after;
+    }
+    return {user:userInfo,read,publish};
+  }
   // Only app-created folders, identified by an app-specific marker. No sharing permissions are added.
   async function prepareStorage() {
     if (!connected() || storageBusy || syncBusy) return;
@@ -316,5 +408,5 @@ const GoogleDrive = (() => {
   window.addEventListener('pageshow',retryVisible);
   window.addEventListener('focus',retryVisible);
   document.addEventListener('visibilitychange',retryVisible);
-  return {applyAcademicRemote, normalized, diagnostics, connected, connect, disconnect, prepareStorage, sync, pdf, reconcile, toggleAuto, get auto(){return auto;}, get syncStatus(){return syncStatus;}, get syncBusy(){return syncBusy;}, get storage(){return storage;}, get storageBusy(){return storageBusy;}, get busy(){return busy;}};
+  return {authorizePortable,applyAcademicRemote, normalized, diagnostics, connected, connect, disconnect, prepareStorage, sync, pdf, reconcile, toggleAuto, get auto(){return auto;}, get syncStatus(){return syncStatus;}, get syncBusy(){return syncBusy;}, get storage(){return storage;}, get storageBusy(){return storageBusy;}, get busy(){return busy;}};
 })();
