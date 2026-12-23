@@ -1,0 +1,30 @@
+ÓRBITA SPACE — FASE 23.1: PRIMEIROS PASSOS E CENTRAL DE AJUDA
+Base: Fase 23 aprovada. Refinamento de interface, sem migração de dados.
+A validação em aparelho real deve ser feita pelo usuário.
+
+[ ] 1. A versão 23.1 é preparada e instalada sem interrupção.
+[ ] 2. Dados e PDFs anteriores continuam disponíveis; nenhum espaço é apagado.
+[ ] 3. Novo espaço realmente vazio abre a mensagem de boas-vindas com o guia.
+[ ] 4. "Conhecer as funções" inicia as instruções, com progresso visível.
+[ ] 5. As oito etapas explicam funções e exemplos de uso.
+[ ] 6. Voltar/Próxima etapa, atalhos, Pular tour e Começar a usar funcionam.
+[ ] 7. "Ver guia" abre a orientação específica na Central de Ajuda.
+[ ] 8. Há acesso à Central de Ajuda no menu lateral e no cabeçalho (?).
+[ ] 9. "Rever ou continuar o tour inicial" recupera a etapa anterior;
+       após concluir o guia, abre novamente na primeira etapa.
+[ ] 10. Meu Espaço > Primeiros passos permite consultar o tour.
+[ ] 11. Temas claro e escuro; computador, celular e tablet.
+[ ] 12. Após preparação online, o tour e a ajuda abrem também offline.
+[ ] 13. Sincronização, backups e notificações anteriores seguem disponíveis.
+[ ] 14. Arquivo de verificação Google já publicado continua acessível.
+
+Testes automatizados: ver tests/RESULTADOS_23_1.txt.
+Não considerar testes em aparelho real como automaticamente aprovados.
+Todas as pendências e documentos das fases anteriores estão preservados.
+
+PUBLICAÇÃO: faça backup e copie os arquivos sobre o repositório existente.
+NÃO apague o repositório nem remova o HTML de verificação do Google
+que você adicionou após a Fase 23. O ZIP não contém esse arquivo pessoal.
+Se você editou termos/privacidade ou outros arquivos depois da Fase 23,
+solicite nova integração e recálculo dos hashes antes de substituir;
+não sobrescreva suas edições sem conferência.

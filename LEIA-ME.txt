@@ -506,3 +506,13 @@ configuração é opcional, não foi publicada automaticamente.
 Leia CONFIGURAR_PUBLICACAO_23.txt e CHECKLIST_23.txt; confirme o contato
 do responsável, revisão de privacidade e configuração OAuth antes de lançar.
 Todas as pendências históricas permanecem. Não há serviço pago ou IA.
+
+FASE 23.1 — PRIMEIROS PASSOS E CENTRAL DE AJUDA
+Tour opcional em oito etapas, com instruções, exemplos e guias reais.
+Para revisar depois: Central de Ajuda > Rever ou continuar o tour inicial,
+ou Meu Espaço > Primeiros passos. O progresso do tour é local e por espaço.
+Usuários existentes não são interrompidos por uma nova janela automática.
+Ao publicar, copie os arquivos sobre o repositório atual; preserve o HTML
+de verificação Google já publicado. Se houver outras alterações próprias
+desde a Fase 23, solicite integração e novos hashes antes da substituição.
+Leia CHECKLIST_23_1.txt e tests/RESULTADOS_23_1.txt.
