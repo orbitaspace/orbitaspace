@@ -1,4 +1,5 @@
 from playwright.sync_api import sync_playwright
+from profile_gate_helper import enter_test_profile
 from pathlib import Path
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from threading import Thread
@@ -12,6 +13,7 @@ try:
   page=browser.new_page(viewport={'width':1280,'height':800},service_workers='block')
   page.route('https://**/*',lambda r:r.abort())
   page.goto(f'http://127.0.0.1:{server.server_port}/index.html')
+  enter_test_profile(page)
   page.wait_for_function('DB.db && State.config && Interface17.groups.length===5')
   q=page.locator('#navModuleSearch')
   q.fill('cronometro')

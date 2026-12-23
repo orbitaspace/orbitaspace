@@ -30,7 +30,7 @@ const GoogleDrive = (() => {
             const result = await fetch('https://www.googleapis.com/drive/v3/about?fields=user(displayName,permissionId)', {headers:{Authorization:'Bearer '+response.access_token},cache:'no-store',signal:timeoutSignal(15000)});
             if (attempt !== generation) return;
             if (!result.ok) return finish('Google Drive não confirmou o acesso (HTTP '+result.status+').');
-            if(globalThis.Profile23){const identity=await result.json();try{await Profile23.bindDrive(identity?.user?.permissionId)}catch(err){return finish(err.message)}if(attempt!==generation)return;}
+            if(globalThis.Profile23){const identity=await result.json();try{await Profile23.bindDrive(identity?.user?.permissionId,identity?.user?.displayName)}catch(err){return finish(err.message)}if(attempt!==generation)return;}
             token = response.access_token; expires = Date.now()+Math.max(0,seconds-20)*1000;
             timer = setTimeout(() => {clear(); render(); UI.toast('Autorização Google expirada. Reconecte quando necessário.','info');}, Math.max(0,expires-Date.now()));
             finish('Acesso ao Google Drive confirmado. Nenhum arquivo enviado.','success');

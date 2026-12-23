@@ -7,33 +7,151 @@
  const native=window.localStorage, session=window.sessionStorage;
  const valid=id=>id===LEGACY||typeof id==='string'&&ID.test(id);
  const initial=[{id:LEGACY,name:'Meu espaço original',createdAt:0,drive:'',status:'active'}];
- function list(){const unique=new Map(initial.map(x=>[x.id,{...x}]));for(let i=0;i<native.length;i++){const k=native.key(i);if(!k?.startsWith(REG+':'))continue;let x;try{x=JSON.parse(native.getItem(k))}catch{}if(x&&valid(x.id)&&k===REG+':'+x.id&&typeof x.name==='string'&&x.name.trim())unique.set(x.id,{id:x.id,name:x.name.trim().slice(0,60),createdAt:Number(x.createdAt)||0,drive:typeof x.drive==='string'?x.drive.slice(0,200):'',status:x.id===LEGACY?'active':(['archived','deleting'].includes(x.status)?x.status:'active')})}return [...unique.values()].sort((a,b)=>a.createdAt-b.createdAt)}
+ function list(){const unique=new Map(initial.map(x=>[x.id,{...x}]));for(let i=0;i<native.length;i++){const k=native.key(i);if(!k?.startsWith(REG+':'))continue;let x;try{x=JSON.parse(native.getItem(k))}catch{}if(x&&valid(x.id)&&k===REG+':'+x.id&&typeof x.name==='string'&&x.name.trim())unique.set(x.id,{id:x.id,name:x.name.trim().slice(0,60),createdAt:Number(x.createdAt)||0,drive:typeof x.drive==='string'?x.drive.slice(0,200):'',driveName:typeof x.driveName==='string'?x.driveName.slice(0,100):'',status:x.id===LEGACY?'active':(['archived','deleting'].includes(x.status)?x.status:'active')})}return [...unique.values()].sort((a,b)=>a.createdAt-b.createdAt)}
  const put=x=>native.setItem(REG+':'+x.id,JSON.stringify(x));
+ // Local entry gate: the PIN is a convenience barrier, not encryption or authentication.
+ const gateEnabled=!!document.getElementById('profileGate233'),PIN='orbita233_pin:',CARD='orbita233_card:',ATTEMPT='orbita233_attempt:',TICKET='orbita233_entry_ticket',ITERATIONS=210000;
+ const pinRaw=p=>native.getItem(PIN+p),hasPin=p=>pinRaw(p)!==null;
+ const validPin=v=>typeof v==='string'&&/^\d{4}$/.test(v);
+ const safePhoto=v=>typeof v==='string'&&v.length<=180000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(v)?v:'';
+ const hex=bytes=>Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
+ const randomHex=n=>hex(crypto.getRandomValues(new Uint8Array(n)));
+ function credential(p){let r;try{r=JSON.parse(pinRaw(p))}catch{}if(!r||r.v!==1||r.iterations!==ITERATIONS||!(/^[a-f0-9]{32}$/.test(r.salt))||!(/^[a-f0-9]{64}$/.test(r.hash)))throw Error('O PIN deste perfil está indisponível. Não foi possível liberar o acesso.');return r}
+ async function derive(pin,salt){
+  if(!validPin(pin)||!crypto?.subtle)throw Error('PIN inválido ou recurso criptográfico indisponível. Use a plataforma em HTTPS.');
+  const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveBits']);
+  return hex(new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',iterations:ITERATIONS,salt:Uint8Array.from(salt.match(/../g),b=>parseInt(b,16))},key,256)));
+ }
+ async function newCredential(pin){const salt=randomHex(16);return JSON.stringify({v:1,iterations:ITERATIONS,salt,hash:await derive(pin,salt)})}
+ const equalHex=(a,b)=>{let n=a.length^b.length;for(let i=0;i<a.length;i++)n|=a.charCodeAt(i)^b.charCodeAt(i);return n===0};
+ async function verifyPin(p,pin){
+  if(!hasPin(p))return true;
+  const check=async()=>{
+   const raw=pinRaw(p);if(raw===null)return true;
+   let a={count:0,until:0};try{const old=JSON.parse(native.getItem(ATTEMPT+p)||'{}');a={count:Math.max(0,Math.min(99,Number(old.count)||0)),until:Math.max(0,Number(old.until)||0)}}catch{}
+   if(Date.now()<a.until)throw Error('Muitas tentativas. Aguarde '+Math.ceil((a.until-Date.now())/1000)+' segundos.');
+   if(!validPin(pin))throw Error('Informe o PIN de quatro dígitos.');
+   const c=credential(p),h=await derive(pin,c.salt);
+   if(raw!==pinRaw(p))throw Error('O PIN mudou. Tente novamente.');
+   if(equalHex(h,c.hash)){native.removeItem(ATTEMPT+p);return true}
+   a.count++;a.until=a.count%5===0?Date.now()+Math.min(900000,30000*2**Math.min(5,Math.floor(a.count/5)-1)):0;
+   native.setItem(ATTEMPT+p,JSON.stringify(a));throw Error(a.until?'PIN incorreto. Aguarde '+Math.ceil((a.until-Date.now())/1000)+' segundos.':'PIN incorreto. Tente novamente.');
+  };
+  return navigator.locks?.request?navigator.locks.request('orbita233-pin:'+p,{mode:'exclusive'},check):check();
+ }
  const url=new URL(location.href), explicit=url.searchParams.get('orbitaProfile'), known=id=>list().some(x=>x.id===id&&x.status==='active');
- let chosen=explicit===null?native.getItem(LAST)||LEGACY:explicit;
- // Unrecognized profile routes never create or select somebody else's workspace.
+ // Single-use launch ticket; a copied profile URL or reload cannot skip selection.
+ let ticket=null;try{if(gateEnabled){ticket=JSON.parse(session.getItem(TICKET)||'null');session.removeItem(TICKET)}}catch{}
+ const entryAllowed=!gateEnabled||!!(ticket&&known(explicit)&&ticket.p===explicit&&ticket.nonce===url.searchParams.get('orbitaEntry')&&/^[a-f0-9]{32}$/.test(ticket.nonce)&&ticket.until>=Date.now()&&ticket.until<=Date.now()+30000&&ticket.seal===pinRaw(explicit));
+ url.searchParams.delete('orbitaEntry');
+ let chosen=gateEnabled&&!entryAllowed?LEGACY:explicit===null?native.getItem(LAST)||LEGACY:explicit;
  const invalidRoute=explicit!==null&&!known(explicit);
  if(!known(chosen))chosen=LEGACY;
- const id=chosen, prefix=id===LEGACY?'':PREFIX+id+':';
- if(!invalidRoute){url.searchParams.set('orbitaProfile',id);history.replaceState(history.state,'',url.href);native.setItem(LAST,id)}
- function scope(storage){const visible=k=>typeof k==='string'&&(prefix?k.startsWith(prefix):!k.startsWith(PREFIX)&&!k.startsWith(REG+':')&&![REG,LAST,OWNER_HINT].includes(k));const keys=()=>Array.from({length:storage.length},(_,i)=>storage.key(i)).filter(visible);const keyOf=k=>prefix+String(k);return {getItem:k=>storage.getItem(keyOf(k)),setItem:(k,v)=>storage.setItem(keyOf(k),v),removeItem:k=>storage.removeItem(keyOf(k)),key:i=>{const k=keys()[i];return k===undefined?null:k.slice(prefix.length)},get length(){return keys().length}}}
+ const id=chosen,prefix=id===LEGACY?'':PREFIX+id+':';
+ if(gateEnabled&&entryAllowed){window.addEventListener('pagehide',e=>{if(e.persisted)document.body.classList.add('profile-locked')});window.addEventListener('pageshow',e=>{if(e.persisted){document.body.classList.add('profile-locked');location.reload()}})}
+ if(entryAllowed&&!invalidRoute){url.searchParams.set('orbitaProfile',id);history.replaceState(history.state,'',url.href);native.setItem(LAST,id)}
+ else if(gateEnabled)history.replaceState(history.state,'',url.href);
+ function scope(storage){const visible=k=>entryAllowed&&typeof k==='string'&&(prefix?k.startsWith(prefix):!k.startsWith(PREFIX)&&!k.startsWith(REG+':')&&!k.startsWith(PIN)&&!k.startsWith(CARD)&&!k.startsWith(ATTEMPT)&&![REG,LAST,OWNER_HINT,TICKET].includes(k));const keys=()=>Array.from({length:storage.length},(_,i)=>storage.key(i)).filter(visible);const keyOf=k=>prefix+String(k);return {getItem:k=>entryAllowed?storage.getItem(keyOf(k)):null,setItem:(k,v)=>{if(entryAllowed)storage.setItem(keyOf(k),v)},removeItem:k=>{if(entryAllowed)storage.removeItem(keyOf(k))},key:i=>{const k=keys()[i];return k===undefined?null:k.slice(prefix.length)},get length(){return keys().length}}}
  function clearPreferences(){for(const st of [local,scopedSession]){const keys=Array.from({length:st.length},(_,i)=>st.key(i)).filter(k=>id!==LEGACY||/^orbita[_-]/.test(k||''));for(const k of keys)if(k!==null)st.removeItem(k)}}
  function dbName(name,p=id){if(!valid(p))throw Error('Perfil inválido');return p===LEGACY?name:name+'__profile_'+p}
  function route(p){if(!known(p))throw Error('Perfil desconhecido.');const u=new URL(location.href);u.searchParams.delete('calendarDay');u.searchParams.set('orbitaProfile',p);u.hash='';return u.href}
- function canSwitch(){return !managementBusy && !(globalThis.BackupManager?.restoring||globalThis.BackupManager?.exporting||globalThis.BackupManager?.resetting||(typeof BackupManager!=='undefined'&&(BackupManager.restoring||BackupManager.exporting||BackupManager.resetting))||(typeof GoogleDrive!=='undefined'&&(GoogleDrive.busy||GoogleDrive.syncBusy||GoogleDrive.storageBusy))||(typeof WebPush22!=='undefined'&&WebPush22.busy)||(typeof ScientificWriting!=='undefined'&&ScientificWriting.session?.dirty)||(typeof Stopwatch!=='undefined'&&Stopwatch.running)||(typeof StudyStation!=='undefined'&&StudyStation.draft?.running)||(typeof Flashcards!=='undefined'&&Flashcards.session&&!Flashcards.session.paused)||(typeof Exercises!=='undefined'&&Exercises.draft))}
+ function canSwitch(){return entryAllowed&&!managementBusy && !(globalThis.BackupManager?.restoring||globalThis.BackupManager?.exporting||globalThis.BackupManager?.resetting||(typeof BackupManager!=='undefined'&&(BackupManager.restoring||BackupManager.exporting||BackupManager.resetting))||(typeof GoogleDrive!=='undefined'&&(GoogleDrive.busy||GoogleDrive.syncBusy||GoogleDrive.storageBusy))||(typeof WebPush22!=='undefined'&&WebPush22.busy)||(typeof Actions!=='undefined'&&Actions.profileSaving)||(typeof WritingImport!=='undefined'&&WritingImport.busy)||(typeof ScientificWriting!=='undefined'&&ScientificWriting.session?.dirty)||(typeof Stopwatch!=='undefined'&&Stopwatch.running)||(typeof StudyStation!=='undefined'&&StudyStation.draft?.running)||(typeof Flashcards!=='undefined'&&Flashcards.session&&!Flashcards.session.paused)||(typeof Exercises!=='undefined'&&Exercises.draft))}
  function esc(v){return Utils.escapeHTML(String(v??''))}
- async function switchTo(p){if(p===id&&!invalidRoute&&!accessBlocked){UI.closeModal();return}if(!known(p))return UI.toast('Perfil não encontrado.','warning');if(!canSwitch())return UI.toast('Conclua operações, salve ou pause sessões e edições antes de trocar de espaço.','warning');if(!confirm('Abrir outro espaço local? Os dados deste perfil permanecerão neste navegador.'))return;native.setItem(LAST,p);location.assign(route(p))}
+ async function switchTo(p){if(p===id&&!invalidRoute&&!accessBlocked){UI.closeModal();return}if(!known(p))return UI.toast('Perfil não encontrado.','warning');if(!canSwitch())return UI.toast('Conclua operações, salve ou pause sessões e edições antes de trocar de espaço.','warning');if(!confirm('Abrir outro espaço local? Os dados deste perfil permanecerão neste navegador.'))return;native.setItem(LAST,p);if(gateEnabled&&location.replace)location.replace(route(p));else location.assign(route(p))}
  function create(ev){ev.preventDefault();const name=String(new FormData(ev.currentTarget).get('name')||'').trim().slice(0,60);if(!name)return; if(!canSwitch())return UI.toast('Conclua as operações antes de criar o perfil.','warning');try{const rows=list();if(rows.length>=20)return UI.toast('Limite de 20 espaços locais. Use outro perfil de navegador.','warning');const p={id:Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join(''),name,createdAt:Date.now(),drive:''};put(p);native.setItem(LAST,p.id);location.assign(route(p.id))}catch{UI.toast('Não foi possível criar com segurança. Nenhum dado anterior foi removido.','warning')}}
- function rename(ev){ev.preventDefault();const name=String(new FormData(ev.currentTarget).get('name')||'').trim().slice(0,60);if(!name)return;if(invalidRoute||accessBlocked||!known(id)||managementBusy)return UI.toast('Abra um espaço ativo antes de renomear.','warning');try{put({...list().find(x=>x.id===id),name});manage();paint()}catch{UI.toast('Não foi possível salvar o nome.','warning')}}
- async function bindDrive(account){if(invalidRoute||accessBlocked||!known(id))throw Error('Espaço indisponível.');if(typeof account!=='string'||!account||account.length>200)throw Error('Não foi possível confirmar a identidade da conta Google.');const p=list().find(x=>x.id===id);const db=await new Promise((resolve,reject)=>{const r=indexedDB.open('orbita23_drive_bindings',1);r.onupgradeneeded=()=>r.result.createObjectStore('binding');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.onblocked=()=>reject(Error('Registro de contas bloqueado.'))});
- try{await new Promise((resolve,reject)=>{const tx=db.transaction('binding','readwrite'),s=tx.objectStore('binding'),a=s.get('account:'+account),b=s.get('profile:'+id);let n=0,err;tx.oncomplete=resolve;tx.onabort=()=>reject(err||tx.error||Error('Vínculo cancelado.'));const check=()=>{if(++n!==2)return;if(b.result&&b.result!==account||p.drive&&p.drive!==account){err=Error('Este espaço está vinculado a outra conta Google. Use outro espaço local.');tx.abort();return}if(a.result&&a.result!==id||list().some(x=>x.id!==id&&x.drive===account)){err=Error('Esta conta Google já está vinculada a outro espaço local. Selecione o espaço correspondente.');tx.abort();return}s.put(id,'account:'+account);s.put(account,'profile:'+id)};a.onsuccess=b.onsuccess=check})}finally{db.close()}if(p.drive!==account)put({...list().find(x=>x.id===id),drive:account});return true}
+ function rename(ev){ev.preventDefault();const name=String(new FormData(ev.currentTarget).get('name')||'').trim().slice(0,60);if(!name)return;if(!entryAllowed||invalidRoute||accessBlocked||!known(id)||managementBusy)return UI.toast('Abra um espaço ativo antes de renomear.','warning');try{put({...list().find(x=>x.id===id),name});manage();paint()}catch{UI.toast('Não foi possível salvar o nome.','warning')}}
+ async function bindDrive(account,accountName=''){if(!entryAllowed||invalidRoute||accessBlocked||!known(id))throw Error('Espaço indisponível.');if(typeof account!=='string'||!account||account.length>200)throw Error('Não foi possível confirmar a identidade da conta Google.');const p=list().find(x=>x.id===id);const db=await new Promise((resolve,reject)=>{const r=indexedDB.open('orbita23_drive_bindings',1);r.onupgradeneeded=()=>r.result.createObjectStore('binding');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.onblocked=()=>reject(Error('Registro de contas bloqueado.'))});
+ try{await new Promise((resolve,reject)=>{const tx=db.transaction('binding','readwrite'),s=tx.objectStore('binding'),a=s.get('account:'+account),b=s.get('profile:'+id);let n=0,err;tx.oncomplete=resolve;tx.onabort=()=>reject(err||tx.error||Error('Vínculo cancelado.'));const check=()=>{if(++n!==2)return;if(b.result&&b.result!==account||p.drive&&p.drive!==account){err=Error('Este espaço está vinculado a outra conta Google. Use outro espaço local.');tx.abort();return}if(a.result&&a.result!==id||list().some(x=>x.id!==id&&x.drive===account)){err=Error('Esta conta Google já está vinculada a outro espaço local. Selecione o espaço correspondente.');tx.abort();return}s.put(id,'account:'+account);s.put(account,'profile:'+id)};a.onsuccess=b.onsuccess=check})}finally{db.close()}if(p.drive!==account||p.driveName!==accountName)put({...list().find(x=>x.id===id),drive:account,driveName:String(accountName||'').slice(0,100)});return true}
+ function readCard(p){try{const x=JSON.parse(native.getItem(CARD+p)||'null');if(x&&typeof x.name==='string')return {name:x.name.trim().slice(0,60),photo:safePhoto(x.photo),seed:x.seed===true}}catch{}return null}
+ function writeCard(p,name,photo='',seed=false){const data=JSON.stringify({name:String(name||'').trim().slice(0,60),photo:safePhoto(photo),seed});if(native.getItem(CARD+p)!==data)native.setItem(CARD+p,data)}
+ function cardName(row){return readCard(row.id)?.name||row.name}
+ function photoMarkup(row){const v=readCard(row.id),name=cardName(row),initials=name.trim().split(/\s+/).slice(0,2).map(x=>Array.from(x)[0]||'').join('').toUpperCase();return '<span class="p233-avatar" aria-hidden="true">'+(v?.photo?'<img src="'+v.photo+'" alt="">':esc(initials||'E'))+'</span>'}
+ function publicIdentity(profile,config,fallback){const alias=config?.studentAlias,clean=v=>typeof v==='string'?v.trim():'';return [clean(profile?.preferredName),clean(profile?.fullName),typeof alias==='string'&&alias!=='Estudante'?alias.trim():'',fallback].find(x=>x)||'Estudante'}
+ function syncCard(){
+  if(!entryAllowed||!gateEnabled||!known(id)||typeof State==='undefined')return;
+  const row=list().find(x=>x.id===id),old=readCard(id);if(old?.seed&&!State.profile)return;
+  try{writeCard(id,publicIdentity(State.profile,State.config,row.name),State.profile?.photo)}catch{} // academic data unaffected by quota
+ }
+ async function seedProfile(){
+  const old=readCard(id);if(!entryAllowed||!old?.seed||State.profile)return;
+  try{await new Promise((resolve,reject)=>{const tx=DB.db.transaction('meta','readwrite'),s=tx.objectStore('meta'),q=s.get('student_profile');q.onsuccess=()=>{if(!q.result)s.put({id:'student_profile',preferredName:old.name,photo:old.photo})};tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error||Error('Perfil não salvo'))});await State.reloadAll()}catch{UI.toast('A foto da entrada foi preservada. Você pode editar o perfil depois.','warning')}
+ }
+ // Read just the two legacy identity records, once, for existing unprotected
+ // cards. Do not initialize databases, run migrations, or read study records.
+ async function migrateCard(row){
+  if(readCard(row.id)||hasPin(row.id)||row.status!=='active'||typeof indexedDB==='undefined')return;
+  const record=await new Promise(resolve=>{let cancelled=false,settled=false,timer;const done=v=>{if(settled)return;settled=true;clearTimeout(timer);resolve(v)};timer=setTimeout(()=>{cancelled=true;done(null)},1500);
+   try{const q=indexedDB.open(dbName('orbita_Universal_DB',row.id));q.onupgradeneeded=()=>{q.transaction.abort();done(null)};q.onerror=q.onblocked=()=>done(null);q.onsuccess=()=>{const db=q.result;if(cancelled||settled||!db.objectStoreNames.contains('meta')){db.close();done(null);return}try{const tx=db.transaction('meta','readonly'),s=tx.objectStore('meta'),a=s.get('student_profile'),b=s.get('course_config');tx.oncomplete=()=>{db.close();done({profile:a.result,config:b.result})};tx.onabort=tx.onerror=()=>{db.close();done(null)}}catch{db.close();done(null)}}}catch{done(null)}
+  });
+  if(record&&known(row.id)&&!hasPin(row.id)&&!readCard(row.id))try{writeCard(row.id,publicIdentity(record.profile,record.config,row.name),record.profile?.photo)}catch{}
+ }
+ const gateHost=()=>document.getElementById('profileGateContent'),gateMessage=()=>document.getElementById('profileGateMessage');
+ let gatePage='list',gateBusy=false,pendingProfile=explicit,pendingDay=url.searchParams.get('calendarDay');
+ function gateError(message){const el=gateMessage();if(el)el.textContent=message||''}
+ function renderGate(){
+  if(!gateEnabled||entryAllowed)return;
+  gatePage='list';const el=gateHost();if(!el)return;
+  const rows=list(),active=rows.filter(x=>x.status==='active');
+  const buttons=active.map(row=>'<button type="button" class="p233-profile'+(row.id===pendingProfile?' p233-highlight':'')+'" data-p23="'+esc(row.id)+'" onclick="Profile23.choose(this.dataset.p23)">'+photoMarkup(row)+'<strong>'+esc(cardName(row))+'</strong>'+(cardName(row)!==row.name?'<span class="p233-space-label">'+esc(row.name)+'</span>':'')+'<span class="p233-meta">'+(hasPin(row.id)?'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg> PIN ativo':'Acesso sem PIN')+'</span></button>').join('');
+  const pending=active.find(x=>x.id===pendingProfile);
+  el.innerHTML='<div class="p233-heading"><h1 id="profileGateTitle" tabindex="-1">Quem vai estudar?</h1><p>Escolha seu perfil para continuar para seu espaço acadêmico.</p></div>'+(pendingDay&&pending?'<p class="p233-notice">Há um lembrete de calendário para '+esc(cardName(pending))+'. Selecione esse perfil para conferi-lo.</p>':'')+'<div class="p233-profiles">'+buttons+'<button type="button" class="p233-profile p233-create" onclick="Profile23.createScreen()"><span class="p233-avatar">+</span><strong>Criar perfil</strong><span class="p233-meta">Novo espaço independente</span></button></div>'+(rows.some(x=>x.status!=='active')?'<p class="p233-hint">Espaços arquivados ou em exclusão podem ser gerenciados dentro de um perfil ativo.</p>':'');
+  gateError('');
+ }
+ function startGate(){
+  if(entryAllowed)return;
+  document.body.classList.add('profile-locked');
+  document.documentElement.setAttribute('data-theme',window.matchMedia?.('(prefers-color-scheme: dark)').matches?'dark':'light');
+  renderGate();
+  if(pendingProfile&&!known(pendingProfile))gateError('O espaço indicado não está disponível. Selecione outro perfil.');
+  Promise.allSettled(list().map(migrateCard)).then(()=>{if(gatePage==='list'&&!gateBusy)renderGate()});
+  navigator.serviceWorker?.addEventListener('message',e=>{if(e.data?.type==='ORB_CALENDAR_OPEN'&&known(e.data.profile||LEGACY)){pendingProfile=e.data.profile||LEGACY;pendingDay=e.data.day;if(gatePage==='list'&&!gateBusy)renderGate()}});
+  window.addEventListener('storage',e=>{if(gatePage==='list'&&!gateBusy&&e.key&&(e.key.startsWith(REG+':')||e.key.startsWith(CARD)||e.key.startsWith(PIN)))renderGate()});
+ }
+ function entryLink(p,seal){
+  if(!known(p)||pinRaw(p)!==seal)throw Error('O perfil ou PIN mudou. Tente novamente.');
+  const next=new URL(location.href),nonce=randomHex(16);
+  next.searchParams.set('orbitaProfile',p);next.searchParams.set('orbitaEntry',nonce);
+  if(p===pendingProfile&&/^\d{4}-\d{2}-\d{2}$/.test(pendingDay||''))next.searchParams.set('calendarDay',pendingDay);else next.searchParams.delete('calendarDay');
+  next.hash='';session.setItem(TICKET,JSON.stringify({p,nonce,until:Date.now()+30000,seal}));location.replace?location.replace(next.href):location.assign(next.href);
+ }
+ async function choose(p){
+  if(!gateEnabled||entryAllowed||gateBusy||!known(p))return;
+  if(!hasPin(p)){try{gateBusy=true;entryLink(p,null)}catch(e){gateBusy=false;gateError('Não foi possível abrir o perfil. Confira o armazenamento local.')}return}
+  gatePage='pin';const row=list().find(x=>x.id===p);gateHost().innerHTML='<div class="p233-pinbox">'+photoMarkup(row)+'<h1>'+esc(cardName(row))+'</h1><p>Digite seu PIN para entrar neste espaço.</p><form data-p23="'+esc(p)+'" onsubmit="Profile23.enterPin(event)" class="p233-form"><label for="p233Pin">PIN de quatro dígitos</label><input id="p233Pin" name="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required><button type="submit" class="btn btn-primary">Entrar</button><button type="button" class="btn btn-secondary" onclick="Profile23.backGate()">Voltar aos perfis</button></form><p class="p233-hint">O PIN é local e não pode ser recuperado pela conta Google.</p></div>';
+  gateError('');document.getElementById('p233Pin')?.focus();
+ }
+ async function enterPin(ev){ev.preventDefault();if(gateBusy||entryAllowed||gatePage!=='pin')return;const p=ev.currentTarget.dataset.p23,form=new FormData(ev.currentTarget);gateBusy=true;
+  try{if(!known(p))throw Error('Perfil indisponível.');const seal=pinRaw(p);await verifyPin(p,form.get('pin'));if(!known(p))throw Error('Perfil indisponível.');entryLink(p,seal)}
+  catch(e){gateBusy=false;gateError(e.message);const input=document.getElementById('p233Pin');if(input){input.value='';input.focus()}}
+ }
+ function backGate(){if(!gateBusy)renderGate()}
+ function createScreen(){if(!gateEnabled||entryAllowed||gateBusy)return;gatePage='create';gateHost().innerHTML='<div class="p233-pinbox"><h1>Criar perfil</h1><p>Seu próprio espaço, com dados e Google Drive independentes.</p><form class="p233-form" onsubmit="Profile23.createFromGate(event)"><label>Nome para exibir<input name="name" required maxlength="60" autocomplete="off"></label><label>Foto (opcional)<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label><label>PIN opcional de quatro dígitos<input name="pin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="new-password"></label><label>Repita o PIN (se informado)<input name="repeat" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="new-password"></label><button class="btn btn-primary" type="submit">Criar e entrar</button><button type="button" class="btn btn-secondary" onclick="Profile23.backGate()">Voltar aos perfis</button></form><p class="p233-hint">Sem PIN se os dois campos estiverem vazios. A foto e o nome ficam visíveis antes da entrada.</p></div>';gateError('')}
+ async function createFromGate(ev){
+  ev.preventDefault();if(gateBusy||entryAllowed||gatePage!=='create')return;
+  const form=new FormData(ev.currentTarget),name=String(form.get('name')||'').trim().slice(0,60),pin=String(form.get('pin')||''),repeat=String(form.get('repeat')||'');let p,committed=false;gateBusy=true;
+  try{if(!name)throw Error('Informe o nome.');if(list().length>=20)throw Error('Limite de 20 espaços locais.');if((pin||repeat)&&(!validPin(pin)||pin!==repeat))throw Error('Os PINs devem ser iguais e conter quatro dígitos.');
+   const file=form.get('photo'),photo=file?.size?await Actions.compressProfilePhoto(file):'',credential=pin?await newCredential(pin):null;
+   p=randomHex(16);if(list().some(x=>x.id===p))throw Error('Identificador já existente. Tente novamente.');
+   // Publish the registry row only after its optional PIN and display card exist.
+   if(credential)native.setItem(PIN+p,credential);writeCard(p,name,photo,true);put({id:p,name,createdAt:Date.now(),drive:'',status:'active'});committed=true;entryLink(p,credential);
+  }catch(e){if(p&&!committed){native.removeItem(PIN+p);native.removeItem(CARD+p)}gateBusy=false;gateError(e.message||'Não foi possível criar o perfil.')}
+ }
+ function exitProfiles(){if(!canSwitch())return UI.toast('Salve edições, finalize ou pause as sessões antes de bloquear o espaço.','warning');const u=new URL(location.href);u.searchParams.delete('orbitaProfile');u.searchParams.delete('orbitaEntry');u.searchParams.delete('calendarDay');u.hash='';session.removeItem(TICKET);if(location.replace)location.replace(u.href);else location.assign(u.href)}
+ function pinSettings(){if(!entryAllowed||!known(id)||accessBlocked)return;
+  const enabled=hasPin(id);
+  UI.openModal({title:enabled?'Alterar ou remover PIN':'Proteger este perfil com PIN',bodyHTML:'<form class="p23-stack" onsubmit="Profile23.savePin(event)"><p>PIN opcional para evitar acessos casuais neste dispositivo. Não criptografa os arquivos nem protege contra quem controla o navegador. Nome e foto continuam visíveis.</p>'+(enabled?'<label class="form-group">PIN atual<input name="old" class="form-control" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required autocomplete="off"></label>':'')+'<label class="form-group">Novo PIN<input name="pin" class="form-control" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="new-password"></label><label class="form-group">Confirme o novo PIN<input name="repeat" class="form-control" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="new-password"></label><p>Guarde o PIN. Ele não é recuperado pelo Google Drive e não é sincronizado.</p><div class="p232-actions"><button class="btn btn-primary" type="submit" name="action" value="save">Salvar PIN</button>'+(enabled?'<button class="btn btn-secondary" type="submit" name="action" value="remove">Remover PIN</button>':'')+'</div></form>'})
+ }
+ async function savePin(ev){ev.preventDefault();if(!entryAllowed||!known(id)||managementBusy||accessBlocked)return;const f=new FormData(ev.currentTarget),remove=ev.submitter?.value==='remove',pin=String(f.get('pin')||''),repeat=String(f.get('repeat')||'');managementBusy=true;
+  try{if(!remove&&(!validPin(pin)||pin!==repeat))throw Error('Os dois PINs novos devem ser iguais, com quatro dígitos.');const previous=pinRaw(id);await verifyPin(id,f.get('old'));const next=remove?null:await newCredential(pin);if(pinRaw(id)!==previous)throw Error('O PIN mudou em outra janela. Abra novamente.');if(next===null)native.removeItem(PIN+id);else native.setItem(PIN+id,next);native.removeItem(ATTEMPT+id);UI.closeModal();App.renderCurrentView();UI.toast(remove?'PIN removido.':'PIN salvo. Será solicitado na próxima entrada.','success')}
+  catch(e){UI.toast(e.message||'Não foi possível salvar o PIN.','warning')}finally{managementBusy=false}
+ }
  // A shared lifetime lock covers each open space. Destructive operations use
  // the same lock exclusively; release occurs when the document is destroyed.
  const lockName=p=>'orbita23-space:'+p;
  const locks=()=>typeof navigator!=='undefined'?navigator.locks:null;
  let managementBusy=false,accessBlocked=false;
  function acquire(){
-  if(invalidRoute||!known(id))return Promise.resolve(false);
+  if(!entryAllowed||invalidRoute||!known(id))return Promise.resolve(false);
   if(!locks()?.request)return Promise.resolve(true); // normal read/use still works
   return new Promise(resolve=>{
    try{locks().request(lockName(id),{mode:'shared',ifAvailable:true},lock=>{
@@ -42,14 +160,14 @@
    }).catch(()=>resolve(false))}catch{resolve(false)}
   })
  }
- function blocked(){accessBlocked=true;UI.openModal({title:'Espaço indisponível',bodyHTML:'<p>Este espaço está arquivado, em exclusão ou ocupado por uma operação de gerenciamento. Nenhum banco foi aberto.</p><button type="button" class="btn btn-primary" onclick="Profile23.manage()">Gerenciar espaços</button>'})}
+ function blocked(){if(gateEnabled){exitProfiles();return}accessBlocked=true;UI.openModal({title:'Espaço indisponível',bodyHTML:'<p>Este espaço está arquivado, em exclusão ou ocupado por uma operação de gerenciamento. Nenhum banco foi aberto.</p><button type="button" class="btn btn-primary" onclick="Profile23.manage()">Gerenciar espaços</button>'})}
  function target(p){return valid(p)&&p!==LEGACY&&p!==id?list().find(x=>x.id===p):null}
  function noOtherWindows(){return new Promise((resolve,reject)=>{
   const controller=typeof navigator!=='undefined'&&navigator.serviceWorker?.controller;
-  if(!controller||typeof MessageChannel==='undefined')return reject(Error('Instale a atualização 23.2 e reabra a plataforma antes de excluir.'));
+  if(!controller||typeof MessageChannel==='undefined')return reject(Error('Instale a atualização 23.3 e reabra a plataforma antes de excluir.'));
   const channel=new MessageChannel();let timer;
   const finish=(error)=>{clearTimeout(timer);channel.port1.close();error?reject(error):resolve(true)};
-  channel.port1.onmessage=e=>finish(e.data?.version==='23.2'&&e.data?.safe===true?null:Error('Feche todas as outras abas e janelas da Órbita Space e confira se a versão 23.2 está instalada.'));
+  channel.port1.onmessage=e=>finish(e.data?.version==='23.3'&&e.data?.safe===true?null:Error('Feche todas as outras abas e janelas da Órbita Space e confira se a versão 23.3 está instalada.'));
   timer=setTimeout(()=>finish(Error('Não foi possível conferir as outras janelas. Nenhum novo passo de exclusão foi iniciado.')),4000);
   try{controller.postMessage({type:'ORB_PROFILE_MANAGEMENT_CHECK'},[channel.port2])}catch(e){finish(e)}
  })}
@@ -94,26 +212,30 @@
   catch(e){manage();UI.toast(e.message||'Operação interrompida. Confira o estado do espaço.','warning')}
   finally{managementBusy=false}
  }
- async function archive(p,reactivate=false){
+ async function archive(p,reactivate=false,pin=null){
   const row=target(p);if(!row||row.status==='deleting')return UI.toast('Selecione um espaço inativo disponível.','warning');
   if(reactivate?row.status!=='archived':row.status!=='active')return;
+  if(hasPin(p)&&pin===null){UI.openModal({title:reactivate?'Reativar perfil protegido':'Arquivar perfil protegido',bodyHTML:'<form class="p23-stack" data-p23="'+esc(p)+'" data-reactivate="'+reactivate+'" onsubmit="Profile23.archivePin(event)"><p>Confirme o PIN do espaço '+esc(row.name)+'.</p><label class="form-group">PIN<input name="pin" type="password" class="form-control" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="off"></label><button class="btn btn-primary" type="submit">Confirmar</button></form>'});return}
   if(!reactivate&&!confirm('Arquivar este espaço? Os dados serão mantidos e ele poderá ser reativado.'))return;
   return guardedChange(p,async x=>{
    if(reactivate?x.status!=='archived':x.status!=='active')throw Error('O estado do espaço mudou. Confira novamente.');
+   await verifyPin(p,pin);
    if(!reactivate){await noOtherWindows();await assertNoPush(p);await closeTargetNotifications(p)}
    put({...x,status:reactivate?'active':'archived'});
    UI.toast(reactivate?'Espaço reativado.':'Espaço arquivado sem apagar dados.','success');
   })
  }
+ function archivePin(ev){ev.preventDefault();return archive(ev.currentTarget.dataset.p23,ev.currentTarget.dataset.reactivate==='true',new FormData(ev.currentTarget).get('pin'))}
  function confirmDelete(p){
   const x=target(p);if(!x)return UI.toast('Abra outro espaço antes de excluir. O original é protegido.','warning');
-  UI.openModal({title:x.status==='deleting'?'Retomar exclusão local':'Excluir espaço local',bodyHTML:'<div class="p23-stack"><div class="p232-danger"><strong>'+esc(x.name)+'</strong><p>'+(x.status==='deleting'?'A exclusão já foi iniciada. Alguns dados podem ter sido removidos. Não é possível reativar este espaço; conclua a limpeza.':'Esta ação é definitiva neste navegador: dados acadêmicos, PDFs locais, originais importados, históricos e preferências deste espaço serão apagados. Outros espaços e arquivos já enviados ao Google Drive não serão apagados.')+'</p></div><p>Antes de excluir, abra o espaço e use o botão de backup ZIP em Gerenciar espaços. Salve também os originais importados, se precisar. Desative o Web Push dele e confirme a desativação. Feche todas as outras abas da Órbita.</p><form class="p23-stack" data-p23="'+esc(p)+'" onsubmit="Profile23.deleteSpace(event)"><label class="form-group">Digite exatamente o nome do espaço<input name="spaceName" class="form-control" required autocomplete="off" maxlength="60" placeholder="Nome do espaço"></label><label class="p232-confirm"><input type="checkbox" name="accept" required> Conferi o backup ou aceito perder os dados locais deste espaço.</label><div class="p232-actions"><button type="button" class="btn btn-secondary" onclick="Profile23.manage()">Cancelar</button><button type="submit" class="btn btn-danger">Confirmar exclusão definitiva</button></div></form></div>'})
+  UI.openModal({title:x.status==='deleting'?'Retomar exclusão local':'Excluir espaço local',bodyHTML:'<div class="p23-stack"><div class="p232-danger"><strong>'+esc(x.name)+'</strong><p>'+(x.status==='deleting'?'A exclusão já foi iniciada. Alguns dados podem ter sido removidos. Não é possível reativar este espaço; conclua a limpeza.':'Esta ação é definitiva neste navegador: dados acadêmicos, PDFs locais, originais importados, históricos e preferências deste espaço serão apagados. Outros espaços e arquivos já enviados ao Google Drive não serão apagados.')+'</p></div><p>Antes de excluir, abra o espaço e use o botão de backup ZIP em Gerenciar espaços. Salve também os originais importados, se precisar. Desative o Web Push dele e confirme a desativação. Feche todas as outras abas da Órbita.</p><form class="p23-stack" data-p23="'+esc(p)+'" onsubmit="Profile23.deleteSpace(event)"><label class="form-group">Digite exatamente o nome do espaço<input name="spaceName" class="form-control" required autocomplete="off" maxlength="60" placeholder="Nome do espaço"></label>'+(hasPin(p)?'<label class="form-group">PIN do espaço<input name="pin" type="password" class="form-control" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="off"></label>':'')+'<label class="p232-confirm"><input type="checkbox" name="accept" required> Conferi o backup ou aceito perder os dados locais deste espaço.</label><div class="p232-actions"><button type="button" class="btn btn-secondary" onclick="Profile23.manage()">Cancelar</button><button type="submit" class="btn btn-danger">Confirmar exclusão definitiva</button></div></form></div>'})
  }
  async function deleteSpace(ev){
   ev.preventDefault();const p=ev.currentTarget.dataset.p23,row=target(p),form=new FormData(ev.currentTarget);
   if(!row||form.get('spaceName')!==row.name||form.get('accept')!=='on')return UI.toast('Digite o nome exato do espaço e confirme a ciência sobre o backup.','warning');
   return guardedChange(p,async x=>{
    if(x.name!==row.name)throw Error('O nome foi alterado. Confirme novamente.');
+   await verifyPin(p,form.get('pin'));
    await noOtherWindows();await assertNoPush(p);
    // Persist the irreversible state before starting any database deletion.
    // On errors or interruptions a retry is safe; never reactivate a partial deletion.
@@ -123,7 +245,7 @@
    await releaseDrive(x);
    removeKeys(native,p);removeKeys(session,p);
    if(native.getItem(LAST)===p)native.setItem(LAST,id);
-   native.removeItem(REG+':'+p);
+   native.removeItem(REG+':'+p);native.removeItem(PIN+p);native.removeItem(CARD+p);native.removeItem(ATTEMPT+p);
    UI.toast('Espaço local excluído. Outros espaços e os arquivos do Drive foram preservados.','success');
   })
  }
@@ -139,7 +261,8 @@
  }
 
  function manage(){
-  const current=!invalidRoute&&!accessBlocked&&known(id),name=list().find(x=>x.id===id)?.name||'Meu espaço';
+  if(gateEnabled&&!entryAllowed)return renderGate();
+  const current=entryAllowed&&!invalidRoute&&!accessBlocked&&known(id),name=list().find(x=>x.id===id)?.name||'Meu espaço';
   const btn=(label,action,x,cls='btn-secondary',disabled=false)=>'<button type="button" class="btn '+cls+' btn-sm" data-p23="'+esc(x.id)+'" onclick="'+action+'" '+(disabled?'disabled':'')+'>'+label+'</button>';
   const rows=list().map(x=>{
    const active=current&&x.id===id,protectedSpace=x.id===LEGACY,locked=x.id===id;
@@ -147,13 +270,13 @@
    const open=x.status==='active'?btn(active?'Em uso':'Abrir','Profile23.switchTo(this.dataset.p23)',x,'btn-secondary',active):'';
    const archiveBtn=!protectedSpace&&x.status!=='deleting'&&!locked?btn(x.status==='archived'?'Reativar':'Arquivar','Profile23.archive(this.dataset.p23,'+(x.status==='archived')+')',x):'';
    const del=!protectedSpace&&!locked?btn(x.status==='deleting'?'Retomar exclusão':'Excluir','Profile23.confirmDelete(this.dataset.p23)',x,'btn-danger'):'';
-   const backup=active?'<button type="button" class="btn btn-secondary btn-sm" onclick="Profile23.backupCurrent()">Backup ZIP</button><button type="button" class="btn btn-secondary btn-sm" onclick="Profile23.backupCurrent(true)">Salvar originais importados</button>':'';
-   return '<article class="p23-row p232-row"><div class="p232-label"><strong>'+esc(x.name)+'</strong><small>'+status+(active?' · ativo':'')+'</small></div><div class="p232-actions">'+open+backup+archiveBtn+del+'</div></article>';
+   const backup=active?'<button type="button" class="btn btn-secondary btn-sm" onclick="Profile23.pinSettings()">'+(hasPin(id)?'Alterar PIN':'Criar PIN')+'</button><button type="button" class="btn btn-secondary btn-sm" onclick="Profile23.backupCurrent()">Backup ZIP</button><button type="button" class="btn btn-secondary btn-sm" onclick="Profile23.backupCurrent(true)">Salvar originais importados</button>':'';
+   return '<article class="p23-row p232-row"><div class="p233-row-identity">'+photoMarkup(x)+'</div><div class="p232-label"><strong>'+esc(cardName(x))+'</strong><small>'+status+(active?' · ativo':'')+(hasPin(x.id)?' · PIN ativo':'')+'</small></div><div class="p232-actions">'+open+backup+archiveBtn+del+'</div></article>';
   }).join('');
   UI.openModal({title:'Gerenciar espaços locais',xl:true,bodyHTML:'<div class="p23-stack"><p>Os espaços usam bancos e preferências separados neste navegador. Para privacidade em equipamento compartilhado, use perfis de navegador ou do sistema separados.</p><div class="p232-note"><strong>Arquivar ou excluir</strong><p>Arquivar mantém seus dados. Excluir apaga somente os dados locais do espaço selecionado. Faça o backup no espaço de origem, confirme o download e depois abra outro espaço. O espaço original é protegido; arquivos na nuvem são preservados.</p></div>'+rows+(current?'<form onsubmit="Profile23.rename(event)" class="p23-form"><label>Nome deste espaço<input class="form-control" name="name" required maxlength="60" value="'+esc(name)+'"></label><button class="btn btn-secondary">Renomear</button></form>':'')+'<form onsubmit="Profile23.create(event)" class="p23-form"><label>Novo espaço independente<input class="form-control" name="name" required maxlength="60" placeholder="Seu nome ou curso"></label><button class="btn btn-primary">Criar e abrir</button></form><p>Para transferir dados, restaure o backup apenas após conferir o espaço de destino. O ZIP acadêmico inclui os PDFs locais; os originais importados são exportados separadamente e não são restaurados automaticamente.</p></div>'})
  }
  function paint(){const el=document.getElementById('profile23Active');if(el)el.textContent=list().find(x=>x.id===id)?.name||'Meu espaço'}
- function panel(){return '<section class="card p23-stack"><h3 class="card-title">Seu espaço e acesso</h3><p><strong>'+esc(list().find(x=>x.id===id)?.name||'Meu espaço')+'</strong> · dados locais independentes</p><div class="al-actions"><button class="btn btn-primary" onclick="Profile23.manage()">Gerenciar espaços</button><button class="btn btn-secondary" onclick="Profile23.resumeTour()">Primeiros passos</button><button class="btn btn-secondary" onclick="Profile23.share()">Compartilhar plataforma</button><button class="btn btn-secondary" onclick="Profile23.legal(\'privacy\')">Privacidade</button><button class="btn btn-secondary" onclick="Profile23.legal(\'terms\')">Termos de uso</button></div></section>'}
+ function panel(){return '<section class="card p23-stack"><h3 class="card-title">Seu espaço e acesso</h3><p><strong>'+esc(list().find(x=>x.id===id)?.name||'Meu espaço')+'</strong> · dados locais independentes</p><p>Google Drive: '+esc(list().find(x=>x.id===id)?.driveName||(list().find(x=>x.id===id)?.drive?'Conta própria vinculada':'Nenhuma conta vinculada'))+'. Cada espaço conecta sua própria conta.</p><div class="al-actions"><button class="btn btn-secondary" onclick="Profile23.exitProfiles()">Bloquear / trocar perfil</button><button class="btn btn-secondary" onclick="Profile23.pinSettings()">'+(hasPin(id)?'Alterar / remover PIN':'Criar PIN opcional')+'</button><button class="btn btn-secondary" onclick="App.navigate(\'settings\')">Conectar meu Google Drive</button><button class="btn btn-primary" onclick="Profile23.manage()">Gerenciar espaços</button><button class="btn btn-secondary" onclick="Profile23.resumeTour()">Primeiros passos</button><button class="btn btn-secondary" onclick="Profile23.share()">Compartilhar plataforma</button><button class="btn btn-secondary" onclick="Profile23.legal(\'privacy\')">Privacidade</button><button class="btn btn-secondary" onclick="Profile23.legal(\'terms\')">Termos de uso</button></div></section>'}
  // Tour is read-only, optional, and scoped to the active profile.
  const tourPages=[
   {title:'Organize sua graduação',lead:'A estrutura acadêmica conecta todo o restante da plataforma. Comece pelo seu curso e pelas disciplinas.',example:'Exemplo: crie o semestre 2027.1, adicione Biofísica, cadastre o conteúdo Membranas celulares e associe suas atividades.',cards:[
@@ -221,11 +344,11 @@
  function welcome(force=false){if(!force&&local.getItem('orbita23_welcome'))return;local.setItem('orbita23_welcome','1');tour(0)}
  function go(view){UI.closeModal();App.navigate(view)}
  function install(){UI.openModal({title:'Instalar a Órbita Space',bodyHTML:'<div class="p23-stack"><strong>iPhone ou iPad</strong><p>Abra no Safari, toque em Compartilhar → Adicionar à Tela de Início e abra pelo ícone. Para Web Push, use iOS/iPadOS 16.4 ou posterior.</p><strong>Android e tablet</strong><p>No Chrome, abra o menu e escolha Instalar aplicativo ou Adicionar à tela inicial.</p><strong>Computador</strong><p>No Edge ou Chrome, use a opção de instalar o aplicativo na barra de endereço ou menu. A versão web também funciona.</p><p>Abra a versão online primeiro e aguarde a preparação offline. Confira seus dados antes de ativar a sincronização.</p><button class="btn btn-secondary" onclick="Profile23.resumeTour()">Voltar aos primeiros passos</button></div>'})}
- function legal(which){const p=which==='privacy';UI.openModal({title:p?'Política de privacidade':'Termos de uso',bodyHTML:p?'<p>Os dados acadêmicos, PDFs e preferências permanecem no espaço local. O Drive é opcional e usa autorização da sua conta; arquivos selecionados podem ser transferidos a ela. Web Push opcional envia horários, identificadores, nome do aparelho e dados de inscrição ao servidor escolhido. O operador desse servidor pode acessar esses metadados. Não envie segredos ou documentos de terceiros sem permissão.</p><p>Recursos de terceiros (hospedagem, fontes, Google e provedor de push) têm suas próprias práticas. Exporte ou apague os dados do espaço pelas configurações, revogue o Drive na conta Google e desative as notificações. Não existe recuperação de senha ou controle de acesso entre espaços locais.</p><p><a href="privacidade.html" target="_blank" rel="noopener">Ler política completa</a></p>':'<p>Ferramenta de organização e apoio acadêmico. Você conserva a responsabilidade pelo conteúdo, direitos de arquivos importados, validação de cálculos, referências e atividades. Sem garantia de disponibilidade contínua ou entrega de lembretes. Mantenha backups.</p><p><a href="termos.html" target="_blank" rel="noopener">Ler termos completos</a></p>',footerHTML:'<button class="btn btn-primary" onclick="UI.closeModal()">Fechar</button>'})}
+ function legal(which){const p=which==='privacy';UI.openModal({title:p?'Política de privacidade':'Termos de uso',bodyHTML:p?'<p>Os dados acadêmicos, PDFs e preferências permanecem no espaço local. O Drive é opcional e usa autorização da sua conta; arquivos selecionados podem ser transferidos a ela. Web Push opcional envia horários, identificadores, nome do aparelho e dados de inscrição ao servidor escolhido. O operador desse servidor pode acessar esses metadados. Não envie segredos ou documentos de terceiros sem permissão.</p><p>Recursos de terceiros (hospedagem, fontes, Google e provedor de push) têm suas próprias práticas. Exporte ou apague os dados do espaço pelas configurações, revogue o Drive na conta Google e desative as notificações. O PIN opcional é uma barreira local de conveniência, não criptografia nem autenticação. Nome e foto ficam visíveis na entrada. Não há recuperação ou sincronização do PIN.</p><p><a href="privacidade.html" target="_blank" rel="noopener">Ler política completa</a></p>':'<p>Ferramenta de organização e apoio acadêmico. Você conserva a responsabilidade pelo conteúdo, direitos de arquivos importados, validação de cálculos, referências e atividades. Sem garantia de disponibilidade contínua ou entrega de lembretes. Mantenha backups.</p><p><a href="termos.html" target="_blank" rel="noopener">Ler termos completos</a></p>',footerHTML:'<button class="btn btn-primary" onclick="UI.closeModal()">Fechar</button>'})}
  async function share(){const link='https://orbitaspace.github.io/orbitaspace/';try{if(navigator.share){await navigator.share({title:'Órbita Space',url:link});return}await navigator.clipboard.writeText(link);UI.toast('Link público copiado.','success')}catch(e){if(e.name!=='AbortError')UI.openModal({title:'Compartilhar Órbita Space',bodyHTML:'<p>Copie somente este endereço público (sem dados ou código privado):</p><input class="form-control" readonly value="'+link+'">'})}}
  const local=scope(native), scopedSession=scope(session);
  // Atomic ownership of the single Web Push registration for this origin.
  async function owner(op,device=''){const db=await new Promise((resolve,reject)=>{const r=indexedDB.open(PUSH,1);r.onupgradeneeded=()=>r.result.createObjectStore('owner');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.onblocked=()=>reject(Error('Registro de notificações bloqueado'))});try{return await new Promise((resolve,reject)=>{const tx=db.transaction('owner','readwrite'),s=tx.objectStore('owner'),r=s.get('current');let result=false;tx.oncomplete=()=>{try{if(result&&op==='claim')native.setItem(OWNER_HINT,id);if(result&&op==='release'&&native.getItem(OWNER_HINT)===id)native.removeItem(OWNER_HINT)}catch{}resolve(result)};tx.onabort=()=>reject(tx.error);r.onsuccess=()=>{const old=r.result;let legacyActive=false;try{const c=JSON.parse(native.getItem('orbita_webpush_private_22')||'{}');legacyActive=c.active===true||c.pendingPause===true}catch{}if(op==='claim'){if(old&&old.profile!==id||id!==LEGACY&&legacyActive&&!old)return;s.put({profile:id,device},'current');result=true}else if(op==='release'){if(old?.profile===id)s.delete('current');result=true}else result=old?.profile===id}})}finally{db.close()}}
  function boot(){paint();if(invalidRoute){const archived=list().find(x=>x.id===explicit);UI.openModal({title:archived?'Espaço indisponível':'Espaço não encontrado',bodyHTML:'<p>'+(archived?'O espaço está arquivado ou com exclusão pendente. Nenhum registro foi aberto. Consulte o gerenciador.':'O endereço indicava um espaço que não existe neste dispositivo. Nenhum registro foi aberto. Escolha um espaço conhecido.')+'</p><button class="btn btn-primary" onclick="Profile23.manage()">Escolher espaço</button>'});return}const count=['subjects','semesters','contents','books','notes','projects','planning','studySessions','flashCards','grades'].some(k=>State[k]?.length);if(count&&!local.getItem('orbita23_welcome'))local.setItem('orbita23_welcome','1');if(!count)welcome(false)}
- globalThis.Profile23={id,local,session:scopedSession,dbName,list,known,invalidRoute,acquire,blocked,route,manage,archive,confirmDelete,deleteSpace,backupCurrent,switchTo,create,rename,paint,panel,welcome,tour,resumeTour,finishTour,openHelp,go,install,legal,share,boot,bindDrive,owner,clearPreferences,pushOwned:()=>native.getItem(OWNER_HINT)===id,keyName:k=>prefix+k,ownsEvent:k=>k===prefix+'orbita_webpush_private_22'};
+ globalThis.Profile23={id,gateEnabled,entryAllowed,startGate,choose,enterPin,backGate,createScreen,createFromGate,exitProfiles,pinSettings,savePin,archivePin,syncCard,seedProfile,local,session:scopedSession,dbName,list,known,invalidRoute,acquire,blocked,route,manage,archive,confirmDelete,deleteSpace,backupCurrent,switchTo,create,rename,paint,panel,welcome,tour,resumeTour,finishTour,openHelp,go,install,legal,share,boot,bindDrive,owner,clearPreferences,pushOwned:()=>native.getItem(OWNER_HINT)===id,keyName:k=>prefix+k,ownsEvent:k=>k===prefix+'orbita_webpush_private_22'};
 })();

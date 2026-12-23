@@ -1,6 +1,7 @@
 """Browser fixture for the introductory tour. Requires a working Chromium."""
 import http.server,threading,os
 from playwright.sync_api import sync_playwright
+from profile_gate_helper import enter_test_profile
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
 server=http.server.ThreadingHTTPServer(('127.0.0.1',8765),Quiet)
@@ -12,6 +13,7 @@ try:
         page=ctx.new_page()
         page.route('https://**/*',lambda r:r.abort())
         page.goto('http://127.0.0.1:8765/index.html')
+        enter_test_profile(page)
         page.get_by_role('button',name='Conhecer as funções').wait_for()
         page.get_by_role('button',name='Conhecer as funções').click()
         assert page.locator('#p231Title').inner_text()=='Organize sua graduação'

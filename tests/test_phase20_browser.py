@@ -2,6 +2,7 @@
 import os,threading,http.server,io,base64,json
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from profile_gate_helper import enter_test_profile
 from reportlab.pdfgen import canvas
 from reportlab.lib.pagesizes import A4
 # serve same execution environment (isolated local port)
@@ -29,6 +30,7 @@ with sync_playwright() as p:
     errors=[]
     page.on('pageerror',lambda e:errors.append(str(e)))
     page.goto('http://127.0.0.1:8765/index.html')
+    enter_test_profile(page)
     page.wait_for_function('DB.db && State.config')
     page.evaluate('navigator.serviceWorker.ready')
     page.wait_for_function('navigator.serviceWorker.controller !== null',timeout=120000)
@@ -79,6 +81,7 @@ with sync_playwright() as p:
     assert status=={'version':'22.0','ready':True},status
     context.set_offline(True)
     page.reload(wait_until='domcontentloaded')
+    enter_test_profile(page)
     page.wait_for_function('DB.db && State.config',timeout=45000)
     result=page.evaluate(r'''async b64=>{const pt=await WritingSpell20.check(['pesquisa','pesquiza'],'pt-BR');const p=await WritingImport.parse(new File([Uint8Array.from(atob(b64),c=>c.charCodeAt(0))],'offline.pdf'),{visuals:false});return {word:pt.get('pesquisa'),error:pt.get('pesquiza'),blocks:p.blocks.length,pdf:pdfjsLib.version}}''',pdf_fixture(1))
     assert result['word'] and result['error'] is False and result['pdf']=='3.11.174' and result['blocks']>=3,result

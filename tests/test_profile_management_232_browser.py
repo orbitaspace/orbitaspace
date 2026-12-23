@@ -1,6 +1,7 @@
 """Real-browser lifecycle fixture; requires working Chromium."""
 import os,http.server,threading
 from playwright.sync_api import sync_playwright
+from profile_gate_helper import enter_test_profile
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
 server=http.server.ThreadingHTTPServer(('127.0.0.1',8765),Quiet)
@@ -12,15 +13,18 @@ try:
         page=ctx.new_page()
         page.on('dialog',lambda d:d.accept())
         page.goto('http://127.0.0.1:8765/index.html')
+        enter_test_profile(page)
         page.wait_for_function('DB.db && State.config')
         page.wait_for_function('navigator.serviceWorker.controller',timeout=120000)
         page.evaluate("async()=>{UI.closeModal();await DB.put('semesters',{id:'original',name:'Original'});Profile23.manage()}")
         page.locator('form[onsubmit="Profile23.create(event)"] input').fill('Espaço descartável')
         page.locator('form[onsubmit="Profile23.create(event)"] button').click()
+        enter_test_profile(page)
         page.wait_for_function("DB.db && Profile23.id!=='legacy' && State.config")
         pid=page.evaluate('Profile23.id')
         page.evaluate("async()=>{UI.closeModal();await DB.put('semesters',{id:'other',name:'Outro'});Profile23.manage()}")
         page.evaluate("Profile23.switchTo('legacy')")
+        enter_test_profile(page)
         page.wait_for_function("DB.db && Profile23.id==='legacy' && State.config")
         page.evaluate("Profile23.manage()")
         row=page.locator('.p232-row').filter(has_text='Espaço descartável')

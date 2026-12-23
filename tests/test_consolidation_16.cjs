@@ -2,7 +2,7 @@ const vm=require('vm'),fs=require('fs'),assert=require('node:assert/strict'),sto
 const doc={addEventListener(){},hidden:false,hasFocus:()=>true,querySelector:()=>null,getElementById:()=>null};
 const ctx=vm.createContext({console,document:doc,localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},navigator:{onLine:true},addEventListener(){},structuredClone,setTimeout(){},clearTimeout(){},setInterval(){},clearInterval(){},crypto:require('node:crypto').webcrypto,performance,confirm:()=>true,URL,Blob,queueMicrotask});
 ctx.window=ctx;
-for(const [,p] of fs.readFileSync('index.html','utf8').matchAll(/<script src="((?:core|modules|services)\/[^"?]+)\?v=232"/g))vm.runInContext(fs.readFileSync(p,'utf8'),ctx,{filename:p});
+for(const [,p] of fs.readFileSync('index.html','utf8').matchAll(/<script src="((?:core|modules|services)\/[^"?]+)\?v=233"/g))vm.runInContext(fs.readFileSync(p,'utf8'),ctx,{filename:p});
 const run=s=>vm.runInContext(s,ctx),S=run('State'),A=run('AutomaticMap'),R=run('UnifiedReports'),I=run('Interdisciplinary'),K=run('KnowledgeMap'),F=run('FSRS'),U=run('Utils'),H=run('FlashHistoryTransfer'),C=run('ContentArchive'),today=U.todayISO(),yesterday=U.addDaysISO(today,-1),now=Date.now();
 S.activeSemesterId='ALL';S.config={dailyStudyHours:2,minPassingGrade:7,minAttendancePct:75};
 for(const k of ['subjects','contents','semesters','grades','attendance','planning','studySessions','flashDecks','flashCards','flashReviews','contentReviewHistory','exerciseRecords','knowledgeEdges','knowledgePositions','knowledgePaths','knowledgeDismissals','libraryReading','masteryHistory','projects','books','writingDocs','researchRecords','deletedContents'])S[k]=[];

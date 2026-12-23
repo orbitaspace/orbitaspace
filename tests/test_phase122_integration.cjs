@@ -2,7 +2,7 @@ const vm=require('vm'),fs=require('fs'),assert=require('node:assert/strict'),sto
 const document={addEventListener(){},hidden:false,hasFocus:()=>true,querySelector:()=>null,getElementById:()=>null};
 const context=vm.createContext({console,document,localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},navigator:{onLine:true},addEventListener(){},structuredClone,setTimeout(){},clearTimeout(){},setInterval(){},clearInterval(){},crypto:require('node:crypto').webcrypto,performance,confirm:()=>true});
 context.window=context;
-const html=fs.readFileSync('index.html','utf8');for(const [,p] of html.matchAll(/<script src="((?:core|modules|services)\/[^"?]+)\?v=232"/g))vm.runInContext(fs.readFileSync(p,'utf8'),context,{filename:p});
+const html=fs.readFileSync('index.html','utf8');for(const [,p] of html.matchAll(/<script src="((?:core|modules|services)\/[^"?]+)\?v=233"/g))vm.runInContext(fs.readFileSync(p,'utf8'),context,{filename:p});
 vm.runInContext(`
 State.semesters=[{id:'s',name:'Teste'}];State.subjects=[{id:'a',name:'Física',semesterId:'s',topics:[]},{id:'b',name:'Biologia',semesterId:'s',topics:[]}];
 State.contents=[{id:'a1',title:'Campo elétrico',subjectId:'a',prerequisites:'',estimatedMinutes:40},{id:'b1',title:'Potencial elétrico',subjectId:'b',prerequisites:'Campo elétrico',estimatedMinutes:30}];

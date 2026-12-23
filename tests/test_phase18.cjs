@@ -2,7 +2,7 @@ const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/st
 const storage=new Map(),el=new Map(),notices=[];const doc={addEventListener(){},hidden:false,hasFocus:()=>true,querySelector:()=>null,getElementById:id=>el.get(id)||null};
 const ctx=vm.createContext({console,document:doc,localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},navigator:{onLine:true},addEventListener(){},structuredClone,setTimeout,clearTimeout,setInterval(){return 1},clearInterval(){},crypto:require('node:crypto').webcrypto,performance,confirm:()=>true,URL,Blob,queueMicrotask,atob,btoa});
 ctx.window=ctx;
-for(const [,p] of fs.readFileSync('index.html','utf8').matchAll(/<script src="((?:core|modules|services)\/[^"?]+)\?v=232"/g))vm.runInContext(fs.readFileSync(p,'utf8'),ctx,{filename:p});
+for(const [,p] of fs.readFileSync('index.html','utf8').matchAll(/<script src="((?:core|modules|services)\/[^"?]+)\?v=233"/g))vm.runInContext(fs.readFileSync(p,'utf8'),ctx,{filename:p});
 const run=s=>vm.runInContext(s,ctx),B=run('Bibliography'),M=run('WritingModel'),W=run('WordMath'),E=run('WritingExport'),F=run('FSRS'),A=run('FSRSValidation'),R=run('ResearchArchive'),L=run('ResearchLab'),I=run('LocalPDFIndex'),S=run('State'),LR=run('LibraryResearch');
 const plain=x=>JSON.parse(JSON.stringify(x)),near=(x,y)=>assert(Math.abs(x-y)<1e-8*Math.max(1,Math.abs(y)),x+' != '+y);
 (async()=>{

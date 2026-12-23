@@ -8,6 +8,7 @@
       ],
 
       async init() {
+        if(globalThis.Profile23?.gateEnabled&&!Profile23.entryAllowed)throw Error('Selecione e desbloqueie um perfil antes de abrir o banco.');
         return new Promise((resolve, reject) => {
           const req = indexedDB.open(globalThis.Profile23?.dbName(this.NAME)??this.NAME, this.VERSION);
 

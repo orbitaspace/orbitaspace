@@ -1,4 +1,5 @@
 from playwright.sync_api import sync_playwright
+from profile_gate_helper import enter_test_profile
 from pathlib import Path
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from threading import Thread
@@ -12,6 +13,7 @@ try:
   page=browser.new_page(service_workers='block')
   page.route('https://**/*',lambda r:r.abort())
   page.goto(f'http://127.0.0.1:{server.server_port}/index.html')
+  enter_test_profile(page)
   page.wait_for_function('DB.db && State.config')
   for width,height in [(320,568),(390,844),(600,800),(800,1280),(960,600),(1280,800),(1920,1080)]:
    page.set_viewport_size(dict(width=width,height=height))

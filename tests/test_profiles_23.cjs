@@ -23,7 +23,7 @@ function boot(profile=null){
  legacyAgain.p.create({preventDefault(){},currentTarget:{name:'Aluno B'}});const bId=new URL(legacyAgain.assigned()).searchParams.get('orbitaProfile'),b=boot(bId);assert.notEqual(aId,bId);assert.equal(b.p.local.length,0);assert.equal(b.p.list().length,3);
  // Unknown links don't silently select a new unknown workspace; app guard prevents DB opening.
  const unknown=boot('c'.repeat(32));assert(unknown.p.invalidRoute);unknown.p.boot();assert(unknown.modal().title.includes('não encontrado'));
- await old.p.bindDrive('account-one');await a.p.bindDrive('account-two');await assert.rejects(()=>b.p.bindDrive('account-one'),/outro espaço/);await assert.rejects(()=>a.p.bindDrive('account-three'),/outra conta/);assert(await a.p.bindDrive('account-two'));
+ await old.p.bindDrive('account-one','Conta original');await a.p.bindDrive('account-two','Conta A');assert.equal(old.p.list().find(x=>x.id==='legacy').driveName,'Conta original');assert.equal(a.p.list().find(x=>x.id===aId).driveName,'Conta A');await assert.rejects(()=>b.p.bindDrive('account-one'),/outro espaço/);await assert.rejects(()=>a.p.bindDrive('account-three'),/outra conta/);assert(await a.p.bindDrive('account-two'));
  // A single Web Push registration is owned by one profile at a time.
  assert(await old.p.owner('claim','dev1'));assert(old.p.pushOwned());assert.equal(await a.p.owner('claim','dev2'),false);assert(await old.p.owner('check'));assert(await old.p.owner('release'));assert(await a.p.owner('claim','dev2'));assert(a.p.pushOwned());assert(!old.p.pushOwned());assert.equal(await b.p.owner('claim','dev3'),false);assert(await a.p.owner('release'));assert(await b.p.owner('claim','dev3'));
  // No source data removed during route switch or profile creation.

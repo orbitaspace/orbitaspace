@@ -526,3 +526,18 @@ janelas da Órbita. A operação exige Web Locks e SW 23.2 ativo; uma
 exclusão interrompida deve ser retomada, não reativada. O Drive remoto
 não é apagado. Leia CHECKLIST_23_2.txt e tests/RESULTADOS_23_2.txt.
 Todos os documentos e pendências anteriores mantidos.
+
+FASE 23.3 — ENTRADA POR PERFIS, FOTO E PIN
+Tela inicial "Quem vai estudar?" antes de abrir os dados acadêmicos.
+Selecione o perfil mesmo quando o endereço contém um identificador.
+Foto/nome acadêmico são reaproveitados; novos perfis permitem imagem
+e PIN opcionais. Meu Espaço permite editar identidade e criar/alterar/remover
+PIN, ou Bloquear / trocar perfil. PIN local com derivação PBKDF2 e espera
+após erros, não criptografa dados e não pode ser recuperado ou sincronizado.
+A janela já aberta não é bloqueada automaticamente ao voltar do segundo
+plano: use Bloquear / trocar perfil ao compartilhar o aparelho.
+Cada perfil segue conectado a sua própria conta Google Drive (autorização
+opcional; vínculo local validado; nenhuma mistura de contas). Assegure
+backups externos. Termos e política-base ajustados para descrever o PIN.
+Leia CHECKLIST_23_3.txt e tests/RESULTADOS_23_3.txt. Preserve o arquivo de
+verificação Google e confira alterações próprias antes de publicar.

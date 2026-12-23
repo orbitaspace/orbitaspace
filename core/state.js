@@ -65,6 +65,7 @@
           try{(globalThis.Profile23?.local??localStorage).setItem('orbita_v2_active_sem', 'ALL')}catch{}
         }
 
+        globalThis.Profile23?.syncCard?.();
         UI.syncHeaderAndBadges();
       },
 

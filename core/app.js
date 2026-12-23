@@ -52,9 +52,11 @@
       },
 
       async init() {
-        if(document.getElementById('profile23Active')&&!globalThis.Profile23){this.showLoadError('Espaços locais indisponíveis; nenhum banco de dados foi aberto.',true);return;}
+        if(document.getElementById('profile23Active')&&!globalThis.Profile23){const message=document.getElementById('profileGateMessage');if(message)message.textContent='Espaços locais indisponíveis. Confira as permissões de armazenamento e recarregue. Nenhum banco foi aberto.';else this.showLoadError('Espaços locais indisponíveis; nenhum banco de dados foi aberto.',true);return;}
+        if(globalThis.Profile23?.gateEnabled&&!Profile23.entryAllowed){Profile23.startGate();return;}
         if(globalThis.Profile23?.invalidRoute){Profile23.boot();return;}
         if(globalThis.Profile23?.acquire&&!await Profile23.acquire()){Profile23.blocked();return;}
+        document.body.classList.remove('profile-locked');
         ThemeManager.init();
         UI.initNavigation();
         if(typeof Interface17!=='undefined')Interface17.init();
@@ -65,6 +67,7 @@
         try {
           await DB.init();
           await State.reloadAll();
+          if(globalThis.Profile23?.seedProfile)await Profile23.seedProfile();
           StudyStation.init();
           Flashcards.init();
           Alerts.init();

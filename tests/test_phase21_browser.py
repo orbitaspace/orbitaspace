@@ -1,6 +1,7 @@
 """End-to-end UI, IDB and SW fixture; requires a real Chromium binary."""
 import os,threading,http.server
 from playwright.sync_api import sync_playwright
+from profile_gate_helper import enter_test_profile
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
 server=http.server.ThreadingHTTPServer(('127.0.0.1',8765),Quiet)
@@ -12,6 +13,7 @@ try:
     context.route('https://**/*',lambda r:r.abort())
     page=context.new_page()
     page.goto('http://127.0.0.1:8765/index.html')
+    enter_test_profile(page)
     page.wait_for_function('DB.db && State.config && CalendarPopups.started')
     page.wait_for_function('navigator.serviceWorker.controller!==null',timeout=120000)
     page.evaluate("""async()=>{const day=Utils.todayISO(),title='Prazo importante <x>',v={id:'planning_test21',kind:'task',title,date:day,start:'23:59',repeat:'none',popupEnabled:'on',popupLead:10080};await Planning.commit(null,v);await Planning.commit(null,{...v,id:'planning_not21',title:'Sem popup',popupEnabled:'off'});Planning.day=day;App.navigate('planner');}""")
