@@ -2,7 +2,7 @@
       toggleNavigation() {
         if (matchMedia('(min-width: 961px)').matches) {
           const collapsed = document.body.classList.toggle('nav-collapsed');
-          try { localStorage.setItem('orbita_nav_collapsed', String(collapsed)); } catch (_) {}
+          try { (globalThis.Profile23?.local??localStorage).setItem('orbita_nav_collapsed', String(collapsed)); } catch (_) {}
           this.syncNavigation();
         } else this.toggleSidebar(!document.getElementById('sidebar').classList.contains('open'));
       },
@@ -25,7 +25,7 @@
         if(typeof Interface17!=='undefined')Interface17.sync(State.currentView);
       },
       initNavigation() {
-        try { document.body.classList.toggle('nav-collapsed',localStorage.getItem('orbita_nav_collapsed')==='true'); } catch (_) {}
+        try { document.body.classList.toggle('nav-collapsed',(globalThis.Profile23?.local??localStorage).getItem('orbita_nav_collapsed')==='true'); } catch (_) {}
         const mq = matchMedia('(min-width: 961px)');
         mq.addEventListener('change',()=>this.toggleSidebar(false));
         document.addEventListener('keydown',e=>{if(!e.defaultPrevented && !e.isComposing && e.key==='Escape' && !document.getElementById('genericModal')?.classList.contains('active') && document.getElementById('sidebar').classList.contains('open'))this.toggleSidebar(false);});

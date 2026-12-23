@@ -2,8 +2,8 @@
 const Alerts = {
  key:'orbita_alerts_v1', data:null, filter:'all', running:false, timer:null,
  categories:{event:'Compromissos',task:'Tarefas',study:'Estudos',assessment:'Avaliações',activity:'Atividades',review:'Revisões',project:'Projetos',goal:'Metas',attendance:'Frequência',performance:'Desempenho',system:'Sistema'},
- load(){try{const x=JSON.parse(localStorage.getItem(this.key)||'null');if(x&&Array.isArray(x.items)&&x.prefs)return x;}catch{}return {items:[],prefs:{minutes:1440,disabled:[],quietStart:'22:00',quietEnd:'07:00',native:false},created:Date.now()};},
- save(){try{localStorage.setItem(this.key,JSON.stringify(this.data));return true;}catch{UI.toast('Não foi possível guardar o histórico de notificações neste dispositivo.','warning');return false;}},
+ load(){try{const x=JSON.parse((globalThis.Profile23?.local??localStorage).getItem(this.key)||'null');if(x&&Array.isArray(x.items)&&x.prefs)return x;}catch{}return {items:[],prefs:{minutes:1440,disabled:[],quietStart:'22:00',quietEnd:'07:00',native:false},created:Date.now()};},
+ save(){try{(globalThis.Profile23?.local??localStorage).setItem(this.key,JSON.stringify(this.data));return true;}catch{UI.toast('Não foi possível guardar o histórico de notificações neste dispositivo.','warning');return false;}},
  esc(x){return Utils.escapeHTML(String(x??''));},
  candidates(now=new Date()){
  const out=[], today=Utils.todayISO(), p=this.data.prefs, limit=now.getTime();

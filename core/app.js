@@ -52,6 +52,8 @@
       },
 
       async init() {
+        if(document.getElementById('profile23Active')&&!globalThis.Profile23){this.showLoadError('Espaços locais indisponíveis; nenhum banco de dados foi aberto.',true);return;}
+        if(globalThis.Profile23?.invalidRoute){Profile23.boot();return;}
         ThemeManager.init();
         UI.initNavigation();
         if(typeof Interface17!=='undefined')Interface17.init();
@@ -69,6 +71,7 @@
           if(typeof WebPush22!=='undefined')WebPush22.init();
           GlobalSearch.init();
           this.renderCurrentView();
+          if(globalThis.Profile23)Profile23.boot();
         } catch (err) {
           console.error('Erro na inicialização:', err);
           this.showLoadError('Não foi possível carregar os registros. Nenhuma limpeza automática será executada.',true);
@@ -95,7 +98,7 @@
 
       changeActiveSemester(semId) {
         State.activeSemesterId = semId;
-        try{localStorage.setItem('orbita_v2_active_sem', semId)}catch{}
+        try{(globalThis.Profile23?.local??localStorage).setItem('orbita_v2_active_sem', semId)}catch{}
         UI.syncHeaderAndBadges();
         this.renderCurrentView();
       },

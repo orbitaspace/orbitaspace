@@ -1,6 +1,6 @@
     const State = {
       currentView: 'dashboard',
-      activeSemesterId: (()=>{try{return localStorage.getItem('orbita_v2_active_sem')||'ALL'}catch{return 'ALL'}})(),
+      activeSemesterId: (()=>{try{return (globalThis.Profile23?.local??localStorage).getItem('orbita_v2_active_sem')||'ALL'}catch{return 'ALL'}})(),
       config: null,
       profile: null,
       planning: [],
@@ -62,7 +62,7 @@
 
         if (this.activeSemesterId !== 'ALL' && !this.semesters.some(s => s.id === this.activeSemesterId)) {
           this.activeSemesterId = 'ALL';
-          try{localStorage.setItem('orbita_v2_active_sem', 'ALL')}catch{}
+          try{(globalThis.Profile23?.local??localStorage).setItem('orbita_v2_active_sem', 'ALL')}catch{}
         }
 
         UI.syncHeaderAndBadges();

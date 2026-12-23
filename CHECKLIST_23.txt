@@ -1,0 +1,53 @@
+ÓRBITA SPACE — FASE 23 | CHECKLIST MANUAL SIMPLIFICADO
+40 critérios no máximo (36). Marque somente após testar.
+Faça backup ZIP completo e mantenha a versão 22. Teste com dados fictícios.
+
+A — Instalação e preservação (7)
+[ ] 1. Atualização 23.0 prepara e ativa sem interrupção.
+[ ] 2. Espaço original mantém disciplinas, agenda, flashcards, exercícios e relatórios.
+[ ] 3. PDFs locais, documentos científicos, anotações e progresso preservados.
+[ ] 4. Leitor PDF.js 3.11.174 abre online e offline.
+[ ] 5. Backup/restauração JSON e ZIP preservam o espaço correto.
+[ ] 6. Tema claro/escuro, identidade visual e interface móvel mantidos.
+[ ] 7. Sincronização bidirecional anterior continua funcionando.
+
+B — Acesso e experiência (7)
+[ ] 8. Link público carrega sem conta GitHub/Google.
+[ ] 9. Novo visitante recebe primeiros passos e entra no espaço local.
+[ ] 10. Botão de compartilhar envia apenas a URL pública.
+[ ] 11. Guias de instalação, ajuda e funcionalidades são acessíveis.
+[ ] 12. Política de privacidade e termos acessíveis sem login.
+[ ] 13. Identificação, e-mail real e procedimentos de privacidade revisados.
+[ ] 14. Uso em computador, iPhone e tablet testado.
+
+C — Espaços e proteção de dados (9)
+[ ] 15. Criar segundo espaço vazio sem alterar o original.
+[ ] 16. Cadastrar dados e PDF diferentes em cada espaço.
+[ ] 17. Troca de espaço abre apenas dados e PDFs correspondentes.
+[ ] 18. Busca, preferências, revisão, cronômetro e rascunhos separados.
+[ ] 19. Índice de PDF e arquivos de escrita externos separados.
+[ ] 20. Troca bloqueada em operação/edição ou sessão ativa.
+[ ] 21. Perfil desconhecido não abre automaticamente dados do original.
+[ ] 22. Limpeza do segundo espaço não apaga o original.
+[ ] 23. Backup de um espaço não é restaurado no outro sem ação explícita.
+
+D — Google Drive (5)
+[ ] 24. Segundo e-mail de teste autorizado pelo projeto Google.
+[ ] 25. Cada conta prepara sua pasta privada e própria.
+[ ] 26. Dados/arquivos de diferentes contas não se misturam.
+[ ] 27. Conta Google já vinculada a outro espaço local é recusada.
+[ ] 28. Produção OAuth e exigências Google verificadas antes da divulgação.
+
+E — Notificações públicas opcionais (8)
+[ ] 29. Serviço pessoal Fase 22 continua funcionando.
+[ ] 30. Novo Worker e D1 separados publicados, Cron executando.
+[ ] 31. Dois convites diferentes configurados sem compartilhar segredos.
+[ ] 32. Dois usuários publicam agendas distintas e recebem somente seus avisos.
+[ ] 33. Dispositivo de um não aparece no painel do outro; conflito não sobrescreve.
+[ ] 34. Mesmo navegador respeita uma inscrição Web Push por vez; troca segura.
+[ ] 35. Revogação/exclusão de um convite não afeta outro; desativação confirmada.
+[ ] 36. CPU, limites gratuitos e entrega real validados; modo local/.ics preservado.
+
+Resultados automatizados: tests/RESULTADOS_23.txt. Homologação real,
+produção OAuth, implantação cloud, segurança externa e revisão dos textos
+de publicação não foram executadas pelo desenvolvedor nesta entrega.

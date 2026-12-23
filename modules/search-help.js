@@ -3,9 +3,9 @@ const GlobalSearch = {
  key:'orbita_search_history', category:'Todas', query:'', results:[],
  norm(v){return String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();},
  esc(v){return Utils.escapeHTML(String(v??''));},
- history(){try{const a=JSON.parse(localStorage.getItem(this.key)||'[]');return Array.isArray(a)?a.filter(x=>typeof x==='string').slice(0,12):[];}catch{return [];}},
- remember(q){q=q.trim().slice(0,200);if(!q)return;try{localStorage.setItem(this.key,JSON.stringify([q,...this.history().filter(x=>this.norm(x)!==this.norm(q))].slice(0,12)));}catch{}},
- clear(){try{localStorage.removeItem(this.key);}catch{}this.update();},
+ history(){try{const a=JSON.parse((globalThis.Profile23?.local??localStorage).getItem(this.key)||'[]');return Array.isArray(a)?a.filter(x=>typeof x==='string').slice(0,12):[];}catch{return [];}},
+ remember(q){q=q.trim().slice(0,200);if(!q)return;try{(globalThis.Profile23?.local??localStorage).setItem(this.key,JSON.stringify([q,...this.history().filter(x=>this.norm(x)!==this.norm(q))].slice(0,12)));}catch{}},
+ clear(){try{(globalThis.Profile23?.local??localStorage).removeItem(this.key);}catch{}this.update();},
  index(){const out=[];const add=(r,cat,view,action,title,fields=[],parent='')=>{if(!r||typeof r.id!=='string')return;const sub=State.getSubjectById(r.subjectId);out.push({id:r.id,cat,view,action,title:String(title||'Sem título'),parent,detail:sub?.name||'',text:fields.filter(x=>typeof x==='string'||typeof x==='number').join(' ')});};
  for(const r of State.semesters)add(r,'Semestre','curriculum','openSemesterModal',r.name||r.title,[r.description,r.order]);
  for(const r of State.subjects){add(r,'Disciplina','curriculum','openSubjectModal',r.name,[r.code,r.description,r.syllabus,r.objectives,r.professor,r.prerequisites]);for(const t of r.topics||[])add(t,'Tópico','curriculum','topic',t.title,[r.name,r.code],r.id);}

@@ -1,0 +1,58 @@
+FASE 23 — REVISÃO TÉCNICA DE SEGURANÇA E PRIVACIDADE (ESCOPO LIMITADO)
+Não é laudo de segurança, auditoria independente, pentest ou certificação legal.
+
+CONTROLES CONFERIDOS NA IMPLEMENTAÇÃO
+- Banco original e esquema acadêmico preservados. Cada espaço novo usa
+  nomes específicos nos quatro bancos acadêmico/PDF-índice/arquivos de
+  escrita/ledger de popup, armazenamento local e de sessão.
+- ID do espaço fixado por documento; URL de espaço desconhecido não
+  abre o banco de outro espaço. Nome renderizado com escape HTML.
+- Vínculo Drive por identidade confirmada pela API about; transação
+  local impede associação da mesma conta a espaços locais distintos.
+  Simulações de vínculos; autorização Google real ainda pendente.
+- Tokens Drive continuam em memória; escopo drive.file preservado.
+- A inscrição Web Push de um perfil de navegador tem um único dono
+  por transação IndexedDB; desativação confirmada antes de transferir.
+  Clique de popup direcionado ao espaço de origem. Mensagens gerais
+  contêm apenas data e texto genérico; payload público inclui aparelho.
+- Worker compartilhado novo: autorização por código aleatório exclusivo
+  de 256 bits; hash, não código bruto, persistido no banco. Consultas
+  e junções parametrizadas por conta; endpoint não sobrescrito por
+  outra conta; agendamento CAS; limites, deduplicação, leases, revogação
+  e exclusão em cascata; criptografia Web Push confirmada em teste.
+- Backup/reset atua no espaço ativo; desativação Web Push precede a
+  limpeza acadêmica quando aplicável. Não há exclusão remota implícita.
+- Fronteira entre origem e servidor: CORS é adicional à autenticação,
+  não a substitui; endpoints push HTTPS em lista permitida; sem redireção.
+- Service Worker verifica hashes dos recursos, mantém cache de 22.0 e
+  anteriores, não armazena as respostas autenticadas na cache pública.
+- PDF.js 3.11.174 preservado por compatibilidade. Esta versão é antiga
+  e está na faixa afetada pela CVE-2024-4367. Conferimos e adicionamos
+  regressão estática: todas as chamadas getDocument do leitor, pesquisa
+  e importador passam isEvalSupported:false (mitigação do fornecedor).
+  Isso NÃO equivale a atualização definitiva da dependência ou ausência
+  de outras vulnerabilidades. Recomendada atualização em revisão
+  controlada, com teste real de PDFs e offline, antes de lançamento amplo.
+  Fonte: https://github.com/mozilla/pdf.js/security/advisories/GHSA-wgrm-67xf-hhpq
+
+LIMITAÇÕES E VALIDAÇÕES EXTERNAS
+- Espaços locais não são login, senha ou criptografia: pessoas com acesso
+  ao mesmo perfil do navegador podem abrir outros espaços. Use perfis de
+  navegador/separação do SO para uma verdadeira fronteira de armazenamento.
+  Backup ZIP/JSON não é criptografado. Não compartilhe arquivos pessoais.
+- O serviço compartilhado é por convite. O administrador do D1 conhece
+  os metadados; não é sistema de cadastro público ilimitado. Senha,
+  autenticação central, recuperação de credencial, rate limiting global
+  avançado, alta disponibilidade e revisão independente são possibilidades
+  futuras; não estão declaradas implementadas nesta fase.
+- O código privado compartilhado pelo usuário com terceiros concede
+  acesso à conta de push. Se vazar, revogue e emita novo convite.
+- OAuth produção, exigências Google e contato do controlador de dados
+  devem ser confirmados pelo responsável; os documentos de privacidade
+  e termos são modelos de partida. Leis/políticas e práticas reais
+  precisam de revisão apropriada antes de divulgação ampla.
+- Dependências e módulos anteriores preservados. A auditoria não
+  cobriu exaustivamente todos os caminhos de importação e renderização,
+  todas as bibliotecas de terceiros ou ataques em navegador real.
+- A infraestrutura gratuita tem limites. Deploy e cron Cloudflare,
+  push em aparelhos e OAuth reais não foram validados nesta sessão.

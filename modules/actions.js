@@ -103,7 +103,7 @@
         });
         if (!id) {
           State.activeSemesterId = semId;
-          localStorage.setItem('orbita_v2_active_sem', semId);
+          (globalThis.Profile23?.local??localStorage).setItem('orbita_v2_active_sem', semId);
         }
         UI.closeModal();
         await State.reloadAll();

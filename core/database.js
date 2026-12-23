@@ -9,7 +9,7 @@
 
       async init() {
         return new Promise((resolve, reject) => {
-          const req = indexedDB.open(this.NAME, this.VERSION);
+          const req = indexedDB.open(globalThis.Profile23?.dbName(this.NAME)??this.NAME, this.VERSION);
 
           req.onupgradeneeded = (e) => {
             const db = e.target.result;

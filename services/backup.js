@@ -212,7 +212,7 @@
       confirmResetAll() {
         UI.openModal({
           title: '⚠️ Confirmar Reset Total',
-          bodyHTML: `<p style="font-size:0.9rem;">Isso apagará todos os dados locais salvos neste navegador, incluindo os PDFs. Faça um backup antes e pause a sincronização automática.</p><div class="form-group"><label class="form-label" for="resetPhrase17">Digite APAGAR para confirmar</label><input class="form-control" id="resetPhrase17" autocomplete="off" spellcheck="false"></div>`,
+          bodyHTML: `<p style="font-size:0.9rem;">Isso apagará os dados acadêmicos locais do espaço ativo, incluindo os PDFs. Outros espaços não serão apagados. Faça um backup antes, feche outras janelas deste espaço e pause a sincronização automática.</p><div class="form-group"><label class="form-label" for="resetPhrase17">Digite APAGAR para confirmar</label><input class="form-control" id="resetPhrase17" autocomplete="off" spellcheck="false"></div>`,
           footerHTML: `
             <button class="btn btn-secondary" onclick="UI.closeModal()">Cancelar</button>
             <button class="btn btn-danger" onclick="BackupManager.executeResetAll()">Apagar Tudo</button>
@@ -224,16 +224,18 @@
         if(document.getElementById('resetPhrase17')?.value!=='APAGAR')return UI.toast('Digite APAGAR para confirmar.','warning');
         if(this.restoring||this.exporting||this.resetting||typeof GoogleDrive!=='undefined'&&(GoogleDrive.auto||GoogleDrive.syncBusy||GoogleDrive.storageBusy||GoogleDrive.busy))return UI.toast('Pause a sincronização e aguarde as operações em andamento.','warning');
         this.resetting=true;try{
+        if(globalThis.Profile23&&typeof WebPush22!=='undefined'){try{await WebPush22.reset()}catch(err){UI.toast('Desative Web Push online antes de apagar este espaço. Nenhum registro acadêmico foi apagado.','warning');return;}}
         if(typeof LibraryResearch!=='undefined')LibraryResearch.cancel();
         await DB.replaceAll(Object.fromEntries(DB.STORES.map(n => [n, []])));
         await DB.runMigrations();
         State.activeSemesterId = 'ALL';
-        localStorage.setItem('orbita_v2_active_sem', 'ALL');
+        (globalThis.Profile23?.local??localStorage).setItem('orbita_v2_active_sem', 'ALL');
         UI.closeModal();
         await State.reloadAll();
         App.renderCurrentView();
         let indexCleared=true;if(typeof LocalPDFIndex!=='undefined'){indexCleared=await LocalPDFIndex.purge();LocalPDFIndex.languageData=null;LocalPDFIndex.languageName='eng';LocalPDFIndex.languageKey='eng-local-2019';}
         let sourceCleared=true;try{if(typeof CalendarPopups!=='undefined')await CalendarPopups.reset();if(typeof WritingDraft20!=='undefined')await WritingDraft20.reset();if(typeof WritingSource!=='undefined')await WritingSource.clear();if(typeof WritingSpelling!=='undefined')WritingSpelling.reset()}catch{sourceCleared=false}
+        if(indexCleared&&sourceCleared&&globalThis.Profile23){Profile23.clearPreferences();location.reload();return;}
         UI.toast(indexCleared&&sourceCleared?'Ambiente resetado.':'Dados acadêmicos resetados. Algum armazenamento local derivado (índice PDF, originais de escrita ou dicionários) não pôde ser limpo. Feche outras abas e repita a limpeza.',indexCleared&&sourceCleared?'info':'warning');
         }catch(e){UI.toast('Não foi possível concluir a limpeza: '+e.message,'danger')}finally{this.resetting=false}
       }

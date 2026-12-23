@@ -492,3 +492,17 @@ A entrega após publicação usa Web Push; não depende de manter app aberto.
 Testes de transporte real e publicação Cloudflare permanecem pendentes.
 Preservadas as pendências anteriores. Ver CHECKLIST_22.txt e
 tests/RESULTADOS_22.txt para os limites e validações.
+
+FASE 23 — PREPARAÇÃO PARA LANÇAMENTO PÚBLICO
+Base Fase 22. Perfil original mantém todos os nomes de armazenamento.
+Novos espaços locais têm bancos/chaves independentes; não constituem
+autenticação nem criptografia em equipamento compartilhado. O Drive
+opcional verifica o vínculo da conta com seu espaço (não reutilize a
+mesma conta em espaços independentes). Guia inicial, instalação,
+compartilhamento de URL, documentos iniciais de privacidade/termos.
+Web Push pessoal permanece disponível. Novo serviço compartilhado por
+convites tem banco e Worker separados e um código por usuário; a
+configuração é opcional, não foi publicada automaticamente.
+Leia CONFIGURAR_PUBLICACAO_23.txt e CHECKLIST_23.txt; confirme o contato
+do responsável, revisão de privacidade e configuração OAuth antes de lançar.
+Todas as pendências históricas permanecem. Não há serviço pago ou IA.

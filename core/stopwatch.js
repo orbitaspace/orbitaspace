@@ -7,7 +7,7 @@
 
       init() {
         try {
-          const raw = localStorage.getItem(this.STORAGE_KEY);
+          const raw = (globalThis.Profile23?.local??localStorage).getItem(this.STORAGE_KEY);
           if (raw) {
             const saved = JSON.parse(raw);
             this.elapsedMs = Math.max(0,Number(saved.elapsedMs)||0);
@@ -32,7 +32,7 @@
       },
 
       save() {
-        localStorage.setItem(this.STORAGE_KEY, JSON.stringify({
+        (globalThis.Profile23?.local??localStorage).setItem(this.STORAGE_KEY, JSON.stringify({
           elapsedMs: this.elapsedMs,
           running: this.running,
           lastStartTimestamp: this.lastStartTimestamp,

@@ -27,9 +27,10 @@ const GoogleDrive = (() => {
           const seconds = Number(response.expires_in);
           if (!Number.isFinite(seconds) || seconds <= 0) return finish('Autorização sem validade reconhecida.');
           try {
-            const result = await fetch('https://www.googleapis.com/drive/v3/about?fields=user(displayName)', {headers:{Authorization:'Bearer '+response.access_token},cache:'no-store',signal:timeoutSignal(15000)});
+            const result = await fetch('https://www.googleapis.com/drive/v3/about?fields=user(displayName,permissionId)', {headers:{Authorization:'Bearer '+response.access_token},cache:'no-store',signal:timeoutSignal(15000)});
             if (attempt !== generation) return;
             if (!result.ok) return finish('Google Drive não confirmou o acesso (HTTP '+result.status+').');
+            if(globalThis.Profile23){const identity=await result.json();try{await Profile23.bindDrive(identity?.user?.permissionId)}catch(err){return finish(err.message)}if(attempt!==generation)return;}
             token = response.access_token; expires = Date.now()+Math.max(0,seconds-20)*1000;
             timer = setTimeout(() => {clear(); render(); UI.toast('Autorização Google expirada. Reconecte quando necessário.','info');}, Math.max(0,expires-Date.now()));
             finish('Acesso ao Google Drive confirmado. Nenhum arquivo enviado.','success');
@@ -198,9 +199,9 @@ const GoogleDrive = (() => {
   // Bidirectional academic sync: immutable versions, guarded inbound application.
   const autoKey='orbita-auto0374'; // Novo consentimento para recebimento automático.
   let autoRoot=null;
-  try { autoRoot=sessionStorage.getItem(autoKey)||null; } catch {}
+  try { autoRoot=(globalThis.Profile23?.session??sessionStorage).getItem(autoKey)||null; } catch {}
   let auto=!!autoRoot, syncStatus='Não verificado', retryAt=0, failures=0, lastCheck=null;
-  function saveAuto(root){autoRoot=root;auto=!!root;try{if(root)sessionStorage.setItem(autoKey,root);else sessionStorage.removeItem(autoKey);}catch{}}
+  function saveAuto(root){autoRoot=root;auto=!!root;try{if(root)(globalThis.Profile23?.session??sessionStorage).setItem(autoKey,root);else (globalThis.Profile23?.session??sessionStorage).removeItem(autoKey);}catch{}}
   const diagnostics=()=>({lastCheck, failures, retryAt});
   const canonical = value => Array.isArray(value) ? value.map(canonical) : value && typeof value==='object' ? Object.fromEntries(Object.keys(value).sort().map(k=>[k,canonical(value[k])])) : value;
   function normalized(data) {
@@ -263,10 +264,10 @@ const GoogleDrive = (() => {
       const files=await heads(), latest=files[0];
       // Detect siblings even when a later version exists. Never choose a branch silently.
       const parents=new Set();for(const f of files){const parent=f.appProperties?.orbitaParent;if(parent){if(parents.has(parent))throw Error('Conflito: versões concorrentes no Drive. Preserve as cópias e resolva manualmente.');parents.add(parent);}}
-      const local=await DB.metadataSnapshot(), hash=await digest(local);let base=null;try{base=JSON.parse(localStorage.getItem(key));}catch{}
+      const local=await DB.metadataSnapshot(), hash=await digest(local);let base=null;try{base=JSON.parse((globalThis.Profile23?.local??localStorage).getItem(key));}catch{}
       let remote=null,rhash=null;
       if(latest){if(latest.shared!==false||!(Number(latest.size)>0&&Number(latest.size)<=20*1024*1024))throw Error('Cópia remota inválida ou compartilhada.');remote=await(await req(api+'files/'+encodeURIComponent(latest.id)+'?alt=media')).json();BackupManager.validate(remote);rhash=await digest(remote);}
-      const remember=(id,h)=>localStorage.setItem(key,JSON.stringify({id,hash:h}));
+      const remember=(id,h)=>(globalThis.Profile23?.local??localStorage).setItem(key,JSON.stringify({id,hash:h}));
       if(latest&&hash===rhash){remember(latest.id,hash);return setStatus('Dados acadêmicos em dia.',manual);}
       const sameRemote=base&&base.id===(latest?.id||null), sameLocal=base&&base.hash===hash;
       if(latest&&!sameRemote&&!sameLocal)throw Error('Conflito ou primeira conexão com dados diferentes. Baixe as cópias e compare antes de restaurar.');

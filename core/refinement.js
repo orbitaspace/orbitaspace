@@ -4,8 +4,8 @@ const Interface17 = {
   aliases:{dashboard:'início painel geral home resumo',planner:'agenda calendário planejamento revisão tarefa compromisso',station:'estudo pomodoro cronômetro sessão',contents:'conteúdo atividade assunto aula revisão',curriculum:'disciplina grade semestre tópico',flashcards:'cartões baralho repetição revisão',exercises:'questões prova simulado caderno erros',mastery:'aprendizagem diagnóstico domínio dificuldade',knowledgeMap:'mapa interdisciplinar percurso conexões',library:'biblioteca pdf livro referência leitura',notebook:'anotação notas caderno fichamento',projects:'projeto pesquisa kanban',research:'laboratório experimento protocolo',writing:'artigo redação documento escrita',tools:'calculadora matemática conversor estatística ferramenta',reports:'relatório progresso produtividade gráfico indicadores',grades:'notas avaliação prova média',attendance:'frequência falta presença',automation:'automação metas tempo planejamento',settings:'privacidade configuração backup drive sincronização atualização'},
   normalize(value){return String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').trim()},
   matches(text,query){const q=this.normalize(query);const t=this.normalize(text);return q.split(/\s+/).filter(Boolean).every(word=>t.includes(word))},
-  read(){try{const v=JSON.parse(localStorage.getItem(this.storageKey)||'{}');return v&&typeof v==='object'&&!Array.isArray(v)?v:{}}catch{return {}}},
-  save(){try{localStorage.setItem(this.storageKey,JSON.stringify(this.base))}catch{}},
+  read(){try{const v=JSON.parse((globalThis.Profile23?.local??localStorage).getItem(this.storageKey)||'{}');return v&&typeof v==='object'&&!Array.isArray(v)?v:{}}catch{return {}}},
+  save(){try{(globalThis.Profile23?.local??localStorage).setItem(this.storageKey,JSON.stringify(this.base))}catch{}},
   init(){
     this.nav=document.getElementById('sidebarNav');this.filterInput=document.getElementById('navModuleSearch');
     if(!this.nav||!this.filterInput)return;

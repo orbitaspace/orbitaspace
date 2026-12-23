@@ -1,0 +1,155 @@
+ÓRBITA SPACE — FASE 23 | PREPARAÇÃO PARA LANÇAMENTO PÚBLICO
+Base: Fase 22.0. Versão 23.0. Leia antes de publicar oficialmente.
+
+1. ATUALIZAR SEM PERDER SEUS DADOS
+Exporte um backup ZIP de cada aparelho. Pause a sincronização e finalize
+edições e sessões. Extraia o ZIP de atualização e publique seus arquivos
+na raiz do repositório GitHub Pages existente; não publique backups pessoais.
+Prepare e ative a versão 23 pelas configurações habituais. Não apague o
+armazenamento do site. O espaço "Meu espaço original" usa os mesmos nomes
+de bancos e chaves da Fase 22: não há cópia, migração destrutiva ou conversão
+dos PDFs. Confira seus registros antes de criar espaços adicionais.
+
+2. COMPARTILHAR
+O link público é https://orbitaspace.github.io/orbitaspace/
+Use Meu Espaço > Compartilhar plataforma. Não envie o link com parâmetros
+de um espaço local, backup, chaves privadas ou arquivos pessoais. O botão
+compartilha somente o endereço público. Novos visitantes podem usar a
+plataforma sem conta Google; o acesso online inicial prepara o aplicativo
+offline, e Primeiros passos orienta o uso e a instalação nos aparelhos.
+
+3. ESPAÇOS INDEPENDENTES
+No menu lateral / Meu Espaço / Privacidade e backup há Gerenciar espaços.
+Crie e nomeie um espaço sem dados; faça cadastros, coloque PDFs e use o Drive
+próprio. Troque de espaço após pausar sessões e finalizar operações.
+Os dados antigos ficam no espaço original. Os bancos acadêmicos, índice
+de PDFs, originais de escrita, histórico de entrega, preferências,
+rascunhos, histórico de pesquisa e sessão Drive têm nomes separados.
+Os espaços locais não são uma autenticação. Qualquer pessoa com acesso
+ao mesmo perfil de navegador pode selecionar os espaços ou usar as
+ferramentas do navegador. Para várias pessoas em computador compartilhado,
+use contas distintas do sistema operacional ou perfis de navegador
+distintos. Em um dispositivo novo, crie seu espaço e use sua conta Drive
+ou restaure seu backup. Não restaure dados de terceiros.
+Os espaços locais não recebem senhas e nem são enviados à nuvem por
+si mesmos. O nome do espaço e o registro de vínculo permanecem locais.
+O mesmo identificador de conta Google só pode ser vinculado a um espaço
+por perfil de navegador. Se deseja separar cursos da mesma pessoa,
+recomendamos usar um único espaço com semestres/disciplinas, ou fazer
+backups manuais sem conectar a mesma conta nos espaços diferentes.
+
+4. LIBERAR DRIVE AOS COLEGAS / PUBLICO
+Acesse https://console.cloud.google.com/ e selecione o projeto OAuth
+já utilizado pela Órbita. Não crie outro Client ID sem necessidade:
+a origem é https://orbitaspace.github.io, e o cliente Web existente
+continua sendo utilizado pelo aplicativo.
+Google Auth Platform > Audience (Público-alvo): confirme External.
+Para beta, permaneça em Testing e adicione os e-mails de teste (até 100).
+Para distribuição ampla, revise Branding, Data Access e Audience,
+publique o aplicativo em produção e cumpra as exigências apresentadas
+pelo Google, inclusive eventual verificação da marca e domínio.
+Escopo atual: https://www.googleapis.com/auth/drive.file
+Não adicione acesso a todos os arquivos do Drive.
+Na tela Branding, configure o nome e ícone da Órbita, a página inicial
+pública, e os links:
+ https://orbitaspace.github.io/orbitaspace/privacidade.html
+ https://orbitaspace.github.io/orbitaspace/termos.html
+Confirme o e-mail de suporte real, identificação e contato do responsável
+nos textos acima antes de publicar oficialmente. Os documentos são
+modelos iniciais e não constituem parecer jurídico nem certificação LGPD.
+Siga as exigências do painel; apenas publicar o site GitHub não publica
+o aplicativo OAuth. Não compartilhamos nem alteramos sua conta Google.
+Teste uma segunda conta autorizada, confira que as pastas privadas são
+diferentes e que os dois usuários não veem os dados um do outro.
+O Drive é opcional; temporariamente pode oferecer o uso local e backup.
+
+5. NOTIFICAÇÕES INDEPENDENTES — SERVIÇO COMPARTILHADO POR CONVITE
+O Worker pessoal da Fase 22 continua compatível; NÃO o substitua pelo
+novo código usando o mesmo banco. Sua configuração pessoal não precisa
+mudar. Se quiser simplificar o acesso aos colegas, use um Worker novo
+e um banco D1 novo (push-public/schema.sql e push-public/worker.mjs).
+Não é obrigatório configurar este serviço para usar a Órbita.
+
+5.1. Faça em https://dash.cloudflare.com/ no plano Free.
+- Crie um D1 "orbita-notificacoes" e execute push-public/schema.sql.
+- Crie um Worker "orbita-notificacoes" (Hello World); substitua o código
+  principal pelo conteúdo INTEGRAL de push-public/worker.mjs.
+- Vincule o banco com nome de variável DB.
+- Gere as chaves VAPID em Agenda > Notificações com app fechado >
+  Gerar chaves para configurar serviço. Utilize NOVAS chaves para esse
+  serviço compartilhado (não as do seu Worker pessoal). Guarde a chave
+  privada VAPID_PRIVATE_JWK como Secret no novo Worker. Não é necessário
+  configurar PAIRING_TOKEN global neste Worker: cada conta terá um código
+  aleatório próprio armazenado no banco apenas como hash SHA-256.
+- Configure Cron Trigger */2 * * * *; salve/deploy. O padrão de origem
+  autorizado é o site GitHub da Órbita; se mudar, ajuste ALLOWED_ORIGIN.
+- Copie a URL HTTPS *.workers.dev do novo Worker.
+- Se preferir CLI, push-public/wrangler.toml é um modelo com ID D1
+  por substituir. Não publique segredos em código ou GitHub.
+
+5.2. Para convidar uma pessoa (um código por pessoa, não por aparelho):
+- Abra a ferramenta push-public/gerar_convite.html em navegador que
+  permita WebCrypto; alternativamente, execute gerar_convite.py com
+  Python 3 local. Clique Gerar novo código. Nada é transmitido pelo
+  gerador. Copie o SQL de criação e execute na console do seu D1.
+- Entregue por canal privado somente o endereço do Worker e o código
+  de conexão daquela pessoa. Guarde o identificador da conta no seu
+  controle administrativo privado, não no GitHub. Nunca compartilhe
+  a chave VAPID privada. Não reutilize um código entre pessoas.
+- Cada pessoa entra na Agenda > Notificações com app fechado, cola
+  a URL e o próprio código, confirma e autoriza no aparelho. Pode
+  repetir com o mesmo código em seus próprios aparelhos.
+- A conta de cada pessoa tem uma agenda, dispositivos e histórico de
+  tentativas próprios. O serviço não autoriza acesso arbitrário à
+  conta alheia; o código funciona como credencial secreta.
+- No iPhone/iPad, adicione à tela de início (16.4+) e abra pelo ícone.
+  Em cada perfil de navegador há apenas UMA inscrição Web Push ativa
+  para a Órbita. Se trocar o espaço local, desative o Web Push no espaço
+  anterior online antes de ativar o outro. Para duas pessoas com push
+  simultâneo no mesmo computador, use perfis de navegador separados.
+  Se a permissão for negada, desative a reserva ou use o modo interno.
+- Marque um compromisso fictício importante, confirme a publicação,
+  clique Agendar teste em 1 minuto e troque de aplicativo. Teste as
+  duas contas simultaneamente e compare se recebem apenas seus avisos.
+  O status indica aceitação do provedor, não garantia de exibição.
+
+5.3. Segurança, administração, revogação e custos
+- O cadastro de notificações compartilhadas é por convite para limitar
+  abuso e proteger a cota. Não há registro público irrestrito, sistema
+  de senha, login central ou recuperação automática do código.
+- Para revogar, execute o SQL de revogação gerado (enabled=0).
+  Para excluir todos os metadados daquela conta, após confirmação do
+  titular, execute o SQL de exclusão indicado (cascata no banco).
+  O operador do D1 consegue ver metadados mínimos de prazos e inscrições,
+  sem acesso aos títulos acadêmicos ou PDFs pelo serviço push.
+- Monitore a cota gratuita e os logs. Um cron verifica no máximo 4
+  envios por ciclo para todas as contas juntas; lotes podem atrasar.
+  Cada conta até 12 aparelhos e até 1.200 prazos na janela de 90 dias.
+  O teste de push tem intervalo de 5 minutos por aparelho. Não ative
+  plano pago sem desejar. A CPU/latência e cotas reais devem ser
+  conferidas no plano Free; não existe promessa de uso público ilimitado.
+- O serviço não sincroniza Drive com o aplicativo fechado. Alterações
+  só chegam à agenda de push depois de publicação confirmada online.
+  O serviço Web Push e o sistema operacional podem atrasar ou falhar.
+  Os popups locais e exportação .ics permanecem alternativas.
+- Se a conta ou a inscrição mudar, desative primeiro a anterior; em
+  caso de falha de desativação, bloqueie permissão no sistema até
+  confirmar. Um envio antigo já aceito pelo provedor não é revogável.
+
+6. BETA RESPONSÁVEL E PUBLICAÇÃO
+Use pelo menos dois usuários de teste em dispositivos independentes,
+incluindo uma conta Google diferente da sua. Siga CHECKLIST_23.txt.
+Complete o contato e a identificação do responsável na política de
+privacidade e termos, adapte ao tratamento real, reveja uso limitado
+da API Google e confirme os procedimentos para solicitações dos usuários.
+Recomenda-se revisão de segurança externa e orientação jurídica adequada
+antes de disponibilizar a plataforma a um público amplo, além de conferir
+as cotas gratuitas e as condições dos serviços. Não considere testes
+simulados uma homologação de produção.
+Referências:
+https://support.google.com/cloud/answer/15549945
+https://developers.google.com/identity/protocols/oauth2/production-readiness/policy-compliance
+https://developers.google.com/workspace/drive/api/guides/api-specific-auth
+https://developers.cloudflare.com/workers/platform/limits/
+https://developers.cloudflare.com/d1/platform/pricing/
+https://www.gov.br/anpd/pt-br/assuntos/titular-de-dados

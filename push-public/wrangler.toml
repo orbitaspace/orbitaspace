@@ -1,0 +1,12 @@
+name = "orbita-notificacoes"
+main = "worker.mjs"
+compatibility_date = "2025-12-01"
+[vars]
+ALLOWED_ORIGIN = "https://orbitaspace.github.io"
+VAPID_SUBJECT = "https://orbitaspace.github.io/orbitaspace/"
+[[d1_databases]]
+binding = "DB"
+database_name = "orbita-notificacoes"
+database_id = "SUBSTITUA_PELO_ID_D1"
+[triggers]
+crons = ["*/2 * * * *"]
