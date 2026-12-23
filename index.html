@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Órbita Space 3.0 — Fase 20 · 20.0</title>
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/orbita-32.png?v=200" />
+  <title>Órbita Space 3.0 — Fase 22 · 22.0</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/orbita-32.png?v=220" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="apple-touch-icon" href="assets/icons/orbita-180.png?v=200" />
+  <link rel="apple-touch-icon" href="assets/icons/orbita-180.png?v=220" />
   <meta name="theme-color" content="#f5f6fc" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Órbita Space" />
@@ -14,10 +14,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <!-- JSZip para Backup Completo ZIP (dados + PDFs binários) -->
-  <script src="assets/vendor/jszip.min.js?v=200" defer></script>
+  <script src="assets/vendor/jszip.min.js?v=220" defer></script>
   <!-- PDF.js para renderização avançada de PDF com fallback nativo iframe -->
   <script src="assets/vendor/pdfjs-3.11.174/pdf.min.js" defer></script>
-  <link rel="stylesheet" href="styles/main.css?v=200" />
+  <link rel="stylesheet" href="styles/main.css?v=220" />
 </head>
 <body>
   <a class="skip-link" href="#viewContainer">Ir para o conteúdo principal</a>
@@ -29,7 +29,7 @@
     <aside id="sidebar" class="sidebar" aria-label="Navegação Principal">
       <div class="sidebar-header">
         <div class="brand">
-          <img class="brand-icon" src="assets/icons/orbita-192.png?v=200" alt="órbita logo" />
+          <img class="brand-icon" src="assets/icons/orbita-192.png?v=220" alt="órbita logo" />
           <div>
             <span class="brand-name">Órbita Space</span><small class="brand-subtitle">Plataforma Acadêmica</small>
           </div>
@@ -118,7 +118,7 @@
       <button class="nav-item" id="pwaInstallButton" type="button" style="margin:8px 12px;flex-shrink:0" onclick="OrbitaPWA.install()">Instalar aplicativo</button>
       <div class="aurora-theme" role="group" aria-label="Tema da plataforma"><button type="button" onclick="ThemeManager.apply('light')" aria-label="Tema claro" data-theme-choice="light">☀ Claro</button><button type="button" onclick="ThemeManager.apply('dark')" aria-label="Tema escuro" data-theme-choice="dark">☾ Escuro</button></div>
       <div class="sidebar-footer">
-        <span>Órbita Space 3.0 • 20.0</span>
+        <span>Órbita Space 3.0 • 22.0</span>
         <span style="color:var(--success);font-weight:600;">● Dados locais</span>
       </div>
     </aside>
@@ -184,73 +184,76 @@
   <!-- TOAST CONTAINER -->
   <div id="toastContainer" class="toast-container" aria-live="polite" aria-relevant="additions"></div>
 
-  <script src="core/utils.js?v=200"></script>
-<script src="core/stopwatch.js?v=200"></script>
-<script src="core/theme.js?v=200"></script>
-<script src="core/database.js?v=200"></script>
-<script src="core/state.js?v=200"></script>
-<script src="core/ui.js?v=200"></script>
-<script src="modules/pdf-reader.js?v=200"></script>
-<script src="modules/planning.js?v=200"></script>
-<script src="modules/notifications.js?v=200"></script>
-<script src="modules/views.js?v=200"></script>
-<script src="modules/actions.js?v=200"></script>
+  <script src="core/utils.js?v=220"></script>
+<script src="core/stopwatch.js?v=220"></script>
+<script src="core/theme.js?v=220"></script>
+<script src="core/database.js?v=220"></script>
+<script src="core/state.js?v=220"></script>
+<script src="core/ui.js?v=220"></script>
+<script src="modules/pdf-reader.js?v=220"></script>
+<script src="modules/planning.js?v=220"></script>
+<script src="modules/notifications.js?v=220"></script>
+<script src="modules/calendar-popups.js?v=220"></script>
+<script src="modules/web-push22.js?v=220"></script>
+<script src="modules/views.js?v=220"></script>
+<script src="modules/actions.js?v=220"></script>
 <script src="https://accounts.google.com/gsi/client" async></script>
-<script src="services/google-drive.js?v=200"></script>
-<script src="services/backup.js?v=200"></script>
-<script src="services/integrity.js?v=200"></script>
-<script src="services/detached-pdfs.js?v=200"></script>
-<script src="modules/search-help.js?v=200"></script>
-<script src="modules/learning.js?v=200"></script>
-<script src="modules/content-learning.js?v=200"></script>
-<script src="modules/study-station.js?v=200"></script>
-<script src="modules/study-ledger.js?v=200"></script>
-<script src="modules/productivity.js?v=200"></script>
-<script src="modules/fsrs.js?v=200"></script>
-<script src="modules/flashcards.js?v=200"></script>
-<script src="modules/review-center.js?v=200"></script>
-<script src="modules/math-local.js?v=200"></script>
-<script src="assets/vendor/mathjax-tex-svg.js?v=200"></script>
-<script src="modules/exercises.js?v=200"></script>
-<script src="modules/equation-editor.js?v=200"></script>
-<script src="modules/mastery.js?v=200"></script>
-<script src="modules/mastery-analytics.js?v=200"></script>
-<script src="modules/adaptive.js?v=200"></script>
-<script src="modules/knowledge-map.js?v=200"></script>
-<script src="modules/interdisciplinary.js?v=200"></script>
-<script src="modules/adaptive-review.js?v=200"></script>
-<script src="modules/library-advanced.js?v=200"></script>
-<script src="modules/reader-studio.js?v=200"></script>
-<script src="modules/bibliography.js?v=200"></script>
-<script src="assets/vendor/ocr/tesseract.min.js?v=200"></script>
-<script src="modules/pdf-index.js?v=200"></script>
-<script src="modules/library-research.js?v=200"></script>
-<script src="modules/bibliography-integration.js?v=200"></script>
-<script src="modules/academic-math.js?v=200"></script>
-<script src="modules/academic-tools.js?v=200"></script>
-<script src="modules/academic-workspace.js?v=200"></script>
-<script src="modules/academic-tools-integration.js?v=200"></script>
-<script src="modules/research-lab.js?v=200"></script>
-<script src="modules/research-integration.js?v=200"></script>
-<script src="modules/writing-model.js?v=200"></script>
-<script src="modules/word-math.js?v=200"></script>
-<script src="modules/writing-export.js?v=200"></script>
-<script src="modules/scientific-writing.js?v=200"></script>
-<script src="modules/writing-interface.js?v=200"></script>
-<script src="modules/writing-import.js?v=200"></script>
-<script src="modules/writing-spelling.js?v=200"></script>
-<script src="modules/writing-large20.js?v=200"></script>
-<script src="modules/writing-spell20.js?v=200"></script>
-<script src="modules/academic-automation.js?v=200"></script>
-<script src="modules/automatic-map.js?v=200"></script>
-<script src="modules/unified-reports.js?v=200"></script>
-<script src="modules/history-portability.js?v=200"></script>
-<script src="modules/consolidation.js?v=200"></script>
-<script src="modules/research-archive.js?v=200"></script>
-<script src="modules/technical-audit.js?v=200"></script>
-<script src="modules/help-guides.js?v=200"></script>
-<script src="core/refinement.js?v=200"></script>
-<script src="core/app.js?v=200"></script>
-<script src="core/pwa.js?v=200"></script>
+<script src="services/google-drive.js?v=220"></script>
+<script src="services/backup.js?v=220"></script>
+<script src="services/integrity.js?v=220"></script>
+<script src="services/detached-pdfs.js?v=220"></script>
+<script src="modules/search-help.js?v=220"></script>
+<script src="modules/learning.js?v=220"></script>
+<script src="modules/content-learning.js?v=220"></script>
+<script src="modules/study-station.js?v=220"></script>
+<script src="modules/study-ledger.js?v=220"></script>
+<script src="modules/productivity.js?v=220"></script>
+<script src="modules/fsrs.js?v=220"></script>
+<script src="modules/flashcards.js?v=220"></script>
+<script src="modules/review-center.js?v=220"></script>
+<script src="modules/math-local.js?v=220"></script>
+<script src="assets/vendor/mathjax-tex-svg.js?v=220"></script>
+<script src="modules/exercises.js?v=220"></script>
+<script src="modules/equation-editor.js?v=220"></script>
+<script src="modules/mastery.js?v=220"></script>
+<script src="modules/mastery-analytics.js?v=220"></script>
+<script src="modules/adaptive.js?v=220"></script>
+<script src="modules/knowledge-map.js?v=220"></script>
+<script src="modules/interdisciplinary.js?v=220"></script>
+<script src="modules/adaptive-review.js?v=220"></script>
+<script src="modules/library-advanced.js?v=220"></script>
+<script src="modules/reader-studio.js?v=220"></script>
+<script src="modules/bibliography.js?v=220"></script>
+<script src="assets/vendor/ocr/tesseract.min.js?v=220"></script>
+<script src="modules/pdf-index.js?v=220"></script>
+<script src="modules/library-research.js?v=220"></script>
+<script src="modules/bibliography-integration.js?v=220"></script>
+<script src="modules/academic-math.js?v=220"></script>
+<script src="modules/academic-tools.js?v=220"></script>
+<script src="modules/academic-workspace.js?v=220"></script>
+<script src="modules/academic-tools-integration.js?v=220"></script>
+<script src="modules/research-lab.js?v=220"></script>
+<script src="modules/research-integration.js?v=220"></script>
+<script src="modules/writing-model.js?v=220"></script>
+<script src="modules/word-math.js?v=220"></script>
+<script src="modules/writing-export.js?v=220"></script>
+<script src="modules/scientific-writing.js?v=220"></script>
+<script src="modules/writing-interface.js?v=220"></script>
+<script src="modules/writing-import.js?v=220"></script>
+<script src="modules/writing-spelling.js?v=220"></script>
+<script src="modules/writing-large20.js?v=220"></script>
+<script src="modules/writing-spell20.js?v=220"></script>
+<script src="modules/writing-punctuation.js?v=220"></script>
+<script src="modules/academic-automation.js?v=220"></script>
+<script src="modules/automatic-map.js?v=220"></script>
+<script src="modules/unified-reports.js?v=220"></script>
+<script src="modules/history-portability.js?v=220"></script>
+<script src="modules/consolidation.js?v=220"></script>
+<script src="modules/research-archive.js?v=220"></script>
+<script src="modules/technical-audit.js?v=220"></script>
+<script src="modules/help-guides.js?v=220"></script>
+<script src="core/refinement.js?v=220"></script>
+<script src="core/app.js?v=220"></script>
+<script src="core/pwa.js?v=220"></script>
 </body>
 </html>

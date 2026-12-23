@@ -1,0 +1,33 @@
+FASE 22 — RESULTADOS TÉCNICOS
+Base: Orbita21.zip, SHA-256
+23d815e3e912cf4887fd154998caa1886d6442a4e9fe95f9670a6272955eb7c7.
+
+Executado, após as alterações finais:
+- 55 suítes Node.js, 55 aprovadas, 0 falhas. Incluem regressões de todas
+  as fases anteriores, e testes novos test_web_push_client_22.cjs,
+  test_web_push_server_22.cjs. A primeira verifica agenda mínima,
+  compatibilidade dos hashes, publicação, conflitos e reconciliação,
+  atualização e desativação. VM/DOM/API simuladas.
+- Testes do servidor com banco SQLite real através de adaptador D1,
+  WebCrypto real: criptografia de push RFC 8291 conferida por decriptação
+  independente usando Node crypto; assinatura VAPID verificada;
+  autenticação privada, CORS, restrição de endpoints, CAS, dois
+  dispositivos, agendamento, deduplicação, teste futuro, pausa, exclusão
+  de prazos, retry, horário silencioso e expiração; transporte simulado.
+- Service Worker: teste existente de instalação, hashes, preservação de
+  cache anterior em falhas, offline e clique; inclui evento push simulado.
+- 71 arquivos JavaScript próprios/integração/Worker: node --check OK.
+- 116 hashes SHA-256 do shell verificados; versão 22.0, fallback 21.0 e
+  anteriores; PDF.js 3.11.174 e worker locais preservados.
+- Verificação estrutural, CRC e comparação dos caminhos com Fase 21.
+- Tentativa tests/test_phase21_browser.py: bloqueio no início do
+  Chromium (exit 127, /usr/lib/chromium/chromium ausente). Não houve
+  teste real de UI/navegador nesta versão.
+- Não executados: publicação do Worker e do D1 em conta real, CPU/Cron
+  no Cloudflare Free, aceitação dos provedores externos, entrega de
+  notificações em aparelhos reais, atualização sobre dados reais,
+  sincronização real Google Drive. São validações pendentes.
+- O código-fonte não contém credenciais. Configuração inicial em conta
+  própria e autorização em cada aparelho são obrigatórias. A operação
+  depende do suporte do navegador/SO, internet, quotas e disponibilidade.
+  O cron verifica em intervalos de 2 minutos; não é alarme de precisão.

@@ -1,0 +1,46 @@
+ÓRBITA SPACE — FASE 22 | WEB PUSH PRIVADO
+Checklist manual: 30 critérios. Não marque sem testar.
+Faça backup ZIP, mantenha a versão 21, pause a sincronização e use
+compromissos fictícios nas validações.
+
+A — Instalação e continuidade
+[ ] 1. Atualização 22.0 prepara e instala sem interrupção.
+[ ] 2. Dados anteriores, agenda, escrita científica e flashcards preservados.
+[ ] 3. PDFs abrem online e offline; demais módulos permanecem acessíveis.
+[ ] 4. Google Drive e backups JSON/ZIP continuam funcionando.
+[ ] 5. Interface clara/escura e responsiva; guia Web Push disponível.
+[ ] 6. Popup local e exportação .ics continuam acessíveis.
+
+B — Configuração única
+[ ] 7. Banco D1 e tabela push_schedule preparados.
+[ ] 8. Worker publicado, DB vinculado e os dois segredos configurados.
+[ ] 9. Cron */2 * * * * ativo; UI mostra ciclo recente.
+[ ] 10. Conexão correta verifica; código errado é rejeitado.
+[ ] 11. Sem títulos ou dados acadêmicos na agenda publicada.
+[ ] 12. Primeira publicação e quantidade de lembretes confirmadas.
+
+C — Permissão e recebimento real
+[ ] 13. Computador permite e ativa Web Push.
+[ ] 14. iPhone (16.4+) instalado pela tela de início permite e ativa.
+[ ] 15. Tablet Android permite e ativa.
+[ ] 16. Teste chega ao PC mesmo com janela da Órbita fechada.
+[ ] 17. Teste chega ao iPhone enquanto outro aplicativo está aberto.
+[ ] 18. Teste chega ao Android enquanto outro aplicativo está aberto.
+[ ] 19. Teste de tela bloqueada, quando permitido nas preferências do SO.
+[ ] 20. Tocar no lembrete abre a Órbita no dia marcado.
+
+D — Comportamento e proteção
+[ ] 21. Apenas lembretes importantes geram notificações.
+[ ] 22. Antecedência e horário de prazo correspondem à agenda.
+[ ] 23. Desmarcar, concluir e reagendar retiram/atualizam prazos publicados.
+[ ] 24. Horário silencioso é respeitado e não há popup local duplicado.
+[ ] 25. Alterações offline aguardam confirmação de publicação após reconexão.
+[ ] 26. Conflito de agenda é sinalizado; nenhuma sobrescrita automática.
+[ ] 27. Dispositivos conectados aparecem com estado correto.
+[ ] 28. Desativar um dispositivo impede novos envios a ele; outros permanecem.
+[ ] 29. Desativação offline é sinalizada como pendente; revogar permissão protege.
+[ ] 30. Monitore limites e logs do plano gratuito, inclusive CPU no Cron.
+
+Testes automatizados e restrições: tests/RESULTADOS_22.txt.
+Entrega efetiva em cada aparelho, instalação na conta Cloudflare e
+sincronização real exigem validação do usuário.

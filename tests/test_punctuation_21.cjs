@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
+const storage=new Map(),ctx={console,structuredClone,Date,localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},document:{addEventListener(){}},ScientificWriting:{editor(){return 'ortografia'},blockHTML(){return '</div></section>'},btn(x){return x}},WritingSpelling:{prefs:()=>({language:'pt-BR',punctuation:true})},Utils:{uuid:()=>String(Math.random()),escapeHTML:s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}};
+vm.createContext(ctx);for(const f of ['modules/writing-model.js','modules/writing-punctuation.js'])vm.runInContext(fs.readFileSync(f,'utf8'),ctx);const P=vm.runInContext('WritingPunctuation',ctx),M=vm.runInContext('WritingModel',ctx),arr=x=>JSON.parse(JSON.stringify(x));
+let hits=P.matches('No entanto a pesquisa ,com dados ( teste ) e evidências,, foi concluída.','pt-BR');assert(hits.some(x=>x.rule==='connector'&&x.fix===','));assert(hits.some(x=>x.rule==='space-before'&&x.fix===','));assert(hits.some(x=>x.rule==='opening-space'));assert(hits.some(x=>x.rule==='closing-space'));assert(hits.some(x=>x.rule==='repetition'));
+assert(P.matches('Research,results.','en-US').some(x=>x.rule==='space-after'));assert(P.matches('However the experiment was successful.','en-US').some(x=>x.rule==='connector'));
+assert(P.matches('Análise.Segunda frase.','pt-BR').some(x=>x.rule==='sentence-space'));
+assert.equal(P.matches('Use 3,14, 3.14, 09:15, [1,2], https://example.org/test, a@b.com e $x,y$.','pt-BR').length,0);
+assert.equal(P.matches('Não altere reticências...','pt-BR').length,0);
+assert.equal(P.balance('Texto (controle [A]) adequado.'),null);assert.equal(P.balance('Texto (controle.').fix,null);assert.equal(P.balance('Texto ) controle.').rule,'unbalanced');
+const d={blocks:[{id:'a',type:'paragraph',html:'<strong>Pesquisa ,</strong> com dados ( teste ).'},{id:'b',type:'heading',html:'Título ,sem pontuação'},{id:'c',type:'equation',formula:'x,y'}]};
+hits=P.scan(d,'pt-BR');assert(hits.every(h=>h.blockId==='a'));const h=hits.find(x=>x.rule==='space-before');P.replace(d,h);assert(d.blocks[0].html.includes('<strong>Pesquisa,</strong>'));assert.throws(()=>P.replace(d,h),/mudou/);
+let q={blocks:[{id:'x',type:'paragraph',html:'No entanto os dados estão corretos.'}]};let h2=P.scan(q,'pt-BR').find(x=>x.rule==='connector');P.replace(q,h2);assert.equal(q.blocks[0].html,'No entanto, os dados estão corretos.');
+q.blocks[0].html='A amostra (controle e teste';const bal=P.scan(q,'pt-BR').find(x=>x.rule==='unbalanced');assert.throws(()=>P.replace(q,bal),/manual/);
+console.log('PASS: regras PT/EN, exemplos protegidos, reticências, delimitadores, escopo de parágrafo, formatação rica, confirmação e rejeição de trecho obsoleto.');

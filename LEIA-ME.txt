@@ -388,3 +388,107 @@ a validação final em dispositivos físicos e Drive real e a fidelidade
 de formatos arbitrários, OCR completo de português e demais melhorias
 de escrita/relatórios anteriormente registradas. Não se declara encerramento
 de todas as pendências por esta entrega concentrada.
+
+=======================================================================
+FASE 21 — NOTIFICAÇÕES IMPORTANTES E CORRETOR DE PONTUAÇÃO
+=======================================================================
+Atualização final solicitada; base aprovada Orbita20.zip (20.0).
+Versão 21.0, cache orbita-shell-210-v1, preservando 200-v1 e os anteriores.
+Não há alteração de versão do banco acadêmico nem migração destrutiva.
+Os recursos da Fase 20 (Hunspell integral PT-BR e EN-US, PDF.js 3.11.174,
+importação até 1.200 blocos/300 páginas) e pendências históricas permanecem.
+
+COMO ATIVAR OS POPUPS
+1. Abra Agenda & Planejamento > Calendário > Lembretes importantes >
+   Preferências de popup. Ative os avisos neste dispositivo; selecione
+   sistema (ou popup interno quando não disponível) ou somente interno.
+   Pressione Permitir notificações do sistema e Testar popup.
+   Também acessível pela Central de notificações do sino.
+2. Crie/edite um compromisso, tarefa ou estudo. Em Lembrete importante,
+   selecione Marcar como importante e notificar. Configure minutos antes
+   (0 na hora, 60 uma hora, 1440 um dia, 10080 sete dias), e horário do
+   prazo quando não houver início definido (padrão 09:00). Salve.
+3. Para prazo de conteúdo/atividade, revisão individual de conteúdo,
+   avaliação não lançada ou projeto, selecione o dia no calendário e
+   use Marcar lembrete importante. A configuração acompanha a data
+   registrada na origem mesmo se ela mudar. Itens concluídos/revisões
+   removidas, avaliações já lançadas e projetos concluídos não geram popup.
+   Contagens agregadas dinâmicas de flashcards continuam avisos internos.
+4. A estrela assinala os itens e dias importantes. O botão Lembretes
+   importantes mostra os próximos 30 dias. Para cancelar um popup futuro,
+   escolha Não notificar no item, ou desligue todos neste dispositivo.
+   A entrega de cada horário/antecedência/ocorrência é deduplicada no
+   dispositivo pelo IndexedDB; uma alteração de horário/antecedência pode
+   criar um novo agendamento. A seleção acadêmica acompanha backups e
+   sincronização; a permissão do sistema, preferências gerais, estado de
+   entrega e horário silencioso são específicos do dispositivo. As
+   categorias de notificação da Central continuam apenas no histórico.
+5. Popups vencidos podem aparecer ao retornar à plataforma até 24 horas
+   após o prazo, desde que marcados, não finalizados e não entregues.
+   O aplicativo verifica em intervalos de 15 segundos quando consegue
+   executar. A frequência real depende de suspensão, energia e navegador.
+   Por padrão, a notificação do sistema oculta o título (privacidade);
+   habilite detalhes se desejar. O clique abre o dia do calendário.
+
+CELULAR, TABLET E COMPUTADOR / COM A ÓRBITA FECHADA
+- Use HTTPS (a publicação GitHub Pages já usa). Em cada aparelho, autorize
+  notificações e confira as configurações de notificações do SO/navegador.
+  No iPhone/iPad compatível, adicione à tela de início antes de autorizar.
+- A API Notifications do Service Worker mostra alertas do sistema se
+  houver permissão e o aplicativo estiver conseguindo executar. Sem
+  servidor de push, não existe alarme web confiável quando o navegador
+  fecha ou suspende a aplicação, inclusive com a tela bloqueada.
+- Para obter avisos por meio do calendário do dispositivo, use o botão
+  .ics do item, ou exporte os próximos 30 dias de lembretes marcados.
+  Importe/abra o arquivo no Apple Calendar, Google Agenda ou calendário
+  compatível, e confira se o respectivo alarme foi importado/ativado.
+  A transferência é manual e não sincroniza mudanças posteriores: se
+  editar/excluir na Órbita, atualize também o calendário externo. Evite
+  reimportações cegas. Não há envio a serviços externos pela Órbita.
+  A exportação usa evento com horário local e alarme VALARM, UID estável
+  por ocorrência e quebra de linhas UTF-8. O calendário pode não importar
+  alertas da mesma forma, e suas próprias permissões continuam necessárias.
+  Referências: MDN Push API/Offline and background operation;
+  WebKit Web Push for Web Apps on iOS and iPadOS (16.4+).
+
+CORRETOR DE PONTUAÇÃO
+- Escrita científica > abrir documento > Revisar pontuação. Usa o mesmo
+  idioma selecionado para ortografia. Em Preferências, "Mostrar sugestões
+  de pontuação enquanto escrevo" permite ligar ou desligar o indicador
+  no parágrafo; a revisão manual continua disponível.
+- Analisa espaços antes/depois de sinais, repetição de sinais, espaços
+  em delimitadores, possíveis vírgulas após alguns conectivos de abertura,
+  ponto final em parágrafo longo e delimitadores sem par. Preserva
+  formatação inline; sugestões são confirmadas individualmente, ignoradas
+  ou localizadas no editor. Um delimitador sem par exige análise manual.
+  Revisa somente parágrafos, não títulos, fórmulas, tabelas ou gráficos;
+  protege padrões frequentes de URLs, e-mails, números decimais, horários,
+  citações numéricas, DOI e fórmulas delimitadas. Não é corretor
+  sintático/gramatical integral: vírgulas semânticas e contexto acadêmico
+  exigem julgamento humano. Sem IA, serviços pagos ou envio de textos.
+- Exemplos: "No entanto os resultados..." sugere "No entanto, os
+  resultados..."; "pesquisa ,com dados" sugere retirar o espaço antes
+  da vírgula e inserir um após; "( teste )" sugere "(teste)"; "(controle"
+  aponta a abertura sem fechamento. Em inglês, "However the results..."
+  sugere a vírgula após However. Os dicionários Hunspell permanecem.
+
+Ver CHECKLIST_21.txt e tests/RESULTADOS_21.txt. Permanecem pendentes
+a validação em dispositivos físicos, entrega de notificações pelo SO
+e calendários externos, instalação publicada e sincronização real.
+A entrega representa o encerramento solicitado, não implica conclusão
+de todas as pendências históricas ou validações externas não realizadas.
+
+FASE 22 — WEB PUSH PRIVADO (notificações com a Órbita fechada)
+Base 21.0, sem alteração do esquema acadêmico. Inclui serviço independente
+Cloudflare Worker + D1, com configuração pessoal pelo plano Free. Leia
+CONFIGURAR_WEB_PUSH.txt antes de ativar; o ZIP não provisiona o serviço
+automaticamente. Publicação do frontend por GitHub Pages permanece igual.
+Prefira popup local ou exportação .ics enquanto não configurar o Worker.
+Não modifique segredos em arquivos públicos. O serviço guarda somente
+metadados mínimos de lembretes importantes optativos e subscrições.
+A permissão deve ser concedida em cada aparelho. iPhone/iPad: ícone da tela
+de início. A publicação dos lembretes exige aplicativo aberto e online.
+A entrega após publicação usa Web Push; não depende de manter app aberto.
+Testes de transporte real e publicação Cloudflare permanecem pendentes.
+Preservadas as pendências anteriores. Ver CHECKLIST_22.txt e
+tests/RESULTADOS_22.txt para os limites e validações.

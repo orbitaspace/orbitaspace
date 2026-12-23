@@ -1,0 +1,132 @@
+ÓRBITA SPACE — FASE 22 | COMO RECEBER NOTIFICAÇÕES COM O APP FECHADO
+
+A. O QUE MUDA
+Com esta fase, a Órbita passa a oferecer Web Push através de um serviço
+privado que verifica os prazos marcados em intervalos de dois minutos.
+Depois de configurado, pode avisar mesmo enquanto você usa outro app.
+Não é necessário deixar a Órbita aberta, nem importar cada evento em
+outro calendário. A entrega depende da internet, das permissões do aparelho,
+das políticas do sistema e da disponibilidade do serviço. Não é um alarme
+de precisão garantida. Os avisos não marcados como importantes não são
+publicados. Por privacidade, o popup Web Push não expõe o título acadêmico.
+
+B. PREPARAR A ÓRBITA
+1. Exporte o backup ZIP de seus dados atuais. Atualize a plataforma da forma
+   habitual, publicando os arquivos desta versão na raiz do GitHub Pages.
+   Aguarde o site atualizar; abra a Órbita, prepare/verifique a versão offline
+   22.0 e recarregue. Não apague o armazenamento local.
+2. Em Agenda & Planejamento, encontre Lembretes importantes e clique em
+   Notificações com app fechado. Clique em Gerar chaves para configurar
+   serviço. Serão exibidos PAIRING_TOKEN e VAPID_PRIVATE_JWK.
+   Guarde estes dois valores em local seguro. O segundo é o JSON inteiro,
+   incluindo as chaves e aspas. Não publique os valores no GitHub, não
+   compartilhe em chat e não gere novas chaves para cada aparelho.
+   Gere apenas uma vez para o serviço. É possível fechar a janela após copiar.
+
+C. CRIAR O SERVIÇO GRATUITO (UMA VEZ)
+Use uma conta sua em https://dash.cloudflare.com/ e o plano Free de
+Cloudflare Workers e D1. Não é necessário migrar o site do GitHub Pages,
+   comprar domínio ou configurar IA ou serviços pagos. Não habilite plano
+   pago; confira os limites gratuitos no painel. Os nomes das opções podem
+   variar conforme idioma/versão do painel.
+
+3. Entre em Workers & Pages > D1 (ou Storage & databases > D1).
+   Crie um banco de dados chamado orbita-lembretes.
+   Abra o banco, procure Console / Query e execute os comandos do arquivo
+   push-server/schema.sql deste ZIP. Se a ferramenta aceitar apenas um
+   comando por vez, execute um de cada vez, na ordem do arquivo.
+   A consulta SELECT * FROM push_schedule; deve retornar uma linha id=1
+   revision=0, antes de publicar a primeira agenda.
+4. Em Workers & Pages, crie um Worker (não um projeto Pages), usando
+   o modelo inicial Hello World. Nome sugerido: orbita-lembretes.
+   Abra Edit code, substitua o código do arquivo principal worker.js pelo
+   conteúdo INTEGRAL de push-server/worker.mjs e salve/deploy. É um módulo
+   JavaScript com export default, sem dependências externas.
+5. Nas configurações desse Worker, procure Bindings > Add binding >
+   D1 database. Selecione o banco orbita-lembretes e use o nome exato DB.
+   Salve/deploy.
+6. Em Settings > Variables and Secrets, crie duas variáveis do tipo Secret:
+   PAIRING_TOKEN       = primeiro valor gerado no passo 2
+   VAPID_PRIVATE_JWK   = JSON inteiro gerado no passo 2
+   Não use aspas adicionais em volta do JSON. Salve/deploy.
+   O endereço padrão autorizado já é https://orbitaspace.github.io
+   (sem /orbitaspace/). Se usar um domínio diferente no futuro, configure
+   ALLOWED_ORIGIN com a origem HTTPS exata e VAPID_SUBJECT com a URL HTTPS
+   de contato correspondente.
+7. Em Settings > Triggers ou Cron Triggers, adicione um cron com a expressão:
+   */2 * * * *
+   Confirme. Pode levar alguns minutos para o cron ficar ativo.
+8. Copie a URL pública do seu Worker, que termina em workers.dev; exemplo:
+   https://orbita-lembretes.SEU-SUBDOMINIO.workers.dev
+   Não copie a URL do painel Cloudflare.
+   A abertura direta dessa URL pode não exibir uma página: a interface
+   usa uma API autenticada. Não é necessário instalar Wrangler.
+   Para usuários avançados, push-server/wrangler.toml contém modelo opcional
+   de configuração via CLI. Nunca mova segredos para esse arquivo.
+
+D. ATIVAR EM CADA APARELHO (PC, CELULAR, TABLET)
+9. Abra a Órbita na URL HTTPS original. No iPhone/iPad (iOS/iPadOS 16.4
+   ou posterior), abra Safari > Compartilhar > Adicionar à Tela de Início;
+   depois abra pelo ícone instalado. No Android, use Chrome/aplicativo
+   instalado. No PC, use navegador compatível; pode instalar a PWA.
+   Confirme que a versão 22.0 está ativada e que o modo offline está pronto.
+10. Na janela Notificações com app fechado, cole a URL do passo 8,
+    o PAIRING_TOKEN e um nome (p.ex. iPhone). Pressione Verificar e salvar
+    conexão. Clique em Ativar neste dispositivo. Permita as notificações
+    quando o sistema perguntar; clique novamente em Ativar se solicitado.
+    A preferência geral de notificações será ativada em modo sistema.
+11. Aguarde a confirmação da publicação; o status deve informar a quantidade
+    de lembretes enviados, e o horário do último ciclo quando disponível.
+    Marque um compromisso fictício como importante, com horário futuro.
+    Repita nos demais dispositivos usando a mesma URL e código. Sincronize
+    os dados acadêmicos antes de publicar. Se aparecer conflito de agenda,
+    sincronize pelo Drive primeiro; confira os dados; só então use Publicar
+    agenda atual, confirmando a substituição consciente da agenda remota.
+12. Clique em Agendar teste em 1 minuto. Saia da Órbita e abra outro app.
+    Aguarde o agendamento e o próximo ciclo (normalmente 1–3 minutos,
+    podendo levar mais por propagação, rede ou sistema). Teste em todos
+    os aparelhos. Se não chegar, confira a permissão do SO, modo Foco/
+    Não Perturbe, conexão à internet, cron e logs no painel do Worker.
+    Um status de envio indica aceitação pelo serviço push, não leitura
+    ou exibição garantida no sistema operacional.
+
+E. USO DIÁRIO E LIMITES
+- Só marque o que deseja notificar. Pode desmarcar, concluir ou alterar
+  o prazo. A Órbita publica uma nova agenda automaticamente, quando aberta
+  e online. Confira a confirmação. Alterações offline ou feitas em outro
+  aparelho só afetam o serviço após sincronização e publicação confirmada.
+- Abre a lista de dispositivos e permite desativar ou remover cada um.
+  Desativar Web Push mantém o popup local disponível, se ativado nas
+  preferências. Desativar as notificações gerais também pausa o remoto.
+  Se estiver offline, pode haver desativação pendente; desligue imediatamente
+  a permissão do sistema enquanto não reconectar. Notificações já entregues
+  ao provedor não podem ser revogadas com certeza.
+- A janela publicada cobre 90 dias, até 1.200 lembretes e 12 dispositivos.
+  Abra a Órbita periodicamente para renovar; não há sincronização do Drive
+  ou leitura de dados acadêmicos pelo servidor enquanto a Órbita está fechada.
+- O modo silencioso é respeitado por dispositivo; avisos são adiados até
+  uma janela permitida ou expiram. Reenvios transitórios e deduplicação são
+  tratados; uma falha após o provedor aceitar um envio pode causar repetição
+  remota. Uma tag estável ajuda o sistema a evitar popups repetidos.
+- No plano gratuito, monitore limites de Workers e D1. O cron está limitado
+  a quatro envios por execução para reduzir carga; grandes lotes podem
+  atrasar. A execução de criptografia e CPU no ambiente Cloudflare Free
+  ainda deve ser validada após publicação. Não há promessa de disponibilidade
+  permanente ou custo zero para uso ilimitado. Se o serviço parar, o
+  popup local e a exportação .ics da Fase 21 continuam disponíveis; para
+  usar avisos locais novamente, desative Web Push em conexão confirmada.
+- O servidor recebe somente identificador derivado, data e horários do
+  lembrete importante, além da assinatura/subscrição push e preferências
+  do aparelho (nome, fuso, horário silencioso), sem enviar títulos, PDFs,
+  documentos ou dados de estudo. A URL e o código de conexão ficam locais,
+  fora do backup acadêmico. Guarde o código privado separadamente e não
+  copie backups pessoais para o GitHub.
+- Limpeza/retirada do serviço: desative ou remova os aparelhos e, se não
+  for mais usar, exclua o Worker e o D1 na sua conta. PDFs e dados acadêmicos
+  permanecem na Órbita e no backup.
+
+Referências para conferir suporte e limites:
+https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/
+https://developers.cloudflare.com/workers/platform/limits/
+https://developers.cloudflare.com/d1/platform/pricing/
+https://developer.mozilla.org/en-US/docs/Web/API/PushManager/subscribe

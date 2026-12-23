@@ -233,7 +233,7 @@
         await State.reloadAll();
         App.renderCurrentView();
         let indexCleared=true;if(typeof LocalPDFIndex!=='undefined'){indexCleared=await LocalPDFIndex.purge();LocalPDFIndex.languageData=null;LocalPDFIndex.languageName='eng';LocalPDFIndex.languageKey='eng-local-2019';}
-        let sourceCleared=true;try{if(typeof WritingDraft20!=='undefined')await WritingDraft20.reset();if(typeof WritingSource!=='undefined')await WritingSource.clear();if(typeof WritingSpelling!=='undefined')WritingSpelling.reset()}catch{sourceCleared=false}
+        let sourceCleared=true;try{if(typeof CalendarPopups!=='undefined')await CalendarPopups.reset();if(typeof WritingDraft20!=='undefined')await WritingDraft20.reset();if(typeof WritingSource!=='undefined')await WritingSource.clear();if(typeof WritingSpelling!=='undefined')WritingSpelling.reset()}catch{sourceCleared=false}
         UI.toast(indexCleared&&sourceCleared?'Ambiente resetado.':'Dados acadêmicos resetados. Algum armazenamento local derivado (índice PDF, originais de escrita ou dicionários) não pôde ser limpo. Feche outras abas e repita a limpeza.',indexCleared&&sourceCleared?'info':'warning');
         }catch(e){UI.toast('Não foi possível concluir a limpeza: '+e.message,'danger')}finally{this.resetting=false}
       }

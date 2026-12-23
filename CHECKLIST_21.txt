@@ -1,0 +1,52 @@
+ÓRBITA SPACE — FASE 21 · NOTIFICAÇÕES IMPORTANTES E PONTUAÇÃO
+Validação manual: 32 critérios. Marque somente depois de testar.
+Antes de atualizar, faça backup ZIP completo, pause a sincronização,
+feche edições e mantenha a versão anterior. Use dados fictícios.
+
+A — Atualização e preservação (5)
+[ ] 1. Instala 21.0 sem interrupção; versão anterior preservada em caso de falha.
+[ ] 2. Dados anteriores, documentos, flashcards, agenda e PDFs preservados.
+[ ] 3. PDF.js 3.11.174, leitor e abertura offline funcionam.
+[ ] 4. Interface clara/escura mantém legibilidade.
+[ ] 5. Central de Ajuda contém guias de notificações e pontuação.
+
+B — Marcação individual e calendário (9)
+[ ] 6. Em compromisso novo, lembrete começa como Não notificar.
+[ ] 7. É possível marcar/desmarcar item novo e existente.
+[ ] 8. Prazo de conteúdo/atividade pode ser marcado no próprio calendário.
+[ ] 9. Revisão de conteúdo, avaliação pendente e projeto podem ser marcados.
+[ ] 10. Estrela indica itens/dias marcados.
+[ ] 11. Antecedência de 0, 60, 1440 e 10080 minutos é configurável.
+[ ] 12. Data sem horário usa o horário de prazo escolhido.
+[ ] 13. Recorrências e conclusão por ocorrência funcionam; prazo alterado acompanha a origem.
+[ ] 14. A lista de lembretes importantes apresenta próximos 30 dias.
+
+C — Entrega dos popups (8)
+[ ] 15. Preferências globais começam desligadas; ativar/desativar funciona.
+[ ] 16. Teste de popup interno funciona após selecionar modo interno.
+[ ] 17. Permissão nativa e teste da notificação no computador funcionam.
+[ ] 18. Permissão e teste no iPhone instalado/tela de início funcionam quando compatível.
+[ ] 19. Permissão e teste no tablet Android funcionam quando compatível.
+[ ] 20. Apenas os itens marcados geram popups; outros avisos permanecem na Central.
+[ ] 21. Horário silencioso, privacidade e clicar no popup para abrir o dia funcionam.
+[ ] 22. Não há novo popup repetido por mesma ocorrência/configuração em abas/reabertura.
+
+D — Calendário externo e pontuação (8)
+[ ] 23. Exportar .ics do item e dos próximos 30 dias funciona.
+[ ] 24. Calendário externo importa evento/alarme; verificar notificação com Órbita fechada.
+[ ] 25. Preferências da escrita permitem ligar/desligar indicador de pontuação.
+[ ] 26. Revisar pontuação aponta "pesquisa ,com dados" e sinais repetidos.
+[ ] 27. Sugere vírgula em "No entanto os resultados..." / "However the results...".
+[ ] 28. Identifica espaços em "( teste )" e alerta parêntese sem fechamento.
+[ ] 29. Aplicar/ignorar sugestões funciona sem alterar formatação nem fórmulas.
+[ ] 30. Hunspell PT/EN e revisão de pontuação funcionam offline.
+
+E — Segurança acadêmica (2)
+[ ] 31. Backup/restauração e sincronização bidirecional preservam seleção de lembretes e dados.
+[ ] 32. Importação grande e demais módulos da Fase 20 permanecem operacionais.
+
+IMPORTANTE: a Órbita não possui servidor de push. Para avisos mesmo com
+aplicativo fechado, importe .ics no calendário do dispositivo e confira
+as permissões e os alarmes. Alterações posteriores exigem ajuste manual
+no calendário externo. A pontuação automática é sugestiva e não cobre
+toda a gramática. Os resultados técnicos são separados dos testes manuais.

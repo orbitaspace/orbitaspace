@@ -76,7 +76,7 @@ with sync_playwright() as p:
     print('PASS recuperação IndexedDB e remoção após salvamento',flush=True)
     # Offline load, real Service Worker resource bytes, local spelling and PDF reader.
     status=page.evaluate(r'''async()=>{const reg=await navigator.serviceWorker.ready;return await new Promise((resolve,reject)=>{const ch=new MessageChannel();ch.port1.onmessage=e=>resolve(e.data);reg.active.postMessage({type:'ORB_OFFLINE_STATUS'},[ch.port2]);setTimeout(()=>reject(Error('status timeout')),60000)})}''')
-    assert status=={'version':'20.0','ready':True},status
+    assert status=={'version':'22.0','ready':True},status
     context.set_offline(True)
     page.reload(wait_until='domcontentloaded')
     page.wait_for_function('DB.db && State.config',timeout=45000)

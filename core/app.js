@@ -11,7 +11,7 @@
         try{const e=await navigator.storage?.estimate?.();lines.push(e&&Number.isFinite(e.usage)&&Number.isFinite(e.quota)?`Uso estimado da origem: ${(e.usage/1048576).toFixed(1)} MiB / ${(e.quota/1048576).toFixed(1)} MiB de cota estimada.`:'Estimativa de armazenamento indisponível.');}catch{lines.push('Não foi possível consultar a estimativa.');}
         try{const p=await navigator.storage?.persisted?.();lines.push(p===true?'Armazenamento persistente concedido.':p===false?'Armazenamento persistente não concedido.':'Persistência não informada pelo navegador.');}catch{lines.push('Persistência não pôde ser consultada.');}
         lines.push(typeof Notification==='undefined'?'Notificações nativas não disponíveis neste contexto.':`Permissão de notificações: ${{default:'não solicitada',granted:'concedida',denied:'negada'}[Notification.permission]||'desconhecida'}.`);
-        lines.push('Lembretes internos disponíveis; entrega com aplicativo fechado não garantida. Mantenha backups externos; persistência não substitui backup.');show(lines.join('\n'));
+        lines.push('Lembretes importantes optativos na agenda; para avisos com a Órbita fechada, configure o Web Push privado ou importe o arquivo .ics no calendário do dispositivo. Mantenha backups externos; persistência não substitui backup.');show(lines.join('\n'));
       }
       async function persist(){try{if(!canPersist())return;const ok=await navigator.storage.persist();show(ok?'Persistência concedida. Continue mantendo backups.':'Persistência não concedida pelo navegador. Nenhum dado alterado.');}catch{show('Não foi possível solicitar persistência. Nenhum dado alterado.');}}
       function share(){
@@ -65,6 +65,8 @@
           StudyStation.init();
           Flashcards.init();
           Alerts.init();
+          if(typeof CalendarPopups!=='undefined')CalendarPopups.init();
+          if(typeof WebPush22!=='undefined')WebPush22.init();
           GlobalSearch.init();
           this.renderCurrentView();
         } catch (err) {
@@ -113,6 +115,8 @@
         UI.enhanceControls(container);
         if(typeof Equations!=="undefined")Equations.renderText(container);
         if(typeof Alerts!=='undefined')Alerts.refresh();
+        if(typeof CalendarPopups!=='undefined')void CalendarPopups.refresh();
+        if(typeof WebPush22!=='undefined')WebPush22.schedule();
         if(typeof MasteryAnalytics!=='undefined')void Promise.resolve(MasteryAnalytics.auto()).catch(err=>console.warn('Histórico automático:',err));
         if(typeof Interface17!=='undefined')Interface17.restoreFocus(container,snap);
         }catch(err){console.error('Falha ao abrir módulo:',err);this.showLoadError('Não foi possível abrir esta área agora.');}

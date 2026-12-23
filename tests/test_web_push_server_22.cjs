@@ -1,0 +1,37 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),{DatabaseSync}=require('node:sqlite'),cryptoNode=require('node:crypto');
+(async()=>{
+ const W=await import('../push-server/worker.mjs'),db=new DatabaseSync(':memory:');db.exec(fs.readFileSync('push-server/schema.sql','utf8'));
+ // Actual SQLite statements and transactions; adapter models Cloudflare's D1 interface.
+ const D1={prepare(sql){let args=[];return {bind(...v){args=v;return this},async first(){return db.prepare(sql).get(...args)||null},async all(){return {results:db.prepare(sql).all(...args)}},async run(){const result=db.prepare(sql).run(...args);return {meta:{changes:Number(result.changes)}}}}},async batch(stmts){db.exec('BEGIN');try{const out=[];for(const s of stmts)out.push(await s.run());db.exec('COMMIT');return out}catch(e){db.exec('ROLLBACK');throw e}}};
+ const signing=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']),privateJwk=await crypto.subtle.exportKey('jwk',signing.privateKey),publicJwk=await crypto.subtle.exportKey('jwk',signing.publicKey);
+ const env={DB:D1,PAIRING_TOKEN:W.b64(crypto.getRandomValues(new Uint8Array(32))),VAPID_PRIVATE_JWK:JSON.stringify(privateJwk),ALLOWED_ORIGIN:'https://orbitaspace.github.io',VAPID_SUBJECT:'https://orbitaspace.github.io/orbitaspace/'};
+ const NOW=Date.parse('2026-12-23T12:00:00Z'),day='2026-12-23',url='https://worker.example.workers.dev',id='a'.repeat(32),id2='b'.repeat(32),endpoint='https://fcm.googleapis.com/fcm/send/fixture',endpoint2='https://web.push.apple.com/fixture';
+ const recv=cryptoNode.createECDH('prime256v1');recv.generateKeys();const auth=cryptoNode.randomBytes(16),subscription={endpoint,keys:{p256dh:W.b64(recv.getPublicKey()),auth:W.b64(auth)}};
+ const call=async(path,data=null,opts={})=>{const r=await W.api(new Request(url+path,{method:data===null?'GET':'POST',headers:{Authorization:'Bearer '+(opts.secret??env.PAIRING_TOKEN),Origin:opts.origin??env.ALLOWED_ORIGIN,'Content-Type':'application/json'},body:data===null?undefined:JSON.stringify(data)}),env,opts.now??NOW);return {status:r.status,body:await r.json()}};
+ assert.equal((await call('/v1/config',null,{secret:'wrong'})).status,401);assert.equal((await call('/v1/config',null,{origin:'https://evil.invalid'})).status,403);
+ assert.deepEqual((await call('/v1/config')).body,{version:22,publicKey:W.publicKey(privateJwk),limit:1200,horizon:90});
+ for(const bad of ['https://127.0.0.1/path','https://fcm.googleapis.com.evil.invalid/path','https://evil.invalid/path','http://fcm.googleapis.com/path','https://fcm.googleapis.com:8443/path','https://fcm.googleapis.com@evil.invalid/path'])assert(!W.hostAllowed(bad),bad);
+ assert(W.hostAllowed(endpoint)&&W.hostAllowed(endpoint2)&&W.hostAllowed('https://wns2.notify.windows.com/path')&&W.hostAllowed('https://updates.push.services.mozilla.com/wpush/v2/a'));
+ assert.equal((await call('/v1/device',{id,name:'PC',subscription:{...subscription,endpoint:'https://evil.invalid/path'}})).status,400);
+ assert.equal((await call('/v1/device',{id,name:'PC',subscription,quiet:false,timezone:'America/Sao_Paulo'})).status,200);
+ assert.equal((await call('/v1/device',{id:id2,name:'iPhone',subscription:{...subscription,endpoint:endpoint2},quiet:false})).status,200);
+ const job={id:'1'.repeat(64),day,fire:NOW-60000,due:NOW+3600000},later={id:'2'.repeat(64),day,fire:NOW+60000,due:NOW+7200000};
+ let r=await call('/v1/schedule',{revision:0,jobs:[job,later]});assert.equal(r.status,200);assert.equal(r.body.revision,1);assert.equal(r.body.count,2);
+ assert.equal((await call('/v1/schedule',{revision:0,jobs:[job,later]})).body.revision,1);assert.equal((await call('/v1/schedule',{revision:0,jobs:[]})).status,409);
+ assert.equal((await call('/v1/schedule',{revision:1,jobs:[{...job,due:NOW+200*86400000}]})).status,400);
+ const pushes=[];function decrypt(raw){const b=Buffer.from(raw),salt=b.subarray(0,16),rs=b.readUInt32BE(16),size=b[20],as=b.subarray(21,21+size),ciphertext=b.subarray(21+size),shared=recv.computeSecret(as);assert.equal(rs,4096);assert.equal(size,65);
+ const ikm=Buffer.from(cryptoNode.hkdfSync('sha256',shared,auth,Buffer.concat([Buffer.from('WebPush: info\0'),recv.getPublicKey(),as]),32)),cek=Buffer.from(cryptoNode.hkdfSync('sha256',ikm,salt,Buffer.from('Content-Encoding: aes128gcm\0'),16)),nonce=Buffer.from(cryptoNode.hkdfSync('sha256',ikm,salt,Buffer.from('Content-Encoding: nonce\0'),12));
+ const d=cryptoNode.createDecipheriv('aes-128-gcm',cek,nonce);d.setAuthTag(ciphertext.subarray(-16));const plain=Buffer.concat([d.update(ciphertext.subarray(0,-16)),d.final()]);assert.equal(plain.at(-1),2);return JSON.parse(plain.subarray(0,-1).toString())}
+ const transport=async(ep,req)=>{const v=req.headers.Authorization.match(/^vapid t=([^,]+), k=(.+)$/),jwt=v[1],parts=jwt.split('.');assert.equal(v[2],W.publicKey(privateJwk));assert(cryptoNode.verify('sha256',Buffer.from(parts.slice(0,2).join('.')),{key:cryptoNode.createPublicKey({key:publicJwk,format:'jwk'}),dsaEncoding:'ieee-p1363'},Buffer.from(parts[2],'base64url')));const claims=JSON.parse(Buffer.from(parts[1],'base64url').toString());assert.equal(claims.aud,new URL(ep).origin);assert.equal(req.headers['Content-Encoding'],'aes128gcm');assert.equal(req.redirect,'error');const payload=decrypt(req.body);assert(payload.orbitaPush22);assert(!Object.hasOwn(payload,'title'));pushes.push({ep,payload});return new Response(null,{status:201})};
+ let out=await W.tick(env,NOW,transport);assert.equal(out.sent,2);assert.equal(pushes.length,2);assert(pushes.every(x=>x.payload.job===job.id));assert.equal((await W.tick(env,NOW+1000,transport)).sent,0);
+ assert.equal((await call('/v1/pause',{id:id2})).status,200);
+ out=await W.tick(env,NOW+60000,transport);assert.equal(out.sent,1);assert.equal(pushes.at(-1).ep,endpoint);assert.equal(pushes.at(-1).payload.job,later.id);
+ r=await call('/v1/test',{id,day},{now:NOW+2*60000});assert.equal(r.status,200);assert.equal(r.body.scheduledAt,NOW+3*60000);assert.equal((await call('/v1/test',{id,day},{now:NOW+2*60000+1000})).body.scheduledAt,r.body.scheduledAt);
+ out=await W.tick(env,NOW+3*60000,transport);assert.equal(out.sent,1);assert(pushes.at(-1).payload.test);assert.equal((await W.tick(env,NOW+3*60000+1000,transport)).sent,0);
+ // Canceled snapshot plus retry/expiration path.
+ const j3={id:'3'.repeat(64),day,fire:NOW+4*60000,due:NOW+7200000};assert.equal((await call('/v1/schedule',{revision:1,jobs:[j3]})).body.revision,2);assert.equal(db.prepare('SELECT COUNT(*) n FROM push_jobs WHERE test=0').get().n,1);
+ out=await W.tick(env,NOW+4*60000,async()=>new Response(null,{status:429}));assert.equal(out.sent,0);assert.equal(db.prepare('SELECT state FROM push_deliveries WHERE job_id=?').get(j3.id).state,'retry');
+ out=await W.tick(env,NOW+8*60000,async()=>new Response(null,{status:410}));assert.equal(out.sent,0);assert.equal(db.prepare('SELECT enabled FROM push_devices WHERE id=?').get(id).enabled,0);
+ assert(W.quietAt({quiet:1,quiet_start:'22:00',quiet_end:'07:00',timezone:'America/Sao_Paulo',test:0},Date.parse('2026-12-23T03:00:00Z')));assert(!W.quietAt({quiet:1,quiet_start:'22:00',quiet_end:'07:00',timezone:'America/Sao_Paulo',test:1},Date.parse('2026-12-23T03:00:00Z')));
+ console.log('PASS: SQLite real, API privada/CORS, endpoint allowlist, RFC8291 decriptação independente, VAPID assinatura verificada, dois aparelhos, CAS de agenda, test job, deduplicação, pausa, cancelamento, retry e expiração; transporte push simulado.');
+})().catch(e=>{console.error(e);process.exitCode=1});
