@@ -516,3 +516,13 @@ Ao publicar, copie os arquivos sobre o repositório atual; preserve o HTML
 de verificação Google já publicado. Se houver outras alterações próprias
 desde a Fase 23, solicite integração e novos hashes antes da substituição.
 Leia CHECKLIST_23_1.txt e tests/RESULTADOS_23_1.txt.
+
+FASE 23.2 — GERENCIAMENTO SEGURO DOS ESPAÇOS LOCAIS
+Meu Espaço > Gerenciar espaços: backup ZIP, exportação manual de originais
+importados, arquivamento, reativação e exclusão definitiva isolada.
+O espaço original e o que está aberto são protegidos. Para arquivar ou
+excluir outro espaço, desative Web Push nele, abra outro e feche as demais
+janelas da Órbita. A operação exige Web Locks e SW 23.2 ativo; uma
+exclusão interrompida deve ser retomada, não reativada. O Drive remoto
+não é apagado. Leia CHECKLIST_23_2.txt e tests/RESULTADOS_23_2.txt.
+Todos os documentos e pendências anteriores mantidos.

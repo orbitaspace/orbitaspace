@@ -6,10 +6,10 @@
  const LEGACY='legacy', REG='orbita23_profiles_registry', LAST='orbita23_last_profile', PREFIX='orbita23_profile:', PUSH='orbita23_push_owner', OWNER_HINT='orbita23_push_owner_hint', ID=/^[a-f0-9]{32}$/;
  const native=window.localStorage, session=window.sessionStorage;
  const valid=id=>id===LEGACY||typeof id==='string'&&ID.test(id);
- const initial=[{id:LEGACY,name:'Meu espaço original',createdAt:0,drive:''}];
- function list(){const unique=new Map(initial.map(x=>[x.id,{...x}]));for(let i=0;i<native.length;i++){const k=native.key(i);if(!k?.startsWith(REG+':'))continue;let x;try{x=JSON.parse(native.getItem(k))}catch{}if(x&&valid(x.id)&&k===REG+':'+x.id&&typeof x.name==='string'&&x.name.trim())unique.set(x.id,{id:x.id,name:x.name.trim().slice(0,60),createdAt:Number(x.createdAt)||0,drive:typeof x.drive==='string'?x.drive.slice(0,200):''})}return [...unique.values()].sort((a,b)=>a.createdAt-b.createdAt)}
+ const initial=[{id:LEGACY,name:'Meu espaço original',createdAt:0,drive:'',status:'active'}];
+ function list(){const unique=new Map(initial.map(x=>[x.id,{...x}]));for(let i=0;i<native.length;i++){const k=native.key(i);if(!k?.startsWith(REG+':'))continue;let x;try{x=JSON.parse(native.getItem(k))}catch{}if(x&&valid(x.id)&&k===REG+':'+x.id&&typeof x.name==='string'&&x.name.trim())unique.set(x.id,{id:x.id,name:x.name.trim().slice(0,60),createdAt:Number(x.createdAt)||0,drive:typeof x.drive==='string'?x.drive.slice(0,200):'',status:x.id===LEGACY?'active':(['archived','deleting'].includes(x.status)?x.status:'active')})}return [...unique.values()].sort((a,b)=>a.createdAt-b.createdAt)}
  const put=x=>native.setItem(REG+':'+x.id,JSON.stringify(x));
- const url=new URL(location.href), explicit=url.searchParams.get('orbitaProfile'), known=id=>list().some(x=>x.id===id);
+ const url=new URL(location.href), explicit=url.searchParams.get('orbitaProfile'), known=id=>list().some(x=>x.id===id&&x.status==='active');
  let chosen=explicit===null?native.getItem(LAST)||LEGACY:explicit;
  // Unrecognized profile routes never create or select somebody else's workspace.
  const invalidRoute=explicit!==null&&!known(explicit);
@@ -20,14 +20,138 @@
  function clearPreferences(){for(const st of [local,scopedSession]){const keys=Array.from({length:st.length},(_,i)=>st.key(i)).filter(k=>id!==LEGACY||/^orbita[_-]/.test(k||''));for(const k of keys)if(k!==null)st.removeItem(k)}}
  function dbName(name,p=id){if(!valid(p))throw Error('Perfil inválido');return p===LEGACY?name:name+'__profile_'+p}
  function route(p){if(!known(p))throw Error('Perfil desconhecido.');const u=new URL(location.href);u.searchParams.delete('calendarDay');u.searchParams.set('orbitaProfile',p);u.hash='';return u.href}
- function canSwitch(){return !(globalThis.BackupManager?.restoring||globalThis.BackupManager?.exporting||globalThis.BackupManager?.resetting||(typeof BackupManager!=='undefined'&&(BackupManager.restoring||BackupManager.exporting||BackupManager.resetting))||(typeof GoogleDrive!=='undefined'&&(GoogleDrive.busy||GoogleDrive.syncBusy||GoogleDrive.storageBusy))||(typeof WebPush22!=='undefined'&&WebPush22.busy)||(typeof ScientificWriting!=='undefined'&&ScientificWriting.session?.dirty)||(typeof Stopwatch!=='undefined'&&Stopwatch.running)||(typeof StudyStation!=='undefined'&&StudyStation.draft?.running)||(typeof Flashcards!=='undefined'&&Flashcards.session&&!Flashcards.session.paused)||(typeof Exercises!=='undefined'&&Exercises.draft))}
+ function canSwitch(){return !managementBusy && !(globalThis.BackupManager?.restoring||globalThis.BackupManager?.exporting||globalThis.BackupManager?.resetting||(typeof BackupManager!=='undefined'&&(BackupManager.restoring||BackupManager.exporting||BackupManager.resetting))||(typeof GoogleDrive!=='undefined'&&(GoogleDrive.busy||GoogleDrive.syncBusy||GoogleDrive.storageBusy))||(typeof WebPush22!=='undefined'&&WebPush22.busy)||(typeof ScientificWriting!=='undefined'&&ScientificWriting.session?.dirty)||(typeof Stopwatch!=='undefined'&&Stopwatch.running)||(typeof StudyStation!=='undefined'&&StudyStation.draft?.running)||(typeof Flashcards!=='undefined'&&Flashcards.session&&!Flashcards.session.paused)||(typeof Exercises!=='undefined'&&Exercises.draft))}
  function esc(v){return Utils.escapeHTML(String(v??''))}
- async function switchTo(p){if(p===id&&!invalidRoute){UI.closeModal();return}if(!known(p))return UI.toast('Perfil não encontrado.','warning');if(!canSwitch())return UI.toast('Conclua operações, salve ou pause sessões e edições antes de trocar de espaço.','warning');if(!confirm('Abrir outro espaço local? Os dados deste perfil permanecerão neste navegador.'))return;native.setItem(LAST,p);location.assign(route(p))}
+ async function switchTo(p){if(p===id&&!invalidRoute&&!accessBlocked){UI.closeModal();return}if(!known(p))return UI.toast('Perfil não encontrado.','warning');if(!canSwitch())return UI.toast('Conclua operações, salve ou pause sessões e edições antes de trocar de espaço.','warning');if(!confirm('Abrir outro espaço local? Os dados deste perfil permanecerão neste navegador.'))return;native.setItem(LAST,p);location.assign(route(p))}
  function create(ev){ev.preventDefault();const name=String(new FormData(ev.currentTarget).get('name')||'').trim().slice(0,60);if(!name)return; if(!canSwitch())return UI.toast('Conclua as operações antes de criar o perfil.','warning');try{const rows=list();if(rows.length>=20)return UI.toast('Limite de 20 espaços locais. Use outro perfil de navegador.','warning');const p={id:Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join(''),name,createdAt:Date.now(),drive:''};put(p);native.setItem(LAST,p.id);location.assign(route(p.id))}catch{UI.toast('Não foi possível criar com segurança. Nenhum dado anterior foi removido.','warning')}}
- function rename(ev){ev.preventDefault();const name=String(new FormData(ev.currentTarget).get('name')||'').trim().slice(0,60);if(!name)return;try{put({...list().find(x=>x.id===id),name});manage();paint()}catch{UI.toast('Não foi possível salvar o nome.','warning')}}
- async function bindDrive(account){if(typeof account!=='string'||!account||account.length>200)throw Error('Não foi possível confirmar a identidade da conta Google.');const p=list().find(x=>x.id===id);const db=await new Promise((resolve,reject)=>{const r=indexedDB.open('orbita23_drive_bindings',1);r.onupgradeneeded=()=>r.result.createObjectStore('binding');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.onblocked=()=>reject(Error('Registro de contas bloqueado.'))});
+ function rename(ev){ev.preventDefault();const name=String(new FormData(ev.currentTarget).get('name')||'').trim().slice(0,60);if(!name)return;if(invalidRoute||accessBlocked||!known(id)||managementBusy)return UI.toast('Abra um espaço ativo antes de renomear.','warning');try{put({...list().find(x=>x.id===id),name});manage();paint()}catch{UI.toast('Não foi possível salvar o nome.','warning')}}
+ async function bindDrive(account){if(invalidRoute||accessBlocked||!known(id))throw Error('Espaço indisponível.');if(typeof account!=='string'||!account||account.length>200)throw Error('Não foi possível confirmar a identidade da conta Google.');const p=list().find(x=>x.id===id);const db=await new Promise((resolve,reject)=>{const r=indexedDB.open('orbita23_drive_bindings',1);r.onupgradeneeded=()=>r.result.createObjectStore('binding');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.onblocked=()=>reject(Error('Registro de contas bloqueado.'))});
  try{await new Promise((resolve,reject)=>{const tx=db.transaction('binding','readwrite'),s=tx.objectStore('binding'),a=s.get('account:'+account),b=s.get('profile:'+id);let n=0,err;tx.oncomplete=resolve;tx.onabort=()=>reject(err||tx.error||Error('Vínculo cancelado.'));const check=()=>{if(++n!==2)return;if(b.result&&b.result!==account||p.drive&&p.drive!==account){err=Error('Este espaço está vinculado a outra conta Google. Use outro espaço local.');tx.abort();return}if(a.result&&a.result!==id||list().some(x=>x.id!==id&&x.drive===account)){err=Error('Esta conta Google já está vinculada a outro espaço local. Selecione o espaço correspondente.');tx.abort();return}s.put(id,'account:'+account);s.put(account,'profile:'+id)};a.onsuccess=b.onsuccess=check})}finally{db.close()}if(p.drive!==account)put({...list().find(x=>x.id===id),drive:account});return true}
- function manage(){const name=list().find(x=>x.id===id)?.name||'Meu espaço';UI.openModal({title:'Espaços neste dispositivo',xl:true,bodyHTML:'<div class="p23-stack"><p>Os espaços usam bancos e preferências separados. Não são contas com senha. Em computador compartilhado, use perfis separados do navegador ou do sistema para privacidade real.</p>'+list().map(x=>'<div class="p23-row"><div><strong>'+esc(x.name)+'</strong><small>'+ (x.id===id?'Espaço ativo':x.id===LEGACY?'Espaço original':'Espaço local')+'</small></div><button class="btn btn-secondary" data-p23="'+esc(x.id)+'" onclick="Profile23.switchTo(this.dataset.p23)" '+(x.id===id&&!invalidRoute?'disabled':'')+'>Abrir</button></div>').join('')+'<form onsubmit="Profile23.rename(event)" class="p23-form"><label>Nome deste espaço<input class="form-control" name="name" required maxlength="60" value="'+esc(name)+'"></label><button class="btn btn-secondary">Renomear</button></form><form onsubmit="Profile23.create(event)" class="p23-form"><label>Novo espaço independente<input class="form-control" name="name" required maxlength="60" placeholder="Seu nome ou curso"></label><button class="btn btn-primary">Criar e abrir</button></form><p>Para mover seus dados, exporte um ZIP no espaço de origem e restaure no espaço de destino somente após conferir o destino. Nenhum espaço é excluído automaticamente.</p></div>'})}
+ // A shared lifetime lock covers each open space. Destructive operations use
+ // the same lock exclusively; release occurs when the document is destroyed.
+ const lockName=p=>'orbita23-space:'+p;
+ const locks=()=>typeof navigator!=='undefined'?navigator.locks:null;
+ let managementBusy=false,accessBlocked=false;
+ function acquire(){
+  if(invalidRoute||!known(id))return Promise.resolve(false);
+  if(!locks()?.request)return Promise.resolve(true); // normal read/use still works
+  return new Promise(resolve=>{
+   try{locks().request(lockName(id),{mode:'shared',ifAvailable:true},lock=>{
+    if(!lock||!known(id)){resolve(false);return}
+    resolve(true);return new Promise(()=>{}); // held for the document lifetime
+   }).catch(()=>resolve(false))}catch{resolve(false)}
+  })
+ }
+ function blocked(){accessBlocked=true;UI.openModal({title:'Espaço indisponível',bodyHTML:'<p>Este espaço está arquivado, em exclusão ou ocupado por uma operação de gerenciamento. Nenhum banco foi aberto.</p><button type="button" class="btn btn-primary" onclick="Profile23.manage()">Gerenciar espaços</button>'})}
+ function target(p){return valid(p)&&p!==LEGACY&&p!==id?list().find(x=>x.id===p):null}
+ function noOtherWindows(){return new Promise((resolve,reject)=>{
+  const controller=typeof navigator!=='undefined'&&navigator.serviceWorker?.controller;
+  if(!controller||typeof MessageChannel==='undefined')return reject(Error('Instale a atualização 23.2 e reabra a plataforma antes de excluir.'));
+  const channel=new MessageChannel();let timer;
+  const finish=(error)=>{clearTimeout(timer);channel.port1.close();error?reject(error):resolve(true)};
+  channel.port1.onmessage=e=>finish(e.data?.version==='23.2'&&e.data?.safe===true?null:Error('Feche todas as outras abas e janelas da Órbita Space e confira se a versão 23.2 está instalada.'));
+  timer=setTimeout(()=>finish(Error('Não foi possível conferir as outras janelas. Nenhum novo passo de exclusão foi iniciado.')),4000);
+  try{controller.postMessage({type:'ORB_PROFILE_MANAGEMENT_CHECK'},[channel.port2])}catch(e){finish(e)}
+ })}
+ function openShared(name,store){return new Promise((resolve,reject)=>{
+  const r=indexedDB.open(name,1);let rejected=false;
+  r.onupgradeneeded=()=>r.result.createObjectStore(store);
+  r.onsuccess=()=>{if(rejected)r.result.close();else resolve(r.result)};
+  r.onerror=()=>reject(r.error);
+  r.onblocked=()=>{rejected=true;reject(Error('Registro compartilhado ocupado. Feche as outras janelas.'))};
+ })}
+ async function assertNoPush(p){
+  let v;try{v=JSON.parse(native.getItem(PREFIX+p+':orbita_webpush_private_22')||'{}')}catch{throw Error('Preferências de notificação ilegíveis. Confira-as no espaço antes de continuar.')}
+  if(v?.active||v?.pendingPause||native.getItem(OWNER_HINT)===p)throw Error('Abra esse espaço e desative o Web Push, confirmando a desativação, antes de arquivar ou excluir.');
+  const db=await openShared(PUSH,'owner');try{const active=await new Promise((resolve,reject)=>{const r=db.transaction('owner','readonly').objectStore('owner').get('current');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});if(active?.profile===p)throw Error('O Web Push deste espaço ainda está vinculado. Desative-o no próprio espaço antes de continuar.')}finally{db.close()}
+ }
+ async function releaseDrive(p){
+  const db=await openShared('orbita23_drive_bindings','binding');
+  try{await new Promise((resolve,reject)=>{
+   const tx=db.transaction('binding','readwrite'),s=tx.objectStore('binding'),r=s.get('profile:'+p.id);
+   tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error||Error('Não foi possível liberar o vínculo local do Drive.'));
+   r.onsuccess=()=>{const accounts=[...new Set([r.result,p.drive].filter(x=>typeof x==='string'&&x))];s.delete('profile:'+p.id);for(const a of accounts){const q=s.get('account:'+a);q.onsuccess=()=>{if(q.result===p.id)s.delete('account:'+a)}}};
+  })}finally{db.close()}
+ }
+ const profileDatabases=['orbita_Universal_DB','orbita_writing_sources_19','orbita-calendar-popup-ledger-21','orbita_pdf_index_18'];
+ function deleteDB(name){return new Promise((resolve,reject)=>{
+  const r=indexedDB.deleteDatabase(name);
+  r.onsuccess=()=>resolve();r.onerror=()=>reject(r.error||Error('Falha ao apagar armazenamento local.'));
+  r.onblocked=()=>reject(Error('Um banco ainda está aberto. A exclusão ficou pendente; feche outras janelas e retome.'));
+ })}
+ function removeKeys(storage,p){const pre=PREFIX+p+':';for(const k of Array.from({length:storage.length},(_,i)=>storage.key(i)))if(k?.startsWith(pre))storage.removeItem(k)}
+ async function closeTargetNotifications(p){try{const r=await navigator.serviceWorker.getRegistration();if(r?.getNotifications)for(const n of await r.getNotifications())if(n.data?.profile===p)n.close()}catch{}}
+ async function guardedChange(p,fn){
+  if(managementBusy||!canSwitch())return UI.toast('Conclua as operações e sessões antes de gerenciar espaços.','warning');
+  if(!target(p))return UI.toast('O espaço original e o espaço ativo não podem ser arquivados ou excluídos. Abra outro espaço primeiro.','warning');
+  if(!locks()?.request)return UI.toast('Este navegador não disponibiliza bloqueios seguros entre abas. Use um navegador atualizado para gerenciar espaços.','warning');
+  managementBusy=true;
+  try{await locks().request(lockName(p),{mode:'exclusive',ifAvailable:true},async lock=>{
+   if(!lock)throw Error('Este espaço está aberto em outra aba. Feche-a antes de continuar.');
+   const row=target(p);if(!row)throw Error('Espaço não encontrado.');
+   await fn(row);
+  });manage();paint()}
+  catch(e){manage();UI.toast(e.message||'Operação interrompida. Confira o estado do espaço.','warning')}
+  finally{managementBusy=false}
+ }
+ async function archive(p,reactivate=false){
+  const row=target(p);if(!row||row.status==='deleting')return UI.toast('Selecione um espaço inativo disponível.','warning');
+  if(reactivate?row.status!=='archived':row.status!=='active')return;
+  if(!reactivate&&!confirm('Arquivar este espaço? Os dados serão mantidos e ele poderá ser reativado.'))return;
+  return guardedChange(p,async x=>{
+   if(reactivate?x.status!=='archived':x.status!=='active')throw Error('O estado do espaço mudou. Confira novamente.');
+   if(!reactivate){await noOtherWindows();await assertNoPush(p);await closeTargetNotifications(p)}
+   put({...x,status:reactivate?'active':'archived'});
+   UI.toast(reactivate?'Espaço reativado.':'Espaço arquivado sem apagar dados.','success');
+  })
+ }
+ function confirmDelete(p){
+  const x=target(p);if(!x)return UI.toast('Abra outro espaço antes de excluir. O original é protegido.','warning');
+  UI.openModal({title:x.status==='deleting'?'Retomar exclusão local':'Excluir espaço local',bodyHTML:'<div class="p23-stack"><div class="p232-danger"><strong>'+esc(x.name)+'</strong><p>'+(x.status==='deleting'?'A exclusão já foi iniciada. Alguns dados podem ter sido removidos. Não é possível reativar este espaço; conclua a limpeza.':'Esta ação é definitiva neste navegador: dados acadêmicos, PDFs locais, originais importados, históricos e preferências deste espaço serão apagados. Outros espaços e arquivos já enviados ao Google Drive não serão apagados.')+'</p></div><p>Antes de excluir, abra o espaço e use o botão de backup ZIP em Gerenciar espaços. Salve também os originais importados, se precisar. Desative o Web Push dele e confirme a desativação. Feche todas as outras abas da Órbita.</p><form class="p23-stack" data-p23="'+esc(p)+'" onsubmit="Profile23.deleteSpace(event)"><label class="form-group">Digite exatamente o nome do espaço<input name="spaceName" class="form-control" required autocomplete="off" maxlength="60" placeholder="Nome do espaço"></label><label class="p232-confirm"><input type="checkbox" name="accept" required> Conferi o backup ou aceito perder os dados locais deste espaço.</label><div class="p232-actions"><button type="button" class="btn btn-secondary" onclick="Profile23.manage()">Cancelar</button><button type="submit" class="btn btn-danger">Confirmar exclusão definitiva</button></div></form></div>'})
+ }
+ async function deleteSpace(ev){
+  ev.preventDefault();const p=ev.currentTarget.dataset.p23,row=target(p),form=new FormData(ev.currentTarget);
+  if(!row||form.get('spaceName')!==row.name||form.get('accept')!=='on')return UI.toast('Digite o nome exato do espaço e confirme a ciência sobre o backup.','warning');
+  return guardedChange(p,async x=>{
+   if(x.name!==row.name)throw Error('O nome foi alterado. Confirme novamente.');
+   await noOtherWindows();await assertNoPush(p);
+   // Persist the irreversible state before starting any database deletion.
+   // On errors or interruptions a retry is safe; never reactivate a partial deletion.
+   if(x.status!=='deleting')put({...x,status:'deleting'});
+   await closeTargetNotifications(p);
+   for(const n of profileDatabases)await deleteDB(dbName(n,p));
+   await releaseDrive(x);
+   removeKeys(native,p);removeKeys(session,p);
+   if(native.getItem(LAST)===p)native.setItem(LAST,id);
+   native.removeItem(REG+':'+p);
+   UI.toast('Espaço local excluído. Outros espaços e os arquivos do Drive foram preservados.','success');
+  })
+ }
+ async function backupCurrent(originals=false){
+  if(invalidRoute||accessBlocked||managementBusy||!canSwitch())return UI.toast('Abra o espaço e finalize as operações antes de fazer o backup.','warning');
+  if(!originals){if(typeof BackupManager==='undefined'||typeof JSZip==='undefined')return UI.toast('Backup ZIP indisponível. Confira a preparação offline.','warning');return BackupManager.exportZIP()}
+  managementBusy=true;
+  try{if(typeof WritingSource==='undefined'||typeof JSZip==='undefined')throw Error('Exportação de originais indisponível.');
+   const rows=await WritingSource.op('readonly',s=>s.getAll());if(!rows.length)return UI.toast('Não há originais importados guardados neste espaço.','info');
+   const zip=new JSZip();let i=0;for(const x of rows){if(!(x.file instanceof Blob))throw Error('Original local ilegível. Confira seus arquivos antes de excluir.');const safe=String(x.name||'original').replace(/[\\/\u0000-\u001f:*?"<>|]/g,'_').slice(0,160);zip.file(String(++i).padStart(4,'0')+'-'+safe,x.file)}
+   BackupManager.triggerDownload(await zip.generateAsync({type:'blob'}),'orbita-originais-'+Utils.todayISO()+'.zip');UI.toast('ZIP de originais gerado. Confira o download; guarde os arquivos separadamente do backup acadêmico.','success');
+  }catch(e){UI.toast(e.message,'warning')}finally{managementBusy=false}
+ }
+
+ function manage(){
+  const current=!invalidRoute&&!accessBlocked&&known(id),name=list().find(x=>x.id===id)?.name||'Meu espaço';
+  const btn=(label,action,x,cls='btn-secondary',disabled=false)=>'<button type="button" class="btn '+cls+' btn-sm" data-p23="'+esc(x.id)+'" onclick="'+action+'" '+(disabled?'disabled':'')+'>'+label+'</button>';
+  const rows=list().map(x=>{
+   const active=current&&x.id===id,protectedSpace=x.id===LEGACY,locked=x.id===id;
+   const status=protectedSpace?'Espaço original · protegido':x.status==='deleting'?'Exclusão pendente':x.status==='archived'?'Arquivado':active?'Espaço em uso':'Espaço local';
+   const open=x.status==='active'?btn(active?'Em uso':'Abrir','Profile23.switchTo(this.dataset.p23)',x,'btn-secondary',active):'';
+   const archiveBtn=!protectedSpace&&x.status!=='deleting'&&!locked?btn(x.status==='archived'?'Reativar':'Arquivar','Profile23.archive(this.dataset.p23,'+(x.status==='archived')+')',x):'';
+   const del=!protectedSpace&&!locked?btn(x.status==='deleting'?'Retomar exclusão':'Excluir','Profile23.confirmDelete(this.dataset.p23)',x,'btn-danger'):'';
+   const backup=active?'<button type="button" class="btn btn-secondary btn-sm" onclick="Profile23.backupCurrent()">Backup ZIP</button><button type="button" class="btn btn-secondary btn-sm" onclick="Profile23.backupCurrent(true)">Salvar originais importados</button>':'';
+   return '<article class="p23-row p232-row"><div class="p232-label"><strong>'+esc(x.name)+'</strong><small>'+status+(active?' · ativo':'')+'</small></div><div class="p232-actions">'+open+backup+archiveBtn+del+'</div></article>';
+  }).join('');
+  UI.openModal({title:'Gerenciar espaços locais',xl:true,bodyHTML:'<div class="p23-stack"><p>Os espaços usam bancos e preferências separados neste navegador. Para privacidade em equipamento compartilhado, use perfis de navegador ou do sistema separados.</p><div class="p232-note"><strong>Arquivar ou excluir</strong><p>Arquivar mantém seus dados. Excluir apaga somente os dados locais do espaço selecionado. Faça o backup no espaço de origem, confirme o download e depois abra outro espaço. O espaço original é protegido; arquivos na nuvem são preservados.</p></div>'+rows+(current?'<form onsubmit="Profile23.rename(event)" class="p23-form"><label>Nome deste espaço<input class="form-control" name="name" required maxlength="60" value="'+esc(name)+'"></label><button class="btn btn-secondary">Renomear</button></form>':'')+'<form onsubmit="Profile23.create(event)" class="p23-form"><label>Novo espaço independente<input class="form-control" name="name" required maxlength="60" placeholder="Seu nome ou curso"></label><button class="btn btn-primary">Criar e abrir</button></form><p>Para transferir dados, restaure o backup apenas após conferir o espaço de destino. O ZIP acadêmico inclui os PDFs locais; os originais importados são exportados separadamente e não são restaurados automaticamente.</p></div>'})
+ }
  function paint(){const el=document.getElementById('profile23Active');if(el)el.textContent=list().find(x=>x.id===id)?.name||'Meu espaço'}
  function panel(){return '<section class="card p23-stack"><h3 class="card-title">Seu espaço e acesso</h3><p><strong>'+esc(list().find(x=>x.id===id)?.name||'Meu espaço')+'</strong> · dados locais independentes</p><div class="al-actions"><button class="btn btn-primary" onclick="Profile23.manage()">Gerenciar espaços</button><button class="btn btn-secondary" onclick="Profile23.resumeTour()">Primeiros passos</button><button class="btn btn-secondary" onclick="Profile23.share()">Compartilhar plataforma</button><button class="btn btn-secondary" onclick="Profile23.legal(\'privacy\')">Privacidade</button><button class="btn btn-secondary" onclick="Profile23.legal(\'terms\')">Termos de uso</button></div></section>'}
  // Tour is read-only, optional, and scoped to the active profile.
@@ -71,7 +195,7 @@
  function rememberTour(n){try{local.setItem(tourKey,String(n))}catch{}}
  function helpCallout(){return '<aside class="p231-help-callout"><span class="p231-help-icon" aria-hidden="true">?</span><div><strong>Precisa de ajuda?</strong><p>Use <b>Central de Ajuda</b> no menu lateral ou o botão <b>?</b> no cabeçalho. Há guias passo a passo, busca por assunto e atalhos para as funções. Você pode rever este tour a qualquer momento.</p></div><button type="button" class="btn btn-secondary" onclick="Profile23.openHelp()">Abrir Central de Ajuda</button></aside>'}
  function openHelp(guide=''){
-  if(invalidRoute)return manage();
+  if(invalidRoute||accessBlocked)return manage();
   const modal=document.getElementById('genericModal');
   if(modal?.classList.contains('active'))UI.closeModal();
   if(typeof UI.toggleSidebar==='function')UI.toggleSidebar(false);
@@ -80,7 +204,7 @@
  }
  function tour(n=0){
   if(!Number.isInteger(n)||n<0||n>tourPages.length)return;
-  if(invalidRoute)return manage();
+  if(invalidRoute||accessBlocked)return manage();
   rememberTour(n);
   const total=tourPages.length+1,step=n+1,first=n===0,last=n===tourPages.length;
   const progress='<div class="p231-progress"><span>Etapa '+step+' de '+total+'</span><progress max="'+total+'" value="'+step+'" aria-label="Progresso do tour"></progress></div>';
@@ -102,6 +226,6 @@
  const local=scope(native), scopedSession=scope(session);
  // Atomic ownership of the single Web Push registration for this origin.
  async function owner(op,device=''){const db=await new Promise((resolve,reject)=>{const r=indexedDB.open(PUSH,1);r.onupgradeneeded=()=>r.result.createObjectStore('owner');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.onblocked=()=>reject(Error('Registro de notificações bloqueado'))});try{return await new Promise((resolve,reject)=>{const tx=db.transaction('owner','readwrite'),s=tx.objectStore('owner'),r=s.get('current');let result=false;tx.oncomplete=()=>{try{if(result&&op==='claim')native.setItem(OWNER_HINT,id);if(result&&op==='release'&&native.getItem(OWNER_HINT)===id)native.removeItem(OWNER_HINT)}catch{}resolve(result)};tx.onabort=()=>reject(tx.error);r.onsuccess=()=>{const old=r.result;let legacyActive=false;try{const c=JSON.parse(native.getItem('orbita_webpush_private_22')||'{}');legacyActive=c.active===true||c.pendingPause===true}catch{}if(op==='claim'){if(old&&old.profile!==id||id!==LEGACY&&legacyActive&&!old)return;s.put({profile:id,device},'current');result=true}else if(op==='release'){if(old?.profile===id)s.delete('current');result=true}else result=old?.profile===id}})}finally{db.close()}}
- function boot(){paint();if(invalidRoute){UI.openModal({title:'Espaço não encontrado',bodyHTML:'<p>O endereço indicava um espaço que não existe neste dispositivo. Nenhum registro foi aberto. Escolha um espaço conhecido.</p><button class="btn btn-primary" onclick="Profile23.manage()">Escolher espaço</button>'});return}const count=['subjects','semesters','contents','books','notes','projects','planning','studySessions','flashCards','grades'].some(k=>State[k]?.length);if(count&&!local.getItem('orbita23_welcome'))local.setItem('orbita23_welcome','1');if(!count)welcome(false)}
- globalThis.Profile23={id,local,session:scopedSession,dbName,list,known,invalidRoute,route,manage,switchTo,create,rename,paint,panel,welcome,tour,resumeTour,finishTour,openHelp,go,install,legal,share,boot,bindDrive,owner,clearPreferences,pushOwned:()=>native.getItem(OWNER_HINT)===id,keyName:k=>prefix+k,ownsEvent:k=>k===prefix+'orbita_webpush_private_22'};
+ function boot(){paint();if(invalidRoute){const archived=list().find(x=>x.id===explicit);UI.openModal({title:archived?'Espaço indisponível':'Espaço não encontrado',bodyHTML:'<p>'+(archived?'O espaço está arquivado ou com exclusão pendente. Nenhum registro foi aberto. Consulte o gerenciador.':'O endereço indicava um espaço que não existe neste dispositivo. Nenhum registro foi aberto. Escolha um espaço conhecido.')+'</p><button class="btn btn-primary" onclick="Profile23.manage()">Escolher espaço</button>'});return}const count=['subjects','semesters','contents','books','notes','projects','planning','studySessions','flashCards','grades'].some(k=>State[k]?.length);if(count&&!local.getItem('orbita23_welcome'))local.setItem('orbita23_welcome','1');if(!count)welcome(false)}
+ globalThis.Profile23={id,local,session:scopedSession,dbName,list,known,invalidRoute,acquire,blocked,route,manage,archive,confirmDelete,deleteSpace,backupCurrent,switchTo,create,rename,paint,panel,welcome,tour,resumeTour,finishTour,openHelp,go,install,legal,share,boot,bindDrive,owner,clearPreferences,pushOwned:()=>native.getItem(OWNER_HINT)===id,keyName:k=>prefix+k,ownsEvent:k=>k===prefix+'orbita_webpush_private_22'};
 })();

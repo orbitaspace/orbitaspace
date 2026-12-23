@@ -15,5 +15,11 @@ const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('nod
  C.jobs=async()=>({...local,jobs:[],hash:await W.sha('[]')});await C.refresh(true);assert.equal(sent,2);assert.equal(remote.count,0);
  C.request=async()=>{throw Error('offline')};C.prepare=async()=>false;await C.pause(false);assert(!C.load().active&&C.load().pendingPause&&C.handlesDelivery());
  C.request=async()=>({disabled:true});assert(await C.pause(false));assert(!C.handlesDelivery());
+ // Confirm an inactive-but-reserved space can release the local subscription before deletion.
+ let owned=true,paused=0;
+ ctx.Profile23={local:ctx.localStorage,owner:async op=>op==='check'?owned:op==='release'?(owned=false,true):false};
+ C.load=()=>({...base,...reg,active:false,pendingPause:false});C.profileClaim=false;
+ C.request=async path=>{assert.equal(path,'/v1/pause');paused++;return {disabled:true}};
+ C.readyReg={pushManager:{getSubscription:async()=>null}};assert(await C.pause(false));assert.equal(paused,1);assert(!owned);
  console.log('PASS: agenda mínima sem títulos, hash compatível com Worker, publicação, conflito/reconciliação, atualização e desativação pendente/confirmada (UI e API simuladas).');
 })().catch(e=>{console.error(e);process.exitCode=1});

@@ -1568,3 +1568,15 @@ input[aria-invalid=true],textarea[aria-invalid=true],select[aria-invalid=true]{b
 .sidebar .p231-help-nav span{font-weight:600}
 .p231-tour :focus-visible,.p231-footer button:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
 @media(max-width:560px){.p231-cards,.p231-flow{grid-template-columns:1fr}.p231-footer{align-items:stretch}.p231-footer>.btn{width:100%}.p231-footer-secondary{width:100%;justify-content:space-between}.p231-help-callout{grid-template-columns:30px minmax(0,1fr);padding:12px;gap:8px}.p231-help-icon{width:30px;height:30px}.p231-help-callout>button{grid-column:1/-1}.p231-progress{gap:8px}}
+
+/* 23.2 — safe workspace management */
+.p232-row{flex-wrap:wrap;align-items:center;gap:12px}
+.p232-label{min-width:0;max-width:100%;flex:1 1 155px;overflow-wrap:anywhere}
+.p232-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.p232-actions button{max-width:100%;white-space:normal}
+.p232-note,.p232-danger{padding:14px;border-radius:12px;background:var(--bg-surface-2);border:1px solid var(--border-color)}
+.p232-note p,.p232-danger p{margin:7px 0 0;line-height:1.55;color:var(--text-secondary)}
+.p232-danger{border-color:var(--danger);background:var(--danger-soft)}
+.p232-confirm{display:flex;gap:10px;align-items:flex-start;line-height:1.5}
+.p232-confirm input{flex:none;margin-top:4px}
+@media(max-width:600px){.p232-row{align-items:stretch}.p232-actions{width:100%;justify-content:flex-start}.p232-actions button{flex:1 1 auto}}

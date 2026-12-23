@@ -1,0 +1,27 @@
+ÓRBITA SPACE — FASE 23.2 — RESULTADOS TÉCNICOS
+Base: Orbita23_1.zip SHA-256
+9e272d85f57e68f74b5cc85bb4992a5b0885b5a3e11ee4c899345c0147c69ecf
+
+Executado:
+- 59 suítes Node.js: 59 aprovadas, 0 falhas.
+  Nova test_profile_management_232.cjs: confirmação exata, backup,
+  arquivar, reativar, bloqueio de espaço original ou ativo, Web Locks,
+  SW e outras janelas, Web Push, interrupção e retomada de exclusão,
+  remoção exclusiva de quatro bancos e chaves, liberação seletiva dos
+  vínculos Drive e preservação dos demais espaços (VM, IDB, locks, SW simulados).
+  test_offline.cjs: confirmação de janela única e cache anterior 23.1,
+  além das regressões de integridade, reparo, atualização e notificações.
+  test_web_push_client_22.cjs: pausa da inscrição reservada antes de
+  arquivar/excluir (API e navegador simulados).
+  56 outras suítes anteriores passam, incluindo test_pdf_release.cjs:
+  PDF.js e worker locais 3.11.174 e isEvalSupported:false.
+- 73 verificações de sintaxe JS/MJS aprovadas.
+- 119 hashes SHA-256 do shell conferidos.
+- Teste de navegação real tentado: test_profile_management_232_browser.py.
+  Chromium não iniciou: /usr/lib/chromium/chromium ausente (código 127).
+  Não houve validação de IDB/Web Locks real ou interface em browser nesta fase.
+- Todos os 241 caminhos da base preservados; CRC e novos hashes do ZIP
+  conferidos. Nenhum dado de usuário real foi apagado.
+- Não executados: publicação GitHub/Cloudflare, Drive e Web Push reais,
+  validação visual e dispositivos físicos, restauração de dados reais.
+  Todas as pendências e checklists históricos permanecem.

@@ -54,6 +54,7 @@
       async init() {
         if(document.getElementById('profile23Active')&&!globalThis.Profile23){this.showLoadError('Espaços locais indisponíveis; nenhum banco de dados foi aberto.',true);return;}
         if(globalThis.Profile23?.invalidRoute){Profile23.boot();return;}
+        if(globalThis.Profile23?.acquire&&!await Profile23.acquire()){Profile23.blocked();return;}
         ThemeManager.init();
         UI.initNavigation();
         if(typeof Interface17!=='undefined')Interface17.init();
