@@ -7,7 +7,7 @@
         const p=State.profile||{},c=State.config||{}, esc=Utils.escapeHTML;
         const row=(label,value)=>`<div class="profile-detail"><span>${label}</span><strong>${esc(value||'Não informado')}</strong></div>`;
         return `<section class="aurora-hero profile-hero"><span class="profile-avatar profile-avatar-large" aria-hidden="true">${Views.profileAvatar()}</span><div><p class="aurora-eyebrow">MEU ESPAÇO</p><h2>${esc(Views.studentName())}</h2><p>${esc(c.courseName||'Seu curso')} · ${esc(c.institution||'Sua instituição')}</p></div><button class="btn btn-primary" onclick="Actions.openProfile()">Editar perfil</button></section>
-        <div class="profile-grid">${globalThis.Profile23?.panel()||''}<section class="card"><h2 class="card-title">Identidade pessoal</h2>${row('Nome completo',p.fullName)}${row('Nome preferido',p.preferredName)}<p class="profile-hint">A foto é opcional e pode ser removida a qualquer momento.</p></section>
+        <div class="profile-grid">${globalThis.Profile23?.panel()||''}<section class="card u24-profile-config"><h2 class="card-title">Personalização</h2><p>Escolha os cartões do painel, atalhos do menu, tema e tamanho do texto deste perfil.</p><div class="learning-actions"><button class="btn btn-secondary" onclick="Usability24.openSettings('layout')">Painel Geral</button><button class="btn btn-secondary" onclick="Usability24.openSettings('nav')">Menu lateral</button><button class="btn btn-secondary" onclick="Usability24.openSettings('appearance')">Aparência</button></div></section><section class="card"><h2 class="card-title">Identidade pessoal</h2>${row('Nome completo',p.fullName)}${row('Nome preferido',p.preferredName)}<p class="profile-hint">A foto é opcional e pode ser removida a qualquer momento.</p></section>
         <section class="card"><h2 class="card-title">Formação universitária</h2>${row('Instituição',c.institution)}${row('Curso',c.courseName)}${row('Modalidade',p.modality)}${row('Turno',p.shift)}${row('Período',p.period)}${row('Ingresso',p.entry)}${row('Previsão de conclusão',p.graduation)}<button class="btn btn-secondary" onclick="App.navigate('curriculum')">Gerenciar grade e semestres</button></section>
         <section class="card"><h2 class="card-title">Objetivos acadêmicos</h2>${row('Meta diária',`${c.dailyStudyHours||4} h`)}${row('Objetivos',p.goals)}<button class="btn btn-secondary" onclick="App.navigate('planner')">Ver planejamento</button></section>
         <section class="card"><h2 class="card-title">Privacidade e armazenamento</h2><p>Seu perfil é salvo neste dispositivo e incluído nos backups acadêmicos e na sincronização do Drive, quando conectada. Não é uma conta pública.</p><button class="btn btn-secondary" onclick="App.navigate('settings')">Privacidade e backup</button></section></div>`;
@@ -88,7 +88,7 @@
           ${onboardingBanner}
 
           <section class="aurora-hero"><div><p class="aurora-eyebrow">SEU ESPAÇO ACADÊMICO</p><h2>Olá, ${Utils.escapeHTML(Views.studentName())}!</h2><p>Organize seus estudos, acompanhe seu progresso e desenvolva seus projetos.</p>${State.profile ? `<p class="profile-context">${Utils.escapeHTML([State.config?.institution,State.config?.courseName,State.profile.period].filter(Boolean).join(' · '))}</p>` : ''}</div></section>
-          <div class="grid-kpi academic-kpi aurora-metrics">
+          <div class="grid-kpi academic-kpi aurora-metrics" data-panel24="metrics">
             ${[
               ['Disciplinas',subjects.length,'No período selecionado','<path d="M2 9l10-5 10 5-10 5zM6 11v6q6 5 12 0v-6"/>','curriculum'],
               ['Atividades',contents.length-completedContents,'Pendentes','<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/>','contents'],
@@ -97,18 +97,18 @@
             ].map(([label,value,sub,icon,target])=>`<button class="kpi-card aurora-metric" onclick="App.navigate('${target}')"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${icon}</svg><div><div class="kpi-label">${label}</div><div class="kpi-value">${value}</div><div class="kpi-sub">${sub}</div></div></button>`).join('')}
           </div>
           <div class="aurora-overview">
-            <section class="card aurora-progress"><div class="card-header"><h2 class="card-title">Progresso acadêmico</h2><button class="btn btn-secondary btn-sm" onclick="App.navigate('contents')">Ver conteúdos</button></div><div class="aurora-progress-body"><div class="aurora-ring" style="--pct:${progressPct}%"><div><strong>${progressPct}%</strong><small>concluído</small></div></div><div><strong>${completedContents} de ${contents.length}</strong><p>Conteúdos concluídos</p><div class="progress-track"><div class="progress-fill" style="width:${progressPct}%"></div></div><p>${dueReviews.length} revisão(ões) pendente(s) · Meta diária: ${State.config?.dailyStudyHours || 4}h</p></div></div></section>
-            <section class="card"><div class="card-header"><h2 class="card-title">Próximos compromissos</h2><button class="btn btn-secondary btn-sm" onclick="App.navigate('planner')">Agenda</button></div>${deadlineItems.slice(0,3).map(item=>`<div class="aurora-list-row"><div><strong>${Utils.escapeHTML(item.title)}</strong><small>${Utils.formatDate(item.dueDate)} · ${Utils.escapeHTML(item.category)}</small></div><button class="btn btn-secondary btn-sm" onclick="App.navigate('${item.navTarget}')">Abrir</button></div>`).join('') || '<p class="aurora-empty">Nenhum compromisso com prazo.</p>'}</section>
-            <section class="card"><div class="card-header"><h2 class="card-title">Calendário</h2></div>${Views.auroraCalendar(today,deadlineItems)}<small class="aurora-empty">Dias destacados: prazos cadastrados.</small></section>
+            <section class="card aurora-progress" data-panel24="progress"><div class="card-header"><h2 class="card-title">Progresso acadêmico</h2><button class="btn btn-secondary btn-sm" onclick="App.navigate('contents')">Ver conteúdos</button></div><div class="aurora-progress-body"><div class="aurora-ring" style="--pct:${progressPct}%"><div><strong>${progressPct}%</strong><small>concluído</small></div></div><div><strong>${completedContents} de ${contents.length}</strong><p>Conteúdos concluídos</p><div class="progress-track"><div class="progress-fill" style="width:${progressPct}%"></div></div><p>${dueReviews.length} revisão(ões) pendente(s) · Meta diária: ${State.config?.dailyStudyHours || 4}h</p></div></div></section>
+            <section class="card" data-panel24="commitments"><div class="card-header"><h2 class="card-title">Próximos compromissos</h2><button class="btn btn-secondary btn-sm" onclick="App.navigate('planner')">Agenda</button></div>${deadlineItems.slice(0,3).map(item=>`<div class="aurora-list-row"><div><strong>${Utils.escapeHTML(item.title)}</strong><small>${Utils.formatDate(item.dueDate)} · ${Utils.escapeHTML(item.category)}</small></div><button class="btn btn-secondary btn-sm" onclick="App.navigate('${item.navTarget}')">Abrir</button></div>`).join('') || '<p class="aurora-empty">Nenhum compromisso com prazo.</p>'}</section>
+            <section class="card" data-panel24="calendar"><div class="card-header"><h2 class="card-title">Calendário</h2></div>${Views.auroraCalendar(today,deadlineItems)}<small class="aurora-empty">Dias destacados: prazos cadastrados.</small></section>
           </div>
           ${typeof Dashboard16!=='undefined'?Dashboard16.activity():''}
           <div class="grid-2 academic-grid aurora-resources">
-            <div class="card">
+            <div class="card" data-panel24="reading">
               <div class="card-header">
                 <h2 class="card-title">📖 Continuar Leitura</h2>
                 <button class="btn btn-secondary btn-sm" onclick="App.navigate('library')">Biblioteca</button>
               </div>
-              ${State.books.filter(b=>!b.archived).length === 0 ? `<div class="empty-state" style="padding:24px;"><p>Nenhum livro importado.</p></div>` : State.books.filter(b=>!b.archived).slice(0, 4).map(b => {
+              ${State.books.filter(b=>!b.archived).length === 0 ? `<div class="empty-state" style="padding:24px;"><p>Nenhum livro importado.</p></div>` : State.books.filter(b=>!b.archived).sort((a,b)=>String(b.lastReadAt||'').localeCompare(String(a.lastReadAt||''))||Number(!!b.currentPage)-Number(!!a.currentPage)).slice(0, 4).map(b => {
                 const pct = b.totalPages ? Math.min(100, Math.round((b.currentPage / b.totalPages) * 100)) : 0;
                 return `
                   <div style="padding:12px 0;border-bottom:1px solid var(--border-color);display:flex;justify-content:space-between;align-items:center;gap:12px;">
@@ -123,7 +123,7 @@
               }).join('')}
             </div>
 
-            <div class="card">
+            <div class="card" data-panel24="reviews">
               <div class="card-header">
                 <h2 class="card-title">Revisões para hoje</h2>
                 <button class="btn btn-secondary btn-sm" onclick="App.navigate('planner')">Planejador</button>
@@ -146,7 +146,7 @@
             </div>
 ${typeof Dashboard16!=='undefined'?Dashboard16.projects():`<section class="card"><h2 class="card-title">Projetos de pesquisa</h2>${State.projects.slice(0,4).map(p=>`<div class="aurora-list-row"><strong>${Utils.escapeHTML(p.title)}</strong><small>${p.status==='in_progress'?'Em andamento':'Planejamento'}</small></div>`).join('')}</section>`}
           </div>
-          <div class="card aurora-deadlines" style="margin-bottom:20px;">
+          <div class="card aurora-deadlines" data-panel24="deadlines" style="margin-bottom:20px;">
             <div class="card-header">
               <div>
                 <h2 class="card-title">📅 Prazos, Provas, Trabalhos & Atrasos</h2>

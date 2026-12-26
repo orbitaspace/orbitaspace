@@ -1,0 +1,42 @@
+ÓRBITA SPACE — FASE 23.4 — RESULTADOS TÉCNICOS
+Base Orbita23_3.zip SHA-256:
+3a97c44426c0ae017bf11af684e1518128a61a966f148ac38aea2ad5eedacafc
+
+Executado:
+- 61 suítes Node.js aprovadas, incluindo 60 regressões.
+- test_portability_234.cjs: OAuth e Drive simulados; autorização, prévia,
+  preferências independentes, versões conflitantes, prévia desatualizada,
+  derivação/validação PBKDF2 real pelo WebCrypto, importação acadêmica
+  com IndexedDB simulado (10 stores), preservação de referências de PDFs,
+  isolamento, prevenção de duplicatas, código offline de uso único,
+  rejeição de conta errada, recuperação Google pelo vínculo correto,
+  atualização de acesso, modos compartilhado, local e sem PIN,
+  ausência de token persistido. Nenhum acesso Google real usado.
+- test_offline.cjs: ciclo do SW e integridade de cache simulados, incluindo
+  preservação da versão anterior, referências PDF.js 3.11.174.
+- 134 arquivos JavaScript/MJS/CJS (fora de assets vendorizados) passaram
+  em node --check; 12 fixtures Python passaram em ast.parse.
+- 119 hashes do shell conferidos, empacotamento e CRC verificados.
+- test_profile_entry_233_browser.py tentado, mas Chromium não iniciou:
+  /usr/lib/chromium/chromium ausente, exit 127. Nenhum teste em
+  navegador/IndexedDB real, visual, acessibilidade manual ou dispositivos
+  físicos foi concluído.
+- Não executados: autorização real Google, sincronização real entre
+  navegadores, teste de conflito real no Drive, Web Push e publicação.
+  Não houve publicação nem alteração dos dados pessoais do usuário.
+
+Dados e limitações:
+A cópia acadêmica do Drive precisa existir, ser privada, atual e válida.
+Somente registros incluídos no backup acadêmico são recuperados.
+Arquivos de PDF estão sujeitos à recuperação manual; preferências e
+rascunhos exclusivamente locais não são automaticamente transferidos.
+Uma conta por perfil em cada navegador; registro e base de sincronização
+são isolados. É necessário navegador com Web Locks para importar.
+PIN de conveniência; não criptografa ou autentica fortemente. O modo
+compartilhado publica verificador derivado, e não a senha legível.
+Configurações de acesso anteriores ficam no histórico privado do Drive.
+O código offline é local, de uso único, e deve ser gerado antecipadamente.
+Alterações no PIN remoto precisam de Atualizar acesso e autorização;
+offline mantém a preferência local. Recuperação Google requer a conta
+vinculada; recuperação por código define PIN local. Não há servidor
+próprio de identidade nem serviços pagos adicionados.

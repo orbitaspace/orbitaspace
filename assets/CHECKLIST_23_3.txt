@@ -1,0 +1,57 @@
+ÓRBITA SPACE — FASE 23.3: ENTRADA POR PERFIS COM FOTO E PIN OPCIONAL
+Base: Fase 23.2. Cada perfil continua um espaço local independente.
+
+Validação manual (use espaços fictícios para testes):
+[ ] 1. Atualização 23.3 preparada e instalada corretamente.
+[ ] 2. A tela "Quem vai estudar?" aparece ao abrir/recarregar a plataforma.
+[ ] 3. Espaços anteriores aparecem, sem migração de dados ou perda de PDFs.
+[ ] 4. Nomes e fotos acadêmicos existentes aparecem; sem foto, iniciais.
+[ ] 5. Criar perfil permite nome, foto opcional e PIN opcional.
+[ ] 6. Perfil sem PIN abre após seleção, sem pedido de senha.
+[ ] 7. Perfil com PIN exige quatro dígitos; aceita zeros à esquerda.
+[ ] 8. PIN incorreto não abre perfil; várias falhas ativam espera temporária.
+[ ] 9. Acesso por URL direta e recarregamento voltam à seleção.
+[ ] 10. Meu Espaço > Criar PIN / Alterar / remover PIN funciona.
+[ ] 11. Alteração e remoção exigem PIN anterior quando configurado.
+[ ] 12. Bloquear / trocar perfil fecha o espaço e volta à seleção.
+[ ] 13. Edite a foto e o nome em Meu Espaço; a seleção reflete a edição.
+[ ] 14. Arquivar, reativar e excluir perfil protegido exigem o PIN dele.
+[ ] 15. Arquivamento e exclusão seguros da fase 23.2 preservados.
+[ ] 16. Cada perfil conecta sua própria conta Google Drive.
+[ ] 17. Conecte contas diferentes em dois perfis; arquivos e dados independentes.
+[ ] 18. Conta vinculada a outro espaço é rejeitada (evita misturar os dados).
+[ ] 19. Backup, PDF, sincronização, notificações e tour continuam disponíveis.
+[ ] 20. Notificação leva à seleção e ao calendário do perfil correto.
+[ ] 21. Temas claro e escuro, layout em computador, celular e tablet.
+[ ] 22. Entrada, PIN e funções locais abrem offline após preparo online.
+[ ] 23. Verificação Google permanece publicada após a atualização.
+
+COMO USAR
+- Na abertura, escolha a pessoa pelo nome e foto.
+- Para configurar/alterar/remover PIN: Meu Espaço > Seu espaço e acesso.
+  Guarde o PIN; não há recuperação automática nem sincronização com Drive.
+- Para editar nome/foto: Meu Espaço > Editar perfil.
+- Para voltar à seleção: clique no seletor de espaço no menu lateral ou
+  Meu Espaço > Bloquear / trocar perfil. Salve edições e pause sessões antes.
+- Uma nova abertura/recarregamento exige escolha; retornar a uma janela já
+  aberta do segundo plano não recarrega nem bloqueia automaticamente para
+  não interromper estudo ou edição. Bloqueie ao emprestar o dispositivo.
+- PIN é apenas uma barreira de conveniência local, não uma conta autenticada,
+  nem criptografia dos bancos e arquivos. Nome/foto são exibidos antes do PIN.
+  Outra pessoa com acesso ao armazenamento do navegador pode contorná-lo.
+  Use perfis de navegador ou contas do sistema separados para privacidade real.
+- Google Drive: abra o perfil desejado > Meu Espaço > Conectar meu Google Drive >
+  Conectar e selecionar a conta Google própria. Prepare o armazenamento e
+  habilite a sincronização conforme desejar. Cada perfil tem vínculo distinto,
+  não compartilhe a mesma conta entre espaços. A conexão continua opcional;
+  autorização pode precisar ser renovada após reabrir. PIN não é enviado ao Drive.
+- O PIN e o registro local de seleção não são parte de um backup acadêmico;
+  ao restaurar em outro dispositivo, configure o PIN local novamente.
+  A foto acadêmica segue o backup/sincronização existentes.
+- Não há exclusão automática, nova taxa, serviço pago ou IA.
+
+PUBLICAÇÃO: copie sobre o repositório atual e preserve o HTML de verificação
+Google. Os documentos-base de termos e privacidade foram atualizados para
+descrever o PIN local. Se você editou versões próprias, solicite integração
+e recálculo dos hashes antes de sobrescrever. A publicação e revisão legal
+não foram feitas automaticamente. Consulte tests/RESULTADOS_23_3.txt.

@@ -1,0 +1,35 @@
+ÓRBITA SPACE — FASE 23.3 — RESULTADOS TÉCNICOS
+Base Orbita23_2.zip SHA-256:
+9e842ac1e3e31f5abdbe449f759a6604198199a28c37ad95a26e4a39d8d9cc2b
+
+Executado:
+- 60 suítes Node.js: 60 aprovadas, 0 falhas.
+  Nova suíte test_profile_entry_233.cjs: tela de seleção, nome/foto,
+  acesso por URL, ticket de navegação consumido uma vez, isolamento
+  de preferências, PIN opcional, PIN de quatro dígitos com zeros,
+  PBKDF2 real usando WebCrypto do Node, bloqueio temporário, alteração e
+  remoção de PIN, criação, confirmação de PIN para arquivo/exclusão,
+  seleção e roteamento de data de calendário (VM/DOM simulado).
+  test_profiles_23.cjs: duas contas Drive distintas e nomes vinculados,
+  rejeição de conta duplicada e proteção de dados (IDB/OAuth simulados).
+  test_offline.cjs: cache 23.2 preservado, instalação, reparo e verificação
+  de hashes, atualização com cache independente, notificações simuladas.
+  57 outras suítes anteriores aprovadas, inclusive PDF.js 3.11.174,
+  worker local e mitigação isEvalSupported:false.
+- 73 verificações de sintaxe JavaScript/MJS.
+- 119 hashes SHA-256 do shell conferidos.
+- Fixtures Python: sintaxe validada. Fixtures históricas de navegador
+  ajustadas à tela inicial; não executadas em navegador real nesta fase.
+- Teste real test_profile_entry_233_browser.py tentado: bloqueado ao
+  inicializar Chromium (executável /usr/lib/chromium/chromium ausente,
+  exit 127). Não houve teste visual ou IDB real em browser.
+- ZIP conferido por CRC e hashes, todos os 245 arquivos da base mantidos.
+- Não executados: login OAuth com duas contas reais, sincronização real,
+  revisão visual em computador/celular/tablet, entrega Web Push real,
+  publicação GitHub/Cloudflare, revisão jurídica independente.
+  Todas as pendências e checklists anteriores mantidos.
+
+Limitações: PIN local não fornece criptografia de dados ou autenticação
+forte. Não é recuperável pela plataforma e não é enviado ao Drive. Os
+metadados de foto/nome aparecem na seleção. Navegadores/OS separados
+são necessários para privacidade contra quem controla o armazenamento.

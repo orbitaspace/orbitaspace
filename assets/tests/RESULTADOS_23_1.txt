@@ -1,0 +1,23 @@
+FASE 23.1 — RESULTADOS TÉCNICOS EXECUTADOS
+Base: Orbita23.zip (SHA-256:
+868c5d3616c271b96cf3a7b7d635e9d1ee9285ddce0a314eb8331155c43b4760)
+
+- 58 suítes Node.js: 58 aprovadas, 0 falhas.
+  57 suítes anteriores e test_welcome_231.cjs (VM/UI simulados):
+  boas-vindas, oito etapas, guias existentes, abrir ajuda, pular,
+  retomar, concluir, isolamento de preferências e dados anteriores.
+  test_offline.cjs também confere fallback da versão 23.0, instalação,
+  reparo e isolamento de cache. Não é um teste em navegador real.
+- 73 verificações de sintaxe JS/MJS: aprovadas (aplicação, SW e Workers).
+- 119 hashes SHA-256 do shell: todos conferidos.
+- PDF.js e worker locais 3.11.174, referências e mitigação verificadas
+  pela suíte test_pdf_release.cjs.
+- Todos os 237 arquivos originais da Fase 23 mantidos (alguns modificados
+  conforme escopo, sem remoção de módulos, dados de teste ou documentação).
+- Teste de navegador tentado: test_welcome_231_browser.py. Bloqueado na
+  inicialização do Chromium (executável /usr/lib/chromium/chromium
+  ausente, código 127); não validou a interface em browser.
+- Nenhuma publicação no GitHub ou no Cloudflare foi realizada nesta fase.
+  Não foram executados testes em aparelhos físicos, OAuth/Drive real,
+  restauração com dados reais ou transporte de notificações real.
+- Pendências históricas e checklist da Fase 23 permanecem válidos.

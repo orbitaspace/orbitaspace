@@ -1,0 +1,17 @@
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
+const ctx=vm.createContext({console,structuredClone,Utils:{escapeHTML:s=>String(s),addDaysISO:(d,n)=>new Date(Date.parse(d)+n*86400000).toISOString().slice(0,10)},Views:{},Productivity:{goal:()=>0},State:{planning:[],knowledgePaths:[]},Mastery:{prefs:()=>({thresholds:[20,40,60,80]})}});
+for(const f of ['knowledge-map','interdisciplinary'])vm.runInContext(fs.readFileSync('modules/'+f+'.js','utf8'),ctx);
+const I=vm.runInContext('Interdisciplinary',ctx),n=(key,subjectId,score,name=key)=>({key,id:key,subjectId,score,name,kind:'Conteúdo'}),nodes=[n('a','1',20,'Campo elétrico'),n('b','2',null,'Potencial elétrico'),n('c','2',80,'Biofísica'),n('d','3',40,'Membrana')],edges=[{id:'ab',from:'a',to:'b',type:'prerequisite'},{id:'bc',from:'b',to:'c',type:'prerequisite'}];
+const plain=v=>JSON.parse(JSON.stringify(v));
+assert.deepEqual(plain(I.gaps('c',nodes,edges,60).map(x=>x.key)),['a','b','c']);
+assert.deepEqual(plain(I.route('a','c',I.adjacency(nodes,edges,true))),['ab','bc']);
+assert.deepEqual(plain(I.route('c','a',I.adjacency(nodes,edges,true))),[]);
+assert.equal(I.reachable('a',I.adjacency(nodes,edges)).get('c'),2);
+assert.throws(()=>I.order(nodes,[...edges,{from:'c',to:'a',type:'prerequisite'}]),/circulares/);
+assert.equal(I.layout(nodes,edges,[{node:'b',x:333,y:444}]).find(n=>n.key==='b').x,333);
+assert.equal(new Set(I.layout(nodes,edges).map(n=>n.x+':'+n.y)).size,4);
+const r=I.report(nodes,edges,60);assert.equal(r.isolated.length,1);assert.equal(r.cross.length,1);assert.equal(r.gaps.length,2);assert.equal(r.density,33.3);
+const sug=I.suggestions(nodes,[],[{id:'b',prerequisites:'Campo elétrico'}]);assert(sug.some(x=>x.type==='prerequisite'&&x.from==='a'&&x.to==='b'));assert(!I.suggestions(nodes,edges,[{id:'b',prerequisites:'Campo elétrico'}]).some(x=>x.type==='prerequisite'&&x.from==='a'&&x.to==='b'));
+assert.deepEqual(plain(I.schedule([{minutes:50},{minutes:40},{minutes:25}],'2026-12-21',90).map(x=>x.date)),['2026-12-21','2026-12-21','2026-12-22']);
+ctx.State.planning=[{id:'p',done:true}];ctx.State.studySessions=[{id:'s',planId:'p',studyMs:60000},{id:'s',planId:'p',studyMs:60000}];assert.deepEqual(plain(I.progress({steps:[{key:'a',planId:'p'}]},new Map(nodes.map(n=>[n.key,n])))),{done:1,mastered:0,minutes:1});
+console.log('PASS: percursos, ordem de dependências, ciclos, caminhos direcionais, posições, organização, densidade, sugestões, datas e deduplicação do progresso');

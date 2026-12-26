@@ -32,9 +32,9 @@ const Interface17 = {
       let count=0;const heading=group.querySelector('summary')?.textContent||'';
       for(const el of group.querySelectorAll('button[data-view]')){
         const label=(el.querySelector('span')?.textContent||el.textContent)+' '+(this.aliases[el.dataset.view]||'')+' '+heading;
-        const show=this.matches(label,this.query);el.hidden=!show;if(show)count++;
+        const show=this.matches(label,this.query)&&(typeof Usability24==='undefined'||Usability24.navVisible(el.dataset.view,this.query));el.hidden=!show;if(show)count++;
       }
-      total+=count;group.hidden=!!this.query&&!count;
+      total+=count;group.hidden=!count;
       if(this.query)group.open=!!count;
       else group.open=this.base[group.dataset.navGroup]!==false||!!group.querySelector('[aria-current="page"]');
     }

@@ -1,0 +1,124 @@
+FASE 19 · testes técnicos executados em 22/12/2026
+Base: Orbita18.zip (SHA-256 152085cda86e57d418e7ee93b557a9d945933a7d28fe55ef04f39b7341d3d1c1).
+51 suítes Node executadas na versão final, 51 sem falha. Inclui regressão das fases
+anteriores, OCR WASM real com fixture/modelo inglês, cache/SW simulado com verificação
+dos hashes, escrita/backup/sincronização simulados, importação de DOCX OOXML por
+JSZip e XML via lxml adaptado a DOM, Markdown, HTML (lxml adaptado a DOM), TXT,
+mapeamento em modelo, figuras/tabelas/gráfico/dados/legenda/equação, bloqueios de
+vínculo externo, notices, controle de hash, representação visual PDF em teste
+simulado, dicionários e aplicação de correções protegida.
+Aviso: o XML e o HTML dos testes Node usam um adaptador lxml; o PDF usa mocks de
+página/operadores/renderizador. Não equivalem a validação DOM/PDF.js real.
+51/51 refere-se a suítes automatizadas, não ao checklist manual de 40 critérios.
+Sintaxe JS checada nos módulos, core, serviços e SW.
+88 hashes locais verificados; PDF.js referenciado em 3.11.174; sem 3.11.274 nas
+referências ativas. Cache anterior preservado em fallback.
+Testes de browser: test_browser.py, test_refinement_browser.py, test_responsive.py,
+test_sync_apply.py, test_writing_import_browser.py foram iniciados mas todos
+bloqueados antes da navegação, pois /usr/lib/chromium/chromium não está instalado.
+Sem validação de navegador real, celular/tablet, IndexedDB real dos novos originais,
+Drive real, Word ou desempenho/acessibilidade real. Confira CHECKLIST_19.txt.
+>>> tests/test_academic_responsive.cjs
+PASS: seis módulos, dados, ações, notas, frequência e escape
+>>> tests/test_academic_tools_141.cjs
+PASS: cálculo seguro (prioridade, funções, domínio, graus/radianos), unidades, estatística e regressão, média/frequência, CSV/TSV, gráficos, tabela de função, modelos e formulários, persistência e conflitos, notas, busca, backups e renderização lógica (VM/IDB/DOM simulados)
+>>> tests/test_accessibility.cjs
+PASS: landmarks, labels, live region, focus CSS, discard guard, six contrast pairs
+>>> tests/test_adaptive.cjs
+PASS: recomendações, distribuição, SVG, estados vazios e sessões distintas
+PASS: renderização lógica da visão geral
+>>> tests/test_adaptive_review.cjs
+PASS: reaprendizagem, limite de repetições, fila pronta, estimativa anterior, exclusão de anuladas, direção independente, duração e IDs
+>>> tests/test_aurora.cjs
+PASS: layout, dados reais, escape, calendário bissexto, ordem de leitura
+>>> tests/test_automation_142.cjs
+PASS: exact study intervals, overlaps, manual corrections, clock, capacity, exams, reviews, stable goals, grade/attendance projections, JSON table preview, UI, atomic conflict and duplicate protection
+>>> tests/test_bibliography_132.cjs
+PASS: formatação ABNT/APA, BibTeX/RIS/JSON, prévia e importação atômica sem sobrescrita, citações, fichamentos, modelos, arquivamento, caderno, pesquisa global, backup, análise por período/versão, busca textual local, cobertura, limites e cancelamento (IDB/DOM/PDF.js simulados)
+>>> tests/test_companion.cjs
+PASS: quatro módulos complementares, referências, ações, ajuste PDF, resolução, página, persistência e fechamento
+>>> tests/test_consolidated_17.cjs
+PASS: leitura atômica sem PDFs, classificação/índice, segurança de IDs, CRC32 de referência, ZIP real com manifesto, restauração com PDF/desvinculado, ZIP legado, corrupção de mesmo tamanho, conflito em transação, PDF local mais recente em JSON, template removido sem alterar conteúdo, concorrência offline limitada.
+>>> tests/test_consolidation_16.cjs
+PASS: Aurora Black, painel integrado, seis relatórios reais e estados vazios, filtros e escape, tempo líquido, sobreposições e sem horários, progresso, leitura, retenção e avaliações, planejamento, mapa hierárquico e sugestões, confirmações separadas, ocultação, transferência com conflitos, consulta a conteúdo removido, snapshot de exclusão.
+>>> tests/test_content_learning.cjs
+PASS: sequência, status, revisão, progresso, materiais, URL e escape
+>>> tests/test_deadlines.cjs
+PASS: 3 categorias, dados, ações, atraso, escape e estado vazio
+>>> tests/test_detached.cjs
+PASS: preservation, immutability, integrity, cloud exclusion, stability, attach, overwrite guard
+>>> tests/test_device.cjs
+PASS: diagnóstico, rede, cota, persistência explícita, compartilhamento e fallback
+>>> tests/test_equations.cjs
+PASS: conversão simples, estruturas, matriz, rejeição de comandos no modo simples, biblioteca
+>>> tests/test_error_notebook.cjs
+PASS: deterministic error records, snapshot links, statistics, pending self-grading
+>>> tests/test_exercises.cjs
+Exercícios: validação, seleção múltipla, autocorreção e matemática básica OK
+>>> tests/test_flashcards.cjs
+PASS flashcards: hierarchy, duplicates, validation, CSV, archive, stale edit
+>>> tests/test_fsrs.cjs
+FSRS checks OK
+>>> tests/test_header.cjs
+PASS: seletor exclusivo, cronômetro, filtro, área futura oculta e persistência dos temas
+>>> tests/test_help_17.cjs
+OK: 30 guias, cobertura de menu, filtros, acentos, rotas seguras, contexto, cache e estilos.
+>>> tests/test_integrity.cjs
+PASS: book, subject guard, semester guard, topic, content, unlink, upload guard, optional repair, required preservation
+>>> tests/test_interdisciplinary.cjs
+PASS: percursos, ordem de dependências, ciclos, caminhos direcionais, posições, organização, densidade, sugestões, datas e deduplicação do progresso
+>>> tests/test_knowledge_map.cjs
+PASS knowledge graph validation
+>>> tests/test_learning.cjs
+Learning hierarchy and safe deletion OK
+>>> tests/test_library_131.cjs
+PASS: coleções hierárquicas, rejeição de ciclo/duplicata, metadados, edição legada e concorrente, PDF, vínculos recíprocos, busca, filtros, metas, idempotência, marcação e desfazimento, anotações, fichamento, versões de PDF, backup e proteção de exclusão (IDB simulado)
+>>> tests/test_mastery.cjs
+PASS: evidências, pesos, hierarquia, ausência de dados, repetição, janela e critérios
+>>> tests/test_mastery_analytics.cjs
+PASS: histórico, critérios, escopo, ausência de dados, deduplicação de sessões e flashcards
+>>> tests/test_mobile.cjs
+PASS: viewport móvel simulado, foco, rolagem, zoom, PDF, fechamento e desktop; CSS/viewport estáticos
+>>> tests/test_navigation.cjs
+PASS: navegação com novo módulo de ferramentas, atalhos, recolhimento, preferência, menu móvel, inert e seção ativa
+>>> tests/test_notifications.cjs
+PASS: antecedência, recorrência, conclusão, categorias, silêncio, persistência local e escape
+>>> tests/test_ocr_wasm_18.cjs
+OCR real com core WASM e modelo incluídos: "ORBITA SPACE\nACADEMIC STUDY 2026\n"
+>>> tests/test_offline.cjs
+PASS: instalação interrompida, hash incorreto, espera sem skipWaiting, versão, múltiplas janelas, origem da autorização, cache incompleto, reparo, ativação autorizada, limpeza seletiva, cobertura HTML, abertura offline, JSZip, PDF.js, worker, cache anterior, isolamento de versão, isolamento privado, corrupção e recuperação
+>>> tests/test_pdf_release.cjs
+PASS: PDF.js release pinned consistently in HTML, worker and reader
+>>> tests/test_phase122_integration.cjs
+PASS: carregamento conjunto dos scripts locais na ordem do HTML, renderização de quatro abas, integração flashcards, pesquisa, agenda e painel (VM, não navegador)
+PASS: criação de percurso + dois compromissos + meta, datas, bloqueio de segunda criação (transação simulada)
+>>> tests/test_phase18.cjs
+PASS: referência FSRS 4.5, índice de histórico, diagnóstico, BibTeX/RIS, OMML e layout, importação científica, anexos/amostras, índice e OCR simulados, invalidação por hash.
+>>> tests/test_planning.cjs
+PASS: calendário, recorrência, conclusão por ocorrência, escape, filtros, painel e abas
+>>> tests/test_productivity.cjs
+PASS productivity
+>>> tests/test_productivity_721.cjs
+PASS academic semester and filtered goal
+>>> tests/test_profile.cjs
+PASS: perfil, escape, foto segura, gravação atômica, preferências preservadas e edição concorrente rejeitada
+>>> tests/test_reader_131.cjs
+PASS: identificação do PDF, registro único por página, marcação explícita, pesquisa e escape, cancelamento, extração textual, coordenadas normalizadas, separação de versões e reset (PDF.js/DOM simulados)
+>>> tests/test_reading.cjs
+PASS: progresso sem sobrescrever metadados, escrita redundante evitada, marcadores, exclusão remota, cronômetro suspenso e retomado
+>>> tests/test_recovery.cjs
+PASS: grouping, names, read-only preview, invalid destination, duplicates, stale preview, group recovery, replay guard, individual recovery, semester recovery
+>>> tests/test_refinement_171.cjs
+PASS: 20 módulos preservados, 5 grupos, busca com acentos e sinônimos, teclado, preferências, filtro sem perda de seleção, idempotência, foco/cursor, descarte protegido, contraste de 6 pares e CSS responsivo.
+>>> tests/test_research_151.cjs
+PASS: dossiers, validated links, immutable protocol versions, stale edits, experiments, lab journal, results, linked blank tables, note and planning idempotency, archive/restore, protected project deletion, UI, search, backup and original PDF
+>>> tests/test_review_center.cjs
+Review center date and interval checks OK
+>>> tests/test_search_help.cjs
+PASS: pesquisa local, acentos, categorias, referências, histórico limitado, exclusão de avisos ocultos, abertura de registro, escape e ajuda
+>>> tests/test_study_station.cjs
+PASS: elapsed, phase caps, separate breaks, backwards clock
+>>> tests/test_writing_152.cjs
+PASS: seis modelos, validação e escape, onze blocos, citações ABNT/APA sem repetição, gráfico/figura/tabela/equação e HTML, DOCX OOXML real, transações, autosave, recuperação, conflito e cópia independente, versões/restauração, modelos, arquivamento/reativação, editor lógico, pesquisa, metadados e PDF original (VM/IDB/DOM simulados).
+>>> tests/test_writing_import_19.cjs
+PASS: DOCX OOXML (lxml/DOM simulada), seções e modelos, tabela, gráfico editável, imagem, legenda, OMML, avisos localizados, relação externa bloqueada, XML seguro, HTML/Markdown/TXT, SHA-256, PDF orquestração simulada e linhas, dicionário inglês, sugestões PT, formatação e proteção contra edição obsoleta.

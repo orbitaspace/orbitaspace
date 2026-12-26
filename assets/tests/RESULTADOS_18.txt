@@ -1,0 +1,57 @@
+FASE 18 — RESULTADOS TÉCNICOS
+50/50 suítes Node executadas e aprovadas:
+PASS tests/test_academic_responsive.cjs
+PASS tests/test_academic_tools_141.cjs
+PASS tests/test_accessibility.cjs
+PASS tests/test_adaptive.cjs
+PASS tests/test_adaptive_review.cjs
+PASS tests/test_aurora.cjs
+PASS tests/test_automation_142.cjs
+PASS tests/test_bibliography_132.cjs
+PASS tests/test_companion.cjs
+PASS tests/test_consolidated_17.cjs
+PASS tests/test_consolidation_16.cjs
+PASS tests/test_content_learning.cjs
+PASS tests/test_deadlines.cjs
+PASS tests/test_detached.cjs
+PASS tests/test_device.cjs
+PASS tests/test_equations.cjs
+PASS tests/test_error_notebook.cjs
+PASS tests/test_exercises.cjs
+PASS tests/test_flashcards.cjs
+PASS tests/test_fsrs.cjs
+PASS tests/test_header.cjs
+PASS tests/test_help_17.cjs
+PASS tests/test_integrity.cjs
+PASS tests/test_interdisciplinary.cjs
+PASS tests/test_knowledge_map.cjs
+PASS tests/test_learning.cjs
+PASS tests/test_library_131.cjs
+PASS tests/test_mastery.cjs
+PASS tests/test_mastery_analytics.cjs
+PASS tests/test_mobile.cjs
+PASS tests/test_navigation.cjs
+PASS tests/test_notifications.cjs
+PASS tests/test_ocr_wasm_18.cjs
+PASS tests/test_offline.cjs
+PASS tests/test_pdf_release.cjs
+PASS tests/test_phase122_integration.cjs
+PASS tests/test_phase18.cjs
+PASS tests/test_planning.cjs
+PASS tests/test_productivity.cjs
+PASS tests/test_productivity_721.cjs
+PASS tests/test_profile.cjs
+PASS tests/test_reader_131.cjs
+PASS tests/test_reading.cjs
+PASS tests/test_recovery.cjs
+PASS tests/test_refinement_171.cjs
+PASS tests/test_research_151.cjs
+PASS tests/test_review_center.cjs
+PASS tests/test_search_help.cjs
+PASS tests/test_study_station.cjs
+PASS tests/test_writing_152.cjs
+Sintaxe JS: aprovada. 79 hashes locais. PDF.js 3.11.174.
+OCR real: ORBITA SPACE / ACADEMIC STUDY 2026 reconhecidos com core WASM e modelo incluídos.
+DOCX: XML/relacionamentos bem-formados; abertura LibreOffice e conversão PDF A4 2 páginas, com numeração e expressão matemática.
+4 suítes Playwright tentadas: BLOQUEADAS na inicialização do Chromium (executável ausente). Não aprovadas.
+Instalação real, acessibilidade visual, Drive/IndexedDB/OCR de navegador e dispositivos físicos pendentes.

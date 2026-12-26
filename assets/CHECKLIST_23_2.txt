@@ -1,0 +1,49 @@
+ÓRBITA SPACE — FASE 23.2: GERENCIAMENTO SEGURO DE ESPAÇOS LOCAIS
+Base: Fase 23.1. Sem migração ou exclusão automática de dados.
+
+Validação em dispositivo real (use espaços fictícios para excluir):
+[ ] 1. A versão 23.2 é preparada e instalada sem interrupção.
+[ ] 2. Dados, PDFs, configurações e espaços anteriores permanecem.
+[ ] 3. Meu Espaço > Gerenciar espaços exibe os nomes e estados.
+[ ] 4. Criação, renomeação e troca continuam funcionando.
+[ ] 5. Backup ZIP do espaço ativo gera arquivo com PDFs locais.
+[ ] 6. Salvar originais importados exporta os arquivos guardados localmente (se houver).
+[ ] 7. Espaço original protegido; espaço em uso não pode ser excluído.
+[ ] 8. Arquivar outro espaço mantém dados e não permite abri-lo até reativar.
+[ ] 9. Reativar recupera o acesso e os dados.
+[ ] 10. Fechar outras abas e desativar Web Push são requisitos para arquivar/excluir.
+[ ] 11. Confirmação de exclusão exige nome exato e ciência da perda local/backup.
+[ ] 12. Cancelar ou digitar nome errado não exclui.
+[ ] 13. Excluir espaço fictício remove somente seus dados locais e vínculo Drive local.
+[ ] 14. Arquivos na nuvem, espaço original e demais espaços não são removidos.
+[ ] 15. Em caso de interrupção, aparece Exclusão pendente; permite retomar, não reativar.
+[ ] 16. Central de Ajuda e tour inicial funcionam; guias explicam os novos controles.
+[ ] 17. Temas claro/escuro, computador, celular e tablet; versão preparada offline.
+[ ] 18. Backups, leitor PDF, sincronização, notificações anteriores e demais módulos.
+[ ] 19. Arquivo de verificação Google permanece acessível após publicação.
+
+COMO USAR
+1. No espaço que pretende remover, entre em Meu Espaço > Gerenciar espaços.
+2. Clique Backup ZIP e, se quiser preservar originais importados de escrita,
+   Salvar originais importados. Confira os downloads. O segundo ZIP é uma
+   cópia de arquivos para guarda manual, não restauração automática.
+3. Se ativou Web Push, desative no próprio espaço e aguarde confirmação.
+4. Abra o espaço original ou outro ativo. Feche as outras abas/janelas da Órbita.
+5. Escolha Arquivar (reversível) ou Excluir (definitivo neste navegador).
+   Para exclusão, digite o nome exato e confirme. Se a operação interromper,
+   retome no gerenciador, após fechar outras janelas. Não há reativação parcial.
+
+Arquivar/excluir exige navegador com Web Locks e Service Worker 23.2 ativo
+(sem necessidade de conexão depois de preparado, exceto para confirmar
+a desativação Web Push, quando aplicável). O espaço original não pode ser
+arquivado/excluído. Outros espaços não recebem limpeza de banco ou chaves.
+Nenhum arquivo do Google Drive é excluído; somente o vínculo local é liberado.
+O backup acadêmico existente não inclui preferências privadas de conexão
+nem originais de escrita armazenados separadamente. Não há exclusão remota
+de dados presentes em outros navegadores/dispositivos.
+
+Validações técnicas em tests/RESULTADOS_23_2.txt. Pendências anteriores mantidas.
+Não declarar testes físicos aprovados automaticamente.
+PUBLICAÇÃO: copie sobre o repositório atual, preserve seu HTML de verificação
+Google existente e confira edições próprias de privacidade/termos; se houver
+edição de arquivos cobertos por hashes, solicite integração e recálculo.

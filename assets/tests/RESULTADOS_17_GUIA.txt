@@ -1,0 +1,53 @@
+FASE 17 CONSOLIDADA — versão 17.0.1 / Guia por área — execução técnica
+48 suítes Node, 48 aprovadas
+PASS tests/test_academic_responsive.cjs
+PASS tests/test_academic_tools_141.cjs
+PASS tests/test_accessibility.cjs
+PASS tests/test_adaptive.cjs
+PASS tests/test_adaptive_review.cjs
+PASS tests/test_aurora.cjs
+PASS tests/test_automation_142.cjs
+PASS tests/test_bibliography_132.cjs
+PASS tests/test_companion.cjs
+PASS tests/test_consolidated_17.cjs
+PASS tests/test_consolidation_16.cjs
+PASS tests/test_content_learning.cjs
+PASS tests/test_deadlines.cjs
+PASS tests/test_detached.cjs
+PASS tests/test_device.cjs
+PASS tests/test_equations.cjs
+PASS tests/test_error_notebook.cjs
+PASS tests/test_exercises.cjs
+PASS tests/test_flashcards.cjs
+PASS tests/test_fsrs.cjs
+PASS tests/test_header.cjs
+PASS tests/test_help_17.cjs
+PASS tests/test_integrity.cjs
+PASS tests/test_interdisciplinary.cjs
+PASS tests/test_knowledge_map.cjs
+PASS tests/test_learning.cjs
+PASS tests/test_library_131.cjs
+PASS tests/test_mastery.cjs
+PASS tests/test_mastery_analytics.cjs
+PASS tests/test_mobile.cjs
+PASS tests/test_navigation.cjs
+PASS tests/test_notifications.cjs
+PASS tests/test_offline.cjs
+PASS tests/test_pdf_release.cjs
+PASS tests/test_phase122_integration.cjs
+PASS tests/test_planning.cjs
+PASS tests/test_productivity.cjs
+PASS tests/test_productivity_721.cjs
+PASS tests/test_profile.cjs
+PASS tests/test_reader_131.cjs
+PASS tests/test_reading.cjs
+PASS tests/test_recovery.cjs
+PASS tests/test_refinement_171.cjs
+PASS tests/test_research_151.cjs
+PASS tests/test_review_center.cjs
+PASS tests/test_search_help.cjs
+PASS tests/test_study_station.cjs
+PASS tests/test_writing_152.cjs
+Sintaxe JS validada. 70 hashes verificados. PDF.js 3.11.174 preservado.
+Browser: 4 tentativas bloqueadas; /usr/lib/chromium/chromium: not found. Não aprovadas.
+Validação de instalação, dispositivos reais e sincronização real pendente.

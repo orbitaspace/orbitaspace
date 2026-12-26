@@ -1,0 +1,66 @@
+ÓRBITA SPACE — FASE 24.0
+USABILIDADE, NAVEGAÇÃO E PERSONALIZAÇÃO
+Checklist simplificado de validação (32 critérios)
+
+Base: Orbita23_4.zip. Mantenha backup ZIP antes de instalar.
+Nenhuma nova área acadêmica foi criada. Há controles incorporados ao
+Painel Geral, Meu Espaço, menu, pesquisa e escrita científica.
+A validação abaixo é para teste em uso real; não equivale ao teste Node.
+
+A — PAINEL GERAL
+[ ] 01. A atualização 24.0 prepara e instala sem interrupção.
+[ ] 02. Todos os cartões e indicadores anteriores continuam acessíveis.
+[ ] 03. Botão Personalizar abre as configurações.
+[ ] 04. Arrastar uma linha reorganiza os blocos, sem alterar dados.
+[ ] 05. Setas para cima e baixo produzem a mesma reorganização.
+[ ] 06. Ocultar e reexibir um bloco funciona.
+[ ] 07. Larguras 1/3, 1/2, 2/3 e inteira funcionam no computador.
+[ ] 08. Restaurar padrão recupera a disposição.
+[ ] 09. Desfazer e refazer personalização funcionam na sessão atual.
+[ ] 10. Preferências são mantidas após sair e voltar ao perfil.
+
+B — MENU E PESQUISA
+[ ] 11. As mesmas 20 rotas do menu anterior estão disponíveis.
+[ ] 12. Fixar módulos cria um grupo Favoritos, sem duplicar controles.
+[ ] 13. Setas e arrastar reorganizam módulos dentro dos grupos.
+[ ] 14. Módulos ocultos seguem acessíveis pela pesquisa.
+[ ] 15. Início e configurações não podem ser ocultados.
+[ ] 16. Ctrl+K / Cmd+K mantém busca acadêmica e inclui ações rápidas.
+[ ] 17. Criar rápido abre os formulários de tarefa, compromisso, estudo,
+        conteúdo, anotação, flashcard, livro, avaliação, projeto e escrita.
+[ ] 18. Cancelar criação não gera registros duplicados.
+
+C — APARÊNCIA E CONTINUIDADE
+[ ] 19. Temas claro, escuro, OLED e sistema funcionam.
+[ ] 20. Cores de destaque, densidade, tamanho de texto e animações funcionam.
+[ ] 21. A leitura contínua prioriza livros acessados recentemente.
+[ ] 22. Continue de onde parou abre livros, conteúdos, documentos,
+        anotações, projetos e áreas previamente acessados.
+[ ] 23. Registro removido/arquivado não aparece no histórico ativo.
+[ ] 24. Limpar histórico não apaga o registro acadêmico.
+[ ] 25. Na escrita, desfazer/refazer bloco funciona em operações
+        estruturais; após edição posterior, restauração antiga é bloqueada.
+[ ] 26. Ajuda orienta personalização e criação rápida.
+
+D — PRESERVAÇÃO E SEGURANÇA
+[ ] 27. Preferências e recentes de um perfil não aparecem no outro.
+[ ] 28. A seleção de perfis, PIN e portabilidade do Drive permanecem.
+[ ] 29. Backups e restauração preservam dados acadêmicos e PDFs.
+[ ] 30. Offline, PDF.js 3.11.174, calendário e escrita funcionam.
+[ ] 31. Sincronização e notificações permanecem funcionais.
+[ ] 32. Layout adaptado no computador, iPhone e tablet Samsung.
+
+Escopo e limitações:
+- Preferências, recentes e histórico de desfazer personalizações são locais.
+- O arraste é feito nas listas de personalização; os botões de seta são
+  alternativa acessível. No menu, módulos fixados ficam no grupo Favoritos;
+  os demais mantêm seus grupos originais e ordenação configurável.
+- O painel personaliza blocos existentes; indicadores e cartões dentro
+  de um bloco de indicadores/estudo não são configurados separadamente.
+- Histórico de desfazer blocos é limitado à sessão/estrutura do documento
+  e não é uma lixeira universal. Versões científicas e recuperação
+  anteriores permanecem. Exclusões acadêmicas não são revertidas por
+  este histórico.
+- Não há mudança de credenciais, dados de terceiros, APIs ou publicação.
+- Preserve o HTML de verificação Google ao copiar arquivos.
+- Confira tests/RESULTADOS_24.txt. Pendências históricas preservadas.

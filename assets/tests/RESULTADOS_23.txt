@@ -1,0 +1,34 @@
+FASE 23 — RESULTADOS TÉCNICOS
+Base: Orbita22.zip SHA-256
+43f919402b790f47ca7fa80d7e49de5732363a40000dba4ae1f55f009d01a991
+
+Executado:
+- 57 suítes Node.js: 57 aprovadas, 0 falhas, versão final de código.
+  55 regressões anteriores e 2 novas suítes:
+  test_profiles_23.cjs: nomes originais preservados, escopo local/session,
+  nomes de bancos, criação e troca, escape, perfil desconhecido,
+  vínculo Drive, dono de push, limpeza e preservação (VM/IDB simulados).
+  test_public_push_23.cjs: SQLite real com adaptador D1, autenticação por
+  convite, CORS, mesmo ID em tenants diferentes, isolamento de dispositivos
+  e agenda, endpoint global único, CAS, dois envios reais criptografados
+  de forma local e decriptação independente, transporte simulado, pausa,
+  rate de teste, revogação e exclusão em cascata.
+- test_offline.cjs ampliado para roteamento do clique de popup pelo espaço.
+  Instalação, verificação de cache, fallback, notificações simuladas.
+- 73 arquivos JavaScript de aplicação/integração/Workers: node --check OK.
+- 119 hashes SHA-256 do shell conferidos. Versão 23.0; cache da 22.0
+  e anteriores preservado. PDF.js/worker locais 3.11.174.
+- Conferência adicional em test_pdf_release.cjs: 3.11.174 e mitigação
+  isEvalSupported:false em cada chamada getDocument (passou).
+- Estrutura, CRC do ZIP e comparação dos caminhos com a Fase 22.
+- Tentativa de tests/test_phase23_browser.py bloqueada no lançamento do
+  Chromium: /usr/lib/chromium/chromium ausente (exit 127). Não houve
+  teste de navegador real de interface ou IndexedDB nesta versão.
+- Não executados: publicação Worker/D1 no Cloudflare, quotas/CPU Cron,
+  entrega push real, OAuth/Drive real de segundo usuário, restauração
+  sobre dados reais, responsividade em aparelhos físicos, revisão legal,
+  pentest/auditoria independente. Não são aprovados automaticamente.
+- Os testes de perfis locais não demonstram segurança contra acesso ao
+  mesmo perfil de navegador. Use contas de SO ou perfis separados.
+- Guia de lançamento em CONFIGURAR_PUBLICACAO_23.txt, revisão em
+  AUDITORIA_23.txt, checklist manual com 36 critérios em CHECKLIST_23.txt.

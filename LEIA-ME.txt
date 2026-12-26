@@ -572,3 +572,34 @@ texto claro ou token OAuth é incluído nos backups acadêmicos.
 Ver CHECKLIST_23_4.txt e tests/RESULTADOS_23_4.txt.
 Não apague o arquivo de verificação Google já publicado no seu
 repositório. Mantenha cópias de segurança antes de atualizar.
+
+FASE 24.0 — USABILIDADE, NAVEGAÇÃO E PERSONALIZAÇÃO
+A fase amplia as funcionalidades existentes sem adicionar rotas ao menu.
+Painel Geral > Personalizar: ordenação por arraste de linhas ou setas,
+ocultar/reexibir e largura dos blocos, restaurar padrão e desfazer/refazer
+preferências salvas nesta sessão. Meu Espaço > Personalização oferece
+também menu e aparência. No menu, fixar movimenta o botão original para
+Favoritos, sem duplicar a área; ocultar não impede encontrar pela pesquisa.
+Comandos de criação e navegação ampliam Ctrl+K; Criar no cabeçalho abre
+formulários existentes. Nenhum registro é criado sem a confirmação
+normal do formulário. Continue de onde parou usa histórico local de
+identificadores; não cria cópias acadêmicas. A leitura contínua prioriza
+a última leitura. Na escrita científica, desfazer/refazer bloco usa
+histórico limitado e valida o estado atual antes de substituir estruturas.
+Tema automático (sistema), claro, escuro, OLED, cor de destaque, densidade,
+texto ampliado e animações reduzidas são preferências locais por perfil.
+A personalização não altera a sincronização acadêmica nem vai ao Drive.
+Permanece necessário reconectar o Google e recuperar PDFs individualmente
+quando aplicável. Não remova o arquivo de verificação Google ao atualizar.
+Leia CHECKLIST_24.txt e tests/RESULTADOS_24.txt.
+
+ROADMAP DE CONTINUIDADE
+As propostas 25 (experiência pública/acessibilidade), 26 (mobile/tablet),
+27 (recursos acadêmicos integrados a áreas existentes) e 28 (segurança,
+confiabilidade e otimização) permanecem planejadas. Evitar novas áreas
+independentes: implementar inicialmente como melhorias de módulos
+existentes. Desfazer alterações acadêmicas gerais/lixeira universal,
+personalização individual dos subcartões, melhorias de acessibilidade
+em todas as áreas, configurações mais avançadas de navegação móvel e
+sincronização de preferências de interface são pendências a avaliar.
+Todos os checklists e pendências anteriores continuam preservados.

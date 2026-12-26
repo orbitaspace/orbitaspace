@@ -1,0 +1,48 @@
+FASE 20 · RESULTADOS TÉCNICOS
+Base: Orbita19.zip
+SHA-256: 24415cf1dd6c35f47c5645ee62331d22b51f4bfc0b7b63293eef2e3a2c7fedee
+
+VALIDADOS EM AMBIENTE CONTROLADO
+- 51/51 suites Node (incluindo regressões, FSRS, integridade, backup, escrita,
+  geração OOXML, OCR, sincronização simulada e cache). Alguns testes usam
+  DOM/IDB/PDF simulados; não equivalem a dispositivos físicos.
+- 69 arquivos JS próprios/de integração aprovados em node --check.
+- Chromium real 158.0.8127.0, Playwright, servidor local, sem acesso a contas
+  ou dados de usuário. Todas as seis suítes abaixo concluídas com sucesso.
+  1. test_phase20_browser.py: Worker + WASM reais, dois dicionários e termos
+     pessoais, sugestões, sublinhado e aplicação por clique sem markup
+     persistido; editor de 155 blocos paginado (50 por vista); PDF real de 55
+     páginas (165 parágrafos), preservando expressão entre parênteses; PDF
+     de 300 páginas (900 blocos) aceito e PDF de 301 páginas rejeitado;
+     HTML real com parágrafos separados, negrito, sub/sobrescrito e
+     alinhamento; TXT de 1.200 blocos e rejeição de 1.201; rascunho de
+     documento via IndexedDB e limpeza pós-salvamento; SW preparado, reload
+     sem rede, corretor e PDF.js 3.11.174 reais offline. Nenhum erro JS
+     de página foi capturado nessa suíte.
+  2. test_browser.py: restauração JSON, rejeição duplicada e rollback.
+  3. test_sync_apply.py: aplicação remota LOCAL simulada em IndexedDB,
+     preservação de PDF e PDF desvinculado, rejeição de vínculo inválido,
+     concorrência, guarda de edição e duplicação. A fixture original
+     falhava também na Fase 19 porque alterava a referência do snapshot
+     compartilhado ao construir dados remotos; a fixture foi isolada
+     com structuredClone (não foi relaxada a proteção do produto).
+  4. test_refinement_browser.py: busca e teclado, filtro, 20 módulos,
+     4 dimensões e os 2 temas.
+  5. test_responsive.py: sete resoluções (320x568 a 1920x1080), dois temas,
+     módulos anteriores.
+  6. test_writing_import_browser.py: DOCX real gerado, HTML inerte, original
+     em IndexedDB, editor e compatibilidade anterior de dicionários.
+- A validação estática do pacote confirma 113 hashes SHA-256 de recursos
+  de instalação, PDF.js/worker locais 3.11.174 e ausência de referência
+  executável a 3.11.274. Mantidos todos os 178 caminhos da base.
+
+A VALIDAR MANUALMENTE
+- Instalação sobre a cópia real da Fase 19 aprovada pelo usuário, e atualização
+  publicada no GitHub Pages com hashes iguais.
+- iPhone/Safari e Samsung/Chrome físicos; capacidade de memória real com
+  documentos grandes e PDFs de alto conteúdo visual.
+- Drive com conta autenticada, sincronização bidirecional em dispositivos
+  distintos e backup ZIP contendo PDFs reais e dados acadêmicos do usuário.
+- Qualidade de reconstrução para PDFs arbitrários, multicolunas, digitalizados
+  e documentos Word com objetos complexos; corretor é ortográfico (não
+  gramatical), idioma inglês EUA. Nenhuma aprovação manual é presumida.

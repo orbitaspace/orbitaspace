@@ -1,0 +1,24 @@
+FASE 21 — RESULTADOS TÉCNICOS
+Base: Orbita20.zip (SHA-256 29532e718efcf879015b2e20082439551ffd1e383131e684d92fd1899ef77eeb).
+- 53 suítes JavaScript, incluindo regressões anteriores e as 2 novas
+  suítes test_calendar_popups_21.cjs e test_punctuation_21.cjs.
+  As novas suítes testam em VM/IDB/SW simulados: opt-in, flag individual,
+  antecedência, horário silencioso, encerramento e recorrência, revalidação
+  de fontes, deduplicação, fallback, privacidade, escape e .ics com VALARM,
+  clique no dia (SW simulado), regras PT/EN, proteção de padrões científicos,
+  parênteses, sugestões, rejeição de trecho obsoleto e markup preservado.
+- 71 arquivos de JavaScript próprios/integração verificados em node --check.
+- 115 hashes de instalação SHA-256 verificados; cache 210-v1, fallback 200-v1
+  e anteriores, PDF.js e worker locais 3.11.174.
+- Verificação estrutural e CRC do ZIP, comparação de caminhos da Fase 20.
+- Tentativa do teste de navegador test_phase21_browser.py bloqueada na
+  inicialização: o lançador /usr/bin/chromium existe, porém o executável
+  /usr/lib/chromium/chromium não está instalado no ambiente atual (exit 127).
+  Tentada alternativa de pacote Chromium; acesso ao registro expira.
+  Não houve teste de navegador real nesta versão. Os testes reais da
+  Fase 20 continuam registrados separadamente e não validam a nova UI.
+- Não executados: entrega efetiva em dispositivos físicos (Windows, iOS,
+  Android), importação de .ics pelo calendário externo, publicação/atualização
+  real sobre dados do usuário e sincronização com conta Google Drive.
+- O scheduler web depende do processo ativo; não dispõe de push remoto.
+  Padrões de pontuação são sugestões heurísticas, não análise gramatical.

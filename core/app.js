@@ -60,6 +60,7 @@
         ThemeManager.init();
         UI.initNavigation();
         if(typeof Interface17!=='undefined')Interface17.init();
+        if(typeof Usability24!=='undefined')Usability24.init();
         UI.initMobileViewport();
         UI.enhanceControls(document);
         document.addEventListener("keydown",e=>UI.modalKey(e));
@@ -87,6 +88,7 @@
         const changed=State.currentView!==viewKey;
         if(typeof Interface17!=='undefined'&&Interface17.query)Interface17.clear();
         State.currentView = viewKey;
+        if(changed&&typeof Usability24!=='undefined')Usability24.record('view',viewKey);
         const profileButton=document.getElementById('profileAccess');
         if(viewKey==='profile')profileButton?.setAttribute('aria-current','page');else profileButton?.removeAttribute('aria-current');
         document.querySelectorAll('.nav-item').forEach(btn => {
@@ -119,6 +121,7 @@
         container.dataset.module = State.currentView;
         container.classList.toggle("station-focus",State.currentView=== "station" && typeof StudyStation!=="undefined" && StudyStation.focus && !!StudyStation.draft);
         try{container.innerHTML = renderer();
+        if(typeof Usability24!=='undefined')Usability24.enhance(container);
         UI.enhanceControls(container);
         if(typeof Equations!=="undefined")Equations.renderText(container);
         if(typeof Alerts!=='undefined')Alerts.refresh();

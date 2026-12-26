@@ -1,0 +1,15 @@
+const vm=require('vm'),fs=require('fs'),assert=require('node:assert/strict');
+const ctx=vm.createContext({console,structuredClone,Utils:{addDaysISO:(d,n)=>new Date(Date.parse(d)+n*86400000).toISOString().slice(0,10),uuid:()=>Math.random().toString(36)},Flashcards:{init(){},statsView(){},persist(){},stop(){}},Productivity:{render(){}},State:{},Views:{learning(){},contentLearning(){},station:{},dashboard(){},reviewPlanner(){}},Planning:{render(){}},MasteryAnalytics:{render(){}},Adaptive:{},GlobalSearch:{index(){}},Actions:{},HelpCenter:{sections:[]},performance:{now:()=>10},Date});
+for(const f of ['fsrs','adaptive-review'])vm.runInContext(fs.readFileSync('modules/'+f+'.js','utf8'),ctx);
+const A=vm.runInContext('AdaptiveReview',ctx),F=vm.runInContext('FSRS',ctx),t=Date.parse('2026-12-21T12:00:00Z');
+const s={id:'s',index:0,queue:[{id:'a'},{id:'b'}],elapsed:0};
+const r={id:'fcreview_s_0',schedule:F.next(null,1,t)};
+assert(A.appendRetry(s,s.queue[0],r));assert.equal(s.queue.length,3);assert.equal(s.queue[2].notBefore,t+600000);assert(!A.appendRetry(s,{id:'a',retries:3},r));
+const waiting={queue:[{id:'a',notBefore:t+600000},{id:'b'}],index:0};A.choose(waiting,t);assert.equal(waiting.queue[0].id,'b');
+const a={id:'1',cardId:'a',rating:3,at:new Date(t-86400000).toISOString(),schedule:F.next(null,3,t-86400000),clockVersion:2,durationMs:3000};
+const b={id:'2',cardId:'a',rating:1,at:new Date(t).toISOString(),clockVersion:2,durationMs:4000};
+const other={id:'3',cardId:'a',reverse:true,rating:4,at:new Date(t).toISOString(),durationMs:100};
+const stats=A.statsHistory([a,b,b,other,{...b,id:'undo',undone:true}],[{id:'a'}],t,7);
+assert.equal(stats.valid.length,2);assert.equal(stats.groups.at(-1).observed,0);assert(stats.groups.at(-1).estimated>0);assert.equal(stats.groups.at(-1).times[0],4000);assert.equal(stats.groups.at(-2).estimated,null);
+assert.equal(A.recordId(s),'fcreview_s_0');s.retryToken='new';assert.equal(A.recordId(s),'fcreview_s_0_new');
+console.log('PASS: reaprendizagem, limite de repetições, fila pronta, estimativa anterior, exclusão de anuladas, direção independente, duração e IDs');
