@@ -1,0 +1,52 @@
+ÓRBITA SPACE — FASE 24.0 — RESULTADOS TÉCNICOS
+Base Orbita23_4.zip, SHA-256:
+b129075b65914b6740ac3fc06dca7ee3f97a8829f8f7117371e8f5f4f9cca56c
+
+Executados:
+- 62 suítes Node.js aprovadas, 0 falhas (61 regressões e 1 nova).
+- test_usability24.cjs: normalização de preferências malformadas, rascunho
+  antes do salvamento, ordenação, largura, visibilidade, restauração,
+  histórico local e desfazer/refazer, movimentação de controles originais
+  do menu, módulos ocultos ainda pesquisáveis, perfis independentes,
+  tema automático e OLED, comandos que abrem os formulários existentes,
+  registro recente sem títulos/payload e sem duplicação, reorganização
+  de blocos existentes do painel com preservação de extensões, e
+  desfazer/refazer estrutura de documento com proteção contra edição
+  posterior ou troca de documento (VM, DOM/serviços simulados).
+- test_help_17.cjs: 35 guias, pesquisa, cobertura de áreas e cache.
+- test_offline.cjs: ciclo do SW, instalação interrompida, corrupção,
+  isolamento, verificação dos hashes e recuperação simulados. Cache
+  anterior 23.4 preservado e acessível. PDF.js 3.11.174 mantido.
+- 136 arquivos JS/MJS/CJS próprios passaram no node --check.
+- 13 fixtures Python verificadas com ast.parse.
+- HTML estrutural: 40 IDs estáticos únicos; exatamente as mesmas 20
+  rotas de menu da base, na mesma ordem HTML (personalização é dinâmica).
+- 120 hashes SHA-256 de recursos do shell conferidos.
+- ZIP completo: CRC, nomes de arquivos e hashes internos verificados.
+  Todos os arquivos da base 23.4 preservados no pacote.
+
+Não executados/concluídos:
+- test_usability24_browser.py foi tentado, mas Chromium não iniciou:
+  /usr/lib/chromium/chromium ausente, código de saída 127.
+  Não houve validação visual real, navegação real por teclado, arraste
+  em dispositivo físico, IndexedDB real nem testes de resolução em
+  navegador. O teste de navegador está incluído para futura execução.
+- Autorização Drive real, sincronização entre dispositivos, Web Push real,
+  teste de PDF em dispositivo físico e publicação não executados.
+  Testes de integração e regressão usam ambientes simulados, exceto
+  operações locais explicitadas nas respectivas suítes anteriores.
+- Nenhum acesso aos dados pessoais ou alteração da publicação ocorreu.
+
+Limitações:
+- Preferências e recentes locais por perfil/navegador.
+- Arraste nas listas de personalização; setas para teclado/toque.
+- Personalização por bloco (indicadores e estudo agrupados).
+- Menu reorganiza dentro dos grupos; favoritos são os botões originais
+  movidos, não módulos duplicados. Busca mostra módulos ocultos.
+- Desfazer/refazer de personalização é limitado à sessão atual.
+- Desfazer/refazer da escrita atua em operações estruturais recentes
+  com limite de memória e verificação da versão do conteúdo; não
+  substitui lixeira, histórico de versões ou recuperação de rascunhos.
+- Não há restauração geral de registros acadêmicos excluídos nesta fase.
+- A fase não acrescenta serviços pagos, telemetria ou IA generativa.
+  Demais pendências e roteiro mantidos nos documentos históricos.
