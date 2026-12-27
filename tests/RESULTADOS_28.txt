@@ -1,0 +1,39 @@
+FASE 28.0 — RESULTADOS TÉCNICOS
+Base: Orbita27.zip (SHA-256 f2d35e7fc94c79ed8779b2c2f250b535d5184bdf80dc2a1fc0422f5a9459d99f).
+69/69 suítes Node/CJS executadas com código de saída zero.
+Inclui todas as 66 suítes anteriores e três novas: test_feedback28,
+test_reliability28 e test_pwa28. Ajustadas as asserções das 37 guias
+e da nova versão/cache, preservando testes de versões anteriores.
+148 arquivos próprios JS/CJS verificados sintaticamente, mais Code.gs.
+18 roteiros Python analisados sintaticamente. 5 HTML verificados quanto
+a IDs e referências locais. 129 hashes SHA-256 conferidos.
+281 caminhos da base preservados. PDF.js 3.11.174 mantido.
+test_feedback28: endpoint ausente/inválido, origem e desafio corretos,
+prova de conexão sem corpo, consentimento, POST para frame, resultado
+interno, duplicação, falhas e timeout. Google Apps Script avaliado
+com mocks de serviços Google; nenhuma implantação ou e-mail real.
+Backend 28 preserva destinatário, limita tentativas e protege
+protocolos por sete datas UTC; teste de duplicação entre dias.
+test_reliability28: JSZip real do projeto gerando e lendo fixture ZIP,
+CRC32 correto e incorreto, dados JSON, ZIP legado, dependências,
+PDFs vinculados e desvinculados, limites, prévia sem leituras ou
+gravações no IndexedDB. Motor de restauração também validado pelas
+suítes anteriores. Indicadores e idade de exportação conferidos.
+test_pwa28: eventos repetidos, verificação única, controle de reparo,
+rechecagem do controlador; API Service Worker simulada.
+test_offline: preparação/reparo, proteção de versões antigas inclusive
+27.0, 129 hashes e novos recursos, alias e worker PDF local.
+Teste browser: tests/test_reliability28_browser.py foi iniciado; o
+executável Chromium não abriu (exec /usr/lib/chromium/chromium ausente,
+código 127). Não houve execução das interações ou validação visual
+nesta execução. Não declarar teste físico/navegador aprovado.
+Pendente: instalação e atualização reais em desktop/iOS/Android,
+sincronização com dados reais, backup e restauração do perfil de teste,
+PDF real online/offline e validação visual.
+O usuário confirmou que ainda não ativou o Apps Script. A implantação,
+a resposta do serviço Google em navegador real (frames, permissões,
+restrições do navegador) e a recepção de e-mails NÃO foram testadas.
+O arquivo de configuração fica vazio até autorização do desenvolvedor;
+alternativas Gmail e cliente de e-mail continuam disponíveis.
+Nenhuma alteração no projeto Google e nenhum envio real autorizado
+ou executado nesta entrega. Consulte CONFIGURAR_FEEDBACK_28.txt.

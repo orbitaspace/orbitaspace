@@ -3,8 +3,8 @@ const OrbitaPWA = (() => {
   let offlineReady = false;
   let offlineText = 'Verificando recursos…';
   let registration;
-  let sequence = 0;
-  const VERSION = '27.0';
+  let sequence = 0, offlineCheck=null, checkedWorker=null, checkedAt=0, retrying=null;
+  const VERSION = '28.0';
   let updateText = 'Versão '+VERSION, checking = false, applying = false;
   function showUpdate(text) {
     updateText=text;
@@ -46,7 +46,7 @@ const OrbitaPWA = (() => {
     if(applying)return;
     const worker=registration?.waiting;
     if(!worker){showUpdate('Nenhuma atualização preparada');return;}
-    if(BackupManager.restoring||BackupManager.exporting||BackupManager.resetting){showUpdate('Aguarde o backup ou a restauração');return;}
+    if(BackupManager.restoring||BackupManager.exporting||BackupManager.resetting||(typeof Reliability28!=='undefined'&&Reliability28.busy)||(typeof Feedback28!=='undefined'&&Feedback28.busy)){showUpdate('Aguarde o backup ou a restauração');return;}
     if(GoogleDrive.syncBusy||GoogleDrive.storageBusy||GoogleDrive.busy){showUpdate('Aguarde a operação do Google Drive');return;}
     if(!confirm('Finalize edições, leitura, backups e transferências. Feche outras janelas da Órbita Space. Autoriza ativar a nova versão e recarregar?'))return;
     applying=true;showUpdate('Validando atualização…');
@@ -65,7 +65,13 @@ const OrbitaPWA = (() => {
     const button=document.getElementById('offlineStatus');
     if(button) button.textContent=(navigator.onLine?'Online':'Sem internet')+' · '+offlineText;
   }
-  async function checkOffline() {
+  function checkOffline(force=false) {
+    const worker=navigator.serviceWorker?.controller;
+    if(offlineCheck&&checkedWorker===worker&&!force)return offlineCheck;
+    if(!force&&worker===checkedWorker&&Date.now()-checkedAt<30000)return Promise.resolve(offlineReady);
+    checkedWorker=worker;const pending=performOfflineCheck().finally(()=>{if(offlineCheck===pending){offlineCheck=null;checkedAt=Date.now();}});offlineCheck=pending;return pending;
+  }
+  async function performOfflineCheck() {
     const seq=++sequence;
     const controller=navigator.serviceWorker?.controller;
     let ok=false;
@@ -74,19 +80,20 @@ const OrbitaPWA = (() => {
         const channel=new MessageChannel();
         const finish=value=>{clearTimeout(timer);channel.port1.close();resolve(value);};
         const timer=setTimeout(()=>finish(false),15000);
-        channel.port1.onmessage=e=>finish(e.data?.version==='27.0'&&e.data.ready===true);
+        channel.port1.onmessage=e=>finish(e.data?.version==='28.0'&&e.data.ready===true);
         try {controller.postMessage({type:'ORB_OFFLINE_STATUS'},[channel.port2]);} catch {finish(false);}
       });
     }
     if(seq!==sequence)return;
     offlineReady=ok;
     offlineText=ok?'Offline preparado':'Offline não preparado';
-    displayOffline();
+    displayOffline();return ok;
   }
-  async function retryOffline() {
+  function retryOffline() {if(retrying)return retrying;retrying=performOfflineRetry().finally(()=>{retrying=null});return retrying;}
+  async function performOfflineRetry() {
     offlineText='Preparando recursos…';displayOffline();
     try {if(registration && navigator.onLine) await registration.update();} catch(error){console.warn('Cache offline:',error);}
-    await checkOffline();
+    await checkOffline(true);
     if(!offlineReady && navigator.onLine && navigator.serviceWorker?.controller) {
       const channel=new MessageChannel();
       await new Promise(resolve=>{
@@ -95,7 +102,7 @@ const OrbitaPWA = (() => {
         channel.port1.onmessage=finish;
         try{navigator.serviceWorker.controller.postMessage({type:'ORB_OFFLINE_REPAIR'},[channel.port2]);}catch{finish();}
       });
-      await checkOffline();
+      await checkOffline(true);
     }
   }
   function offlineInfo() {
@@ -103,9 +110,9 @@ const OrbitaPWA = (() => {
   }
   window.addEventListener('online',()=>{displayOffline();retryOffline();});
   window.addEventListener('offline',()=>{displayOffline();checkOffline();});
-  window.addEventListener('pageshow',checkOffline);
+  window.addEventListener('pageshow',()=>checkOffline());
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkOffline();});
-  navigator.serviceWorker?.addEventListener('controllerchange',checkOffline);
+  navigator.serviceWorker?.addEventListener('controllerchange',()=>checkOffline(true));
   let registrationStatus = 'Verificando suporte…';
   const standalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   const refresh = () => {

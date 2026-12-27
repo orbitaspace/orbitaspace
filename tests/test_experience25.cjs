@@ -23,7 +23,7 @@ vm.runInContext(src+'\nthis.x=Experience25',c);const x=c.x;
  failSave=true;x.setup();committed=null;applied=null;await x.saveSetup(event);assert.equal(committed,null);assert.equal(applied,null);assert.equal(toast.at(-1)[0],'conflict');assert.equal(el.e25_save.disabled,false);
  assert.throws(()=>x.setupValues({hours:17},state.config,state.profile));assert.throws(()=>x.setupValues({hours:1.2},state.config,state.profile));
  assert.equal(x.chooseVoice([{localService:false,lang:'pt-BR'}]),null);x.readGuide('intro');assert.equal(spoken.length,1);assert.equal(spoken[0].voice.localService,true);assert.equal(spoken[0].lang,'pt-PT');x.stopSpeech();assert.equal(cancelled,1);
- const f=x.makeFeedback('Sugestão','Título','Texto',{online:true,theme:'dark'});assert(f.includes('27.0'));assert(!f.includes('Ana'));assert(!f.includes('UFRJ'));assert(!x.makeFeedback('Problema','Teste','Descrição',null).includes('Versão'));
+ const f=x.makeFeedback('Sugestão','Título','Texto',{online:true,theme:'dark'});assert(f.includes('28.0'));assert(!f.includes('Ana'));assert(!f.includes('UFRJ'));assert(!x.makeFeedback('Problema','Teste','Descrição',null).includes('Versão'));
  x.feedback();assert(modal.bodyHTML.includes('Nada é enviado automaticamente'));for(const [k,v] of Object.entries({type:'Sugestão',title:'<script>',desc:'</textarea>'}))el['e25_fb_'+k]={value:v};el.e25_fb_diag={checked:false};x.previewFeedback({preventDefault(){},currentTarget:{reportValidity:()=>true}});assert(modal.bodyHTML.includes('&lt;script&gt;'));assert(modal.bodyHTML.includes('&lt;/textarea&gt;'));
  // Standalone, disposable demonstration with interactive state.
  const demo=fs.readFileSync('apresentacao.html','utf8'),js=fs.readFileSync('core/public25.js','utf8');assert(!/localStorage|indexedDB|sessionStorage|fetch\(|GoogleDrive/.test(js));assert(demo.includes('Nada é salvo no seu perfil'));
@@ -37,7 +37,7 @@ vm.runInContext(src+'\nthis.x=Experience25',c);const x=c.x;
  const c=vm.createContext({window:win,navigator,document:{getElementById:k=>nodes[k],addEventListener(){}},console});
  vm.runInContext(fs.readFileSync('core/pwa.js','utf8')+'\nthis.pwa=OrbitaPWA',c);
  for(const k of ['offlineStatus','updateStatus','pwaInstallButton'])nodes[k]={};
- c.pwa.syncControls();assert.match(nodes.offlineStatus.textContent,/Online/);assert.match(nodes.updateStatus.textContent,/27.0/);assert.equal(nodes.pwaInstallButton.textContent,'Aplicativo instalado');
+ c.pwa.syncControls();assert.match(nodes.offlineStatus.textContent,/Online/);assert.match(nodes.updateStatus.textContent,/28.0/);assert.equal(nodes.pwaInstallButton.textContent,'Aplicativo instalado');
  navigator.onLine=false;c.pwa.syncControls();assert.match(nodes.offlineStatus.textContent,/Sem internet/);
  console.log('PASS: PWA controls rehydrate after insertion and reflect standalone/network state.');
 }

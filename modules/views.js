@@ -839,6 +839,7 @@ ${typeof Dashboard16!=='undefined'?Dashboard16.projects():`<section class="card"
               <div style="display:flex;gap:10px;flex-wrap:wrap;">
                 <button class="btn btn-secondary" onclick="BackupManager.exportJSON()">⬇️ Exportar JSON</button>
                 <button class="btn btn-primary" onclick="BackupManager.exportZIP()">📦 Backup Completo ZIP</button>
+                ${typeof Reliability28!=='undefined'?'<button class="btn btn-secondary" onclick="Reliability28.verifyDialog()">Conferir backup sem restaurar</button>':''}
               </div>
 
               <div style="border-top:1px solid var(--border-color);padding-top:12px;">
@@ -850,6 +851,7 @@ ${typeof Dashboard16!=='undefined'?Dashboard16.projects():`<section class="card"
                 <h4 style="font-size:0.9rem;margin-bottom:8px;">🛡️ Diagnóstico e segurança</h4>
                 <div style="display:flex;gap:10px;flex-wrap:wrap;">
                   <button class="btn btn-secondary btn-sm" onclick="BackupManager.runIntegrityCheck()">🔍 Verificar Integridade</button>
+                  ${typeof Reliability28!=='undefined'?'<button class="btn btn-secondary btn-sm" onclick="Reliability28.diagnose()">Segurança e confiabilidade</button>':''}
                   <button class="btn btn-danger btn-sm" onclick="BackupManager.confirmResetAll()">🗑️ Resetar Tudo</button>
                 </div>
                 <button class="btn btn-secondary" onclick="DetachedPDFs.panel()">📁 PDFs desvinculados</button><div id="integrityReportBox" style="margin-top:10px;"></div>

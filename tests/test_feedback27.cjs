@@ -11,8 +11,8 @@ const f=vm.runInContext(fs.readFileSync('core/feedback27.js','utf8')+'\nFeedback
  await f.loadEndpoint(p);assert(nodes.f27Send.hidden);assert(fetched[0][0].endsWith('/feedback-endpoint.json'));assert(!JSON.stringify(fetched).includes('Texto'));assert.equal(fetched[0][1].credentials,'omit');
  config=endpoint;await f.loadEndpoint(p);assert(!nodes.f27Send.hidden);confirmSend=false;f.sendDirect();assert.equal(forms.length,0);confirmSend=true;f.sendDirect();assert.equal(forms.length,1);assert.equal(submitting.action,endpoint);assert.equal(submitting.method,'POST');assert.equal(submitting.items.find(x=>x.name==='body').value,p.body);assert(toast.includes('ainda não foi confirmado'));f.sendDirect();assert.equal(forms.length,1);
  online=false;await f.loadEndpoint(p);assert(nodes.f27Send.hidden);assert.equal(fetched.length,2);
- let prop='',quota=100,fail=false,locks=0;
- const server=vm.createContext({HtmlService:{createHtmlOutput:html=>({html,setTitle(){return this}})},LockService:{getScriptLock:()=>({tryLock:()=>true,releaseLock:()=>locks++})},PropertiesService:{getScriptProperties:()=>({getProperty:()=>prop,setProperty:(_,v)=>prop=v})},MailApp:{getRemainingDailyQuota:()=>quota,sendEmail:m=>{sent.push(m);if(fail)throw Error('mock error')}}});
+ let props=new Map(),quota=100,fail=false,locks=0;
+ const server=vm.createContext({HtmlService:{createHtmlOutput:html=>({html,setTitle(){return this}})},LockService:{getScriptLock:()=>({tryLock:()=>true,releaseLock:()=>locks++})},PropertiesService:{getScriptProperties:()=>({getProperty:k=>props.get(k)||'',setProperty:(k,v)=>props.set(k,v)})},MailApp:{getRemainingDailyQuota:()=>quota,sendEmail:m=>{sent.push(m);if(fail)throw Error('mock error')}}});
  vm.runInContext(fs.readFileSync('feedback-server/Code.gs','utf8'),server);
  const post=(i,extra={})=>server.doPost({parameter:{ticket:'123456789012_'+i,subject:'Assunto',body:'Mensagem fictícia',reply:'user@example.com',to:'attacker@example.com',...extra}}).html;
  assert(server.doGet().html.includes('Nenhum e-mail'));assert.equal(sent.length,0);
@@ -20,6 +20,6 @@ const f=vm.runInContext(fs.readFileSync('core/feedback27.js','utf8')+'\nFeedback
  assert(post(1).includes('aceitou'));assert.equal(sent[0].to,target);assert.equal(sent[0].replyTo,'user@example.com');assert(post(1).includes('não será duplicada'));assert.equal(sent.length,1);
  fail=true;assert(post(2).includes('não confirmou'));fail=false;assert(post(2).includes('Já houve uma tentativa'));assert.equal(sent.length,2);
  assert(post(3).includes('aceitou'));assert(post(4).includes('Limite temporário'));assert.equal(sent.length,3);assert(locks>=6);
- prop='';quota=0;assert(post(5).includes('Limite temporário'));assert.equal(sent.length,3);
+ props.clear();quota=0;assert(post(5).includes('Limite temporário'));assert.equal(sent.length,3);
  console.log('PASS: destinatário fixo, URL e texto, ausência de envio automático, opt-in, offline, configuração segura, POST e relay simulado, validação, duplicação e limites.');
 })().catch(e=>{console.error(e);process.exitCode=1});

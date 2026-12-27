@@ -154,13 +154,12 @@
         }
       },
 
-      async applyRestoredData(data, zipInstance, integrityManifest=null) {
+      async prepareRestoredData(data, zipInstance, integrityManifest=null, current={bookBlobs:[]}) {
         this.validate(data);
         if(zipInstance&&!integrityManifest){integrityManifest=await this.readManifest(zipInstance);if(integrityManifest){
           const verified=JSON.parse(await (await this.verifiedEntry(zipInstance,'database.json',integrityManifest)).text());
           if(JSON.stringify(verified)!==JSON.stringify(data))throw Error('Os metadados não correspondem ao ZIP verificado.');
         }}
-        const current = await DB.snapshot();
         const prepared = Object.fromEntries(DB.STORES.filter(n => n !== 'bookBlobs').map(n => [n, data[n]]));
         prepared.bookBlobs = [];
         for (const book of data.books) {
@@ -184,7 +183,12 @@
         if(integrityManifest&&integrityManifest.checked.size!==integrityManifest.entries.size)throw Error('Há arquivos declarados no manifesto que não correspondem aos dados do backup.');
         const localBlobs=new Map(prepared.bookBlobs.filter(x=>!DetachedPDFs.isDetached(x)).map(x=>[x.id,x]));
         prepared.books=prepared.books.map(b=>({...b,hasBinary:localBlobs.has(b.id),fileSize:localBlobs.get(b.id)?.blob?.size||0}));
-        const issues = this.inspect(prepared);
+        return {prepared,issues:this.inspect(prepared),manifest:!!integrityManifest};
+      },
+
+      async applyRestoredData(data, zipInstance, integrityManifest=null) {
+        const current = await DB.snapshot();
+        const {prepared,issues}=await this.prepareRestoredData(data,zipInstance,integrityManifest,current);
         const warning = issues.length ? '\nAvisos: ' + issues.length + '\n' + issues.slice(0,8).join('\n') : '';
         if (!confirm('Restaurar backup e substituir todos os dados atuais? Guarde antes um ZIP completo. ' + (zipInstance ? '' : 'JSON não inclui PDFs; PDFs locais sem cadastro correspondente serão preservados como desvinculados. ') + warning)) return false;
         const preserveLatest=zipInstance?null:latest=>{

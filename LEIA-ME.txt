@@ -681,3 +681,36 @@ Configuração de endpoint mutável não integra o cache imutável.
 CHECKLIST_27.txt e tests/RESULTADOS_27.txt registram validação real.
 Próxima: 28 (segurança, confiabilidade e otimização), mantendo todas
 as pendências históricas e roadmap anteriores.
+
+FASE 28.0 — SEGURANÇA, CONFIABILIDADE E OTIMIZAÇÃO
+Base: Fase 27.0 aprovada; envio direto não ativado pelo desenvolvedor.
+Nenhum módulo novo. Configurações > Diagnóstico e segurança:
+painel somente leitura com integridade, PDFs, uso estimado da origem,
+persistência de armazenamento, exportação registrada, cache e Drive.
+A solicitação de persistência é voluntária, depende do navegador,
+não protege contra exclusão deliberada e não substitui backup.
+Conferir backup sem restaurar: JSON/ZIP, estrutura, vínculos, manifesto
+CRC32 quando presente, PDFs vinculados e desvinculados. Nenhum acesso
+ao banco é necessário para a prévia. Limite apenas da prévia: 64 MB
+JSON, 512 MB ZIP, estimativa 768 MB descompactados, até 10 mil entradas.
+O limite não declara arquivos maiores inválidos nem reduz capacidade
+dos recursos de exportação/restauração existentes. Não é antivírus nem
+assinatura digital; não substitui ensaio de restauração.
+Reutiliza a preparação existente da restauração sem efetivar gravação.
+Otimização do PWA: coalescência de verificações repetidas de cache,
+intervalo de 30 s para eventos passivos, verificações explícitas ou
+mudança de controlador forçadas, reparo único em andamento.
+Feedback: envio dentro do aplicativo com protocolo e desafio de
+confirmação do relay Google; teste de conexão sem mensagem; estados de
+endpoint vazio, inválido, rede, resposta legítima e incerteza. Fallback
+Gmail/mailto. Backend 28 com deduplicação por 7 datas UTC, limites e
+compatibilidade com submissão visível anterior. Serviço não ativado:
+siga CONFIGURAR_FEEDBACK_28.txt uma única vez. O JSON público vazio
+é intencional. Não altere OAuth do Drive. Preserve seu JSON configurado.
+Central de Ajuda: dois guias novos, 37 guias no total.
+Cache 280-v1; preserva 270-v1 e anteriores, PDF.js 3.11.174, 129 hashes.
+Conserve os arquivos de verificação Google, dados, backups e todas
+as pendências históricas do roadmap. Ver CHECKLIST_28.txt e
+tests/RESULTADOS_28.txt. Validação final de dispositivo e e-mail real
+ainda necessária. Próximo passo: estabilização conforme feedback de uso
+real, sem adicionar novos módulos desnecessários.

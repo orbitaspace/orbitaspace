@@ -1,0 +1,51 @@
+ÓRBITA SPACE · FASE 28.0 — CHECKLIST SIMPLIFICADO (36)
+Base: 27.0 aprovada, envio direto ainda sem configuração.
+Teste com dados fictícios e guarde backup ZIP completo antes de atualizar.
+Marque somente o que foi efetivamente testado no seu ambiente.
+
+A — SEGURANÇA E DIAGNÓSTICO (8)
+[ ] 01 Abertura de Segurança e confiabilidade em Configurações.
+[ ] 02 Verificação local da estrutura e vínculos sem gravações.
+[ ] 03 Contagens de PDFs vinculados e desvinculados.
+[ ] 04 Estimativa de uso e quota, com estado indisponível.
+[ ] 05 Estado de armazenamento persistente; solicitação voluntária.
+[ ] 06 Última exportação e lembrete de backup.
+[ ] 07 Estado de cache e Drive; sem disparar sincronizações.
+[ ] 08 Guias novos na Central de Ajuda.
+
+B — CONFERÊNCIA DE BACKUPS (9)
+[ ] 09 JSON válido é conferido sem restaurar.
+[ ] 10 ZIP válido com manifesto CRC32.
+[ ] 11 PDFs vinculados e desvinculados.
+[ ] 12 ZIP legado sem manifesto identificado.
+[ ] 13 Corrupção e PDF obrigatório ausente são rejeitados.
+[ ] 14 IDs duplicados e JSON inválido são rejeitados.
+[ ] 15 Vínculos incorretos exibem avisos.
+[ ] 16 Limites de prévia não alteram os backups originais.
+[ ] 17 Dados locais e roteiro não são alterados pela prévia.
+
+C — FEEDBACK DIRETO (11)
+[ ] 18 Reclamações e sugestões mantêm destinatário fixo.
+[ ] 19 Prévia, consentimento e e-mail opcional.
+[ ] 20 Sem endpoint: explica a ativação; Gmail/mailto disponíveis.
+[ ] 21 Apps Script 28 implantado e JSON /exec configurado (manual).
+[ ] 22 Teste de conexão não envia texto ou e-mail.
+[ ] 23 Resposta rejeita origem, protocolo ou desafio incorreto.
+[ ] 24 Envio direto apresenta retorno dentro do aplicativo.
+[ ] 25 Bloqueio de duplicata, inclusive entre dias, simulado.
+[ ] 26 Resposta incerta não declara sucesso e não repete automaticamente.
+[ ] 27 Confirmação do Google e chegada real à caixa de entrada (manual).
+[ ] 28 Fallback e portabilidade do texto.
+
+D — REGRESSÃO E ATUALIZAÇÃO (8)
+[ ] 29 ZIP de entrega íntegro, caminhos anteriores preservados.
+[ ] 30 Versão 28.0 ativada e 129 hashes conferidos.
+[ ] 31 Cache 27.0 preservado; PDF.js 3.11.174 e worker corretos.
+[ ] 32 Verificação de cache única, reparo e eventos passivos.
+[ ] 33 Base acadêmica, perfis, PIN, sincronização e backups.
+[ ] 34 PDF real online e offline; funcionamento offline reaberto.
+[ ] 35 Temas, layout em desktop, celular e tablet.
+[ ] 36 Conferir todas as funcionalidades anteriores com dados fictícios.
+
+A entrega registra os testes técnicos realmente executados em
+tests/RESULTADOS_28.txt. Testes físicos, produção e envio real pendentes.

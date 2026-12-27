@@ -310,10 +310,10 @@
  function target(p){return valid(p)&&p!==LEGACY&&p!==id?list().find(x=>x.id===p):null}
  function noOtherWindows(){return new Promise((resolve,reject)=>{
   const controller=typeof navigator!=='undefined'&&navigator.serviceWorker?.controller;
-  if(!controller||typeof MessageChannel==='undefined')return reject(Error('Instale a atualização 27.0 e reabra a plataforma antes de excluir.'));
+  if(!controller||typeof MessageChannel==='undefined')return reject(Error('Instale a atualização 28.0 e reabra a plataforma antes de excluir.'));
   const channel=new MessageChannel();let timer;
   const finish=(error)=>{clearTimeout(timer);channel.port1.close();error?reject(error):resolve(true)};
-  channel.port1.onmessage=e=>finish(e.data?.version==='27.0'&&e.data?.safe===true?null:Error('Feche todas as outras abas e janelas da Órbita Space e confira se a versão 27.0 está instalada.'));
+  channel.port1.onmessage=e=>finish(e.data?.version==='28.0'&&e.data?.safe===true?null:Error('Feche todas as outras abas e janelas da Órbita Space e confira se a versão 28.0 está instalada.'));
   timer=setTimeout(()=>finish(Error('Não foi possível conferir as outras janelas. Nenhum novo passo de exclusão foi iniciado.')),4000);
   try{controller.postMessage({type:'ORB_PROFILE_MANAGEMENT_CHECK'},[channel.port2])}catch(e){finish(e)}
  })}

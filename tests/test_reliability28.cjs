@@ -1,0 +1,24 @@
+const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('node:vm');
+global.FileReader=class{readAsArrayBuffer(blob){blob.arrayBuffer().then(a=>{this.result=a;this.onload?.({target:this})},e=>this.onerror?.(e))}};
+const JSZip=require('../assets/vendor/jszip.min.js');
+const stores=['meta','semesters','subjects','contents','books','bookBlobs','notes','grades','attendance','projects'];
+let writes=0,reads=0;
+const snapshot={meta:[{id:'course_config',schemaVersion:'2.2'}],semesters:[{id:'s'}],subjects:[{id:'d',semesterId:'s',topics:[{id:'t'}]}],contents:[{id:'c',subjectId:'d',topicId:'t',title:'Conteúdo',studyChecklist:[{id:'step',text:'Ler',done:true}]}],books:[{id:'b',title:'Livro',hasBinary:true}],bookBlobs:[{id:'b',blob:new Blob(['%PDF-1.7'])},{id:'detached_d',detached:true,blob:new Blob(['%PDF-1.4'])}],notes:[],grades:[],attendance:[],projects:[]};
+const ctx=vm.createContext({Blob,Uint8Array,Uint32Array,structuredClone,JSZip,DB:{STORES:stores,snapshot:async()=>{reads++;return structuredClone(snapshot)},replaceAll:async()=>{writes++}},Utils:{escapeHTML:x=>String(x).replaceAll('<','&lt;').replaceAll('>','&gt;'),todayISO:()=> '2026-12-26'},console,UI:{toast(){}},App:{renderCurrentView(){}},navigator:{},confirm(){throw Error('preview must not request restoration')}});
+for(const f of ['services/detached-pdfs.js','services/backup.js','core/reliability28.js'])vm.runInContext(fs.readFileSync(f,'utf8'),ctx);
+const [B,R]=vm.runInContext('[BackupManager,Reliability28]',ctx);
+const named=(b,n)=>Object.assign(b,{name:n});
+(async()=>{
+ const data=B.metadata(snapshot),s=await R.verifyFile(named(new Blob([JSON.stringify(data)]),'backup.json'));assert.equal(s.format,'JSON');assert.equal(s.declaredPDFs,1);assert.equal(s.pdfs,0);assert.equal(s.issues.length,0);assert(R.summaryHTML(s).includes('não PDFs'));assert.equal(writes,0);assert.equal(reads,0);
+ const zip=new JSZip(),entries=[];const add=async(path,b)=>{zip.file(path,await b.arrayBuffer());entries.push(await B.manifestEntry(path,b))};
+ await add('database.json',new Blob([JSON.stringify(data)]));await add('pdfs/b.pdf',snapshot.bookBlobs[0].blob);await add('detached.json',new Blob([JSON.stringify([{id:'detached_d',detached:true}])]));await add('detached/detached_d.pdf',snapshot.bookBlobs[1].blob);zip.file('integrity.json',JSON.stringify({format:'orbita-backup-integrity-1',entries}));
+ const file=()=>zip.generateAsync({type:'blob'}).then(b=>named(b,'test.zip'));
+ const result=await R.verifyFile(await file());assert.equal(result.format,'ZIP');assert.equal(result.manifest,true);assert.equal(result.pdfs,1);assert.equal(result.detached,1);assert.equal(result.issues.length,0);assert(R.summaryHTML(result).includes('CRC32'));
+ zip.file('pdfs/b.pdf','%PDF-1.8');await assert.rejects(R.verifyFile(await file()),/Integridade do ZIP/);zip.remove('integrity.json');assert.equal((await R.verifyFile(await file())).manifest,false);zip.remove('pdfs/b.pdf');await assert.rejects(R.verifyFile(await file()),/PDF ausente/);
+ const bad=structuredClone(data);bad.contents.push({...bad.contents[0]});await assert.rejects(R.verifyFile(named(new Blob([JSON.stringify(bad)]),'bad.json')),/duplicado/);
+ const orphan=structuredClone(data);orphan.contents[0].subjectId='missing';const warning=await R.verifyFile(named(new Blob([JSON.stringify(orphan)]),'warning.json'));assert(warning.issues.length>0);assert(R.summaryHTML(warning).includes('avisos'));
+ await assert.rejects(R.verifyFile({name:'huge.zip',size:513*1024*1024}),/capacidade|512 MB/);await assert.rejects(R.verifyFile(named(new Blob(['bad']),'bad.json')));
+ assert.equal(R.storageSummary({usage:80,quota:100},true).ratio,.8);assert.equal(R.storageSummary({},undefined).ratio,null);assert.equal(R.backupAge(Date.now()-3*86400000),3);assert.equal(R.backupAge(Date.now()+60000),null);
+ assert.equal(writes,0);assert.equal(reads,0);assert.equal(snapshot.contents[0].studyChecklist[0].done,true);
+ console.log('PASS: backup JSON e ZIP real com JSZip local, CRC32, PDFs vinculados/desvinculados, legado, corrupção, incompleto, duplicação, avisos, limites, zero leituras/gravações do DB na prévia, métricas de armazenamento.');
+})().catch(e=>{console.error(e);process.exitCode=1});

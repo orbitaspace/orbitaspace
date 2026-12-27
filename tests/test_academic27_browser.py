@@ -28,8 +28,8 @@ try:
         page.locator('form.e25-form button[type=submit]').click()
         assert 'iimunizz002@gmail.com' in page.get_by_role('link',name='Abrir aplicativo de e-mail').get_attribute('href')
         assert 'iimunizz002%40gmail.com' in page.get_by_role('link',name='Abrir Gmail').get_attribute('href')
-        page.wait_for_function("document.querySelector('#f27RelayStatus').textContent.includes('ainda não configurado')")
-        assert page.locator('#f27Send').is_hidden()
+        page.wait_for_function("document.querySelector('#f28Status').textContent.includes('endereço publicado')")
+        assert page.locator('#f28Send').is_disabled()
         browser.close()
         print('PASS: navegação, filtros, prévia, destinatário e configuração vazia, sem enviar.')
 finally:

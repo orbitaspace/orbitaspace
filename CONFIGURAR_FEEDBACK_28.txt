@@ -1,0 +1,82 @@
+ÓRBITA SPACE 28 — ATIVAR O ENVIO DIRETO UMA ÚNICA VEZ
+Destinatário: iimunizz002@gmail.com
+
+O contato que foi cadastrado no Google OAuth é apenas uma informação
+de suporte. Ele não autoriza o site a enviar e-mail. Por isso a
+versão 28 continuará oferecendo Gmail/cliente de e-mail até que o
+responsável publique o pequeno serviço de envio abaixo. O serviço
+não pede acesso ao Drive, à caixa de entrada ou a senhas de usuários.
+
+PARTE 1 — CRIAR O SERVIÇO GOOGLE (sem alterar o OAuth atual)
+1. Abra https://script.google.com/home com a conta do desenvolvedor
+   (preferencialmente a conta que receberá as mensagens).
+2. Clique em Novo projeto, nomeie Órbita Space — Feedback.
+3. Abra o arquivo recebido feedback-server/Code.gs em um editor
+   simples. Copie todo o conteúdo e substitua Code.gs no Apps Script.
+   Salve. Não clique em Executar doPost: a função recebe os dados do site.
+4. No canto superior direito escolha Implantar > Nova implantação.
+   Tipo: Aplicativo da Web. Executar como: Eu.
+   Quem tem acesso: Qualquer pessoa, inclusive sem conta Google
+   (se a política da sua conta permitir). Selecione Implantar.
+5. Autorize o serviço MailApp com a sua própria conta. Confira a
+   autorização solicitada. Não dê acesso adicional ao Drive.
+6. Copie o endereço de implantação do aplicativo da Web, que termina
+   em /exec. Não use endereço /dev nem o ID de cliente OAuth.
+
+PARTE 2 — CONECTAR AO SITE
+7. Na pasta local do repositório GitHub que você já publica, abra
+   feedback-endpoint.json (na mesma pasta de index.html).
+   Ele vem assim: {"endpoint":""}
+   Cole o URL /exec dentro das aspas, por exemplo:
+   {"endpoint":"https://script.google.com/macros/s/SEU_ID/exec"}
+   Salve preservando o formato JSON. Não publique tokens ou senhas.
+8. Publique os arquivos da versão 28 e o JSON editado pelo GitHub
+   Desktop (Commit e Push). Aguarde o GitHub Pages atualizar.
+   Preserve as configurações e o arquivo de verificação do Google.
+   Em futuras versões, preserve seu JSON configurado. Ele é uma
+   configuração pública de rede, fora dos hashes de cache por design.
+9. Abra https://orbitaspace.github.io/orbitaspace/ e prepare/ative
+   a versão 28. Vá a Configurações > Ajuda e primeiros passos >
+   Enviar sugestão ou reclamação. Preencha uma mensagem fictícia.
+10. Na prévia, clique Testar conexão. Esse teste não envia e-mail;
+    apenas confirma que o serviço da versão 28 responde com o
+    protocolo correto. Depois clique Enviar direto e confirme.
+    A resposta aparecerá no próprio aplicativo: aceita, recusada ou
+    não confirmada. Verifique o recebimento na caixa de entrada/spam.
+    A aceitação pelo serviço Google não garante entrega ao destinatário.
+
+SE O TESTE NÃO RESPONDER
+- Verifique o URL /exec abrindo-o no navegador. A página deve dizer
+  "Serviço de feedback 28" e não pedir login. Nenhum e-mail será enviado.
+- Verifique se a implantação executa como você e se acesso é público.
+  Se atualizar um serviço 27 já implantado, use Implantar > Gerenciar
+  implantações > Editar > Nova versão e confirme a implantação.
+- Confira se o JSON do SITE PUBLICADO contém o URL, não apenas na
+  pasta temporária local. Confirme a versão 28 no aplicativo.
+- Navegadores/PWA podem bloquear frames, cookies de terceiros ou
+  respostas do Google. Não desative proteções gerais: use Gmail,
+  cliente de e-mail ou Copiar mensagem nesses dispositivos.
+- Se houver uma tentativa sem confirmação, a mensagem pode ter sido
+  aceita. Confira antes de repetir. O mesmo protocolo é protegido
+  por 7 datas UTC (dia atual e 6 anteriores), quando o relay 28 mantém
+  seu armazenamento; não há reenvio automático.
+
+PRIVACIDADE E LIMITES
+Somente a mensagem revisada, protocolo, desafio aleatório da resposta
+e e-mail opcional são transmitidos. O teste de conexão não transmite
+o texto. O relay fixa o destinatário e limita 25 tentativas por dia UTC
+e 3 por minuto dentro do dia, além da cota Google. Mantém somente
+contadores e protocolos de envio, não armazena o corpo em propriedades.
+O Google processa o e-mail, e o destinatário o recebe se for entregue.
+Um serviço público está sujeito a abuso; limites e validações não o
+eliminam. Se surgir spam, desative a implantação e esvazie o JSON.
+A confirmação embutida é limitada à origem pública do site, ao
+desafio criptograficamente aleatório, ao protocolo e ao tipo de ação.
+Esta entrega não implanta o serviço nem dispara e-mails reais.
+Nenhum serviço pago é exigido, sujeito às cotas do Apps Script.
+
+Documentação Google:
+https://developers.google.com/apps-script/guides/web
+https://developers.google.com/apps-script/reference/mail/mail-app
+https://developers.google.com/apps-script/reference/html/x-frame-options-mode
+https://developers.google.com/apps-script/guides/services/quotas
