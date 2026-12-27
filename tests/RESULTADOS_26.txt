@@ -1,0 +1,60 @@
+FASE 26.0 — RESULTADOS TÉCNICOS (26/12/2026)
+Base: Orbita25.zip, SHA-256
+fb5dea8b89b7a21661aaf013eda9e499fc2d378f14b788b7aeeae8bdd65d7732
+
+EXECUTADOS E APROVADOS
+- 64/64 suítes independentes Node.js (63 anteriores, ajustadas apenas em
+  referências correntes de release, e 1 nova suíte). VM/DOM/IndexedDB,
+  Service Worker e outros serviços simulados onde indicado pelas suítes;
+  operações locais reais onde explicitado nos próprios testes.
+- Nova suíte: preferências isoladas, rejeição de duplicatas e falha de
+  armazenamento, seleção dos atalhos, regras de posição e largura,
+  compactação/contexto de semestre, rotação simulada, recolhimento em foco,
+  detecção lógica de teclado, preservação de zoom, tabelas e estados de
+  rolagem, limites do leitor e salto de data válido/inválido.
+- 139 arquivos JS/CJS (excluindo JS de terceiros em vendor) por node --check.
+- 16 arquivos Python analisados por AST.
+- 125 hashes SHA-256 do Service Worker conferidos com os recursos locais.
+- Cache simulado: preparação, reparação, corrupção, ativação protegida,
+  manutenção da versão 25 e acesso offline a assets da versão 26.
+- HTML: referências locais e IDs estáticos únicos em index, apresentação,
+  política e termos. PDF.js e worker local 3.11.174 preservados; nenhuma
+  referência 3.11.274 nos pontos de carregamento/SW.
+- Todos os 266 caminhos originais da versão 25 preservados.
+- 20 rotas originais do menu mantidas. Nenhuma migração de banco ou
+  mudança de protocolo de sincronização/backup/registro acadêmico.
+
+NÃO EXECUTADOS OU NÃO APROVADOS
+- O teste real Playwright (test_mobile26_browser.py) foi tentado, mas
+  falhou ainda na abertura do Chromium: /usr/lib/chromium/chromium not found.
+  Não houve validação visual, toque, orientação, zoom ou teclado real.
+  A suíte está incluída para execução futura com navegador funcional.
+- Não foi possível executar análise de CSS com tinycss2 (não instalado).
+  As regras foram verificadas no código, sem declarar renderização aprovada.
+- Não foram executados nesta entrega testes físicos em Safari/iPhone,
+  tablet Android, computador; OAuth/Drive reais; sincronização entre
+  dispositivos físicos; Web Push real; instalação real de PWA.
+- Não houve publicação GitHub, nem alteração da configuração OAuth.
+
+DECISÕES E LIMITAÇÕES
+- A barra adaptativa preserva Início e Mais e permite 3 atalhos exclusivos.
+  As escolhas são locais por perfil/dispositivo, não sincronizadas.
+- Layout padrão: barra inferior até 600 px; trilho esquerdo na faixa
+  intermediária; telas touch com ponteiro primário coarse até 1180 px
+  usam o layout adaptativo. Acima disso, ou desktop com ponteiro fino
+  a partir de 961 px, permanece a navegação de computador.
+  Preferência de posição de tablet atua apenas no layout adaptativo e
+  não muda o lado do menu completo (drawer).
+- Cabeçalho compacto de celular é opcional e mantém todas as ações;
+  seletor de semestre fica recolhível. O teclado virtual é detectado
+  heuristicamente com visualViewport e foco de edição, sem interceptar
+  toque/zoom, portanto depende do navegador.
+- Em foco, somente a barra adaptativa é recolhida; cabeçalho e menu
+  completo permanecem, e registros/cronômetro não foram alterados.
+- Melhorias de tabela são só de interface; via indicação de rolagem,
+  sem copiar ou transformar registros. As tabelas continuam semânticas.
+- Modo leitura usa os mesmos métodos de navegação, limites e proteção
+  de anotações existentes. Não há gesto global para virar páginas ou
+  avaliar flashcards, para evitar acidentes em seleção e rolagem.
+- Sem serviço pago, telemetria ou IA generativa. Pendências das versões
+  anteriores mantidas, inclusive as validações físicas e acessibilidade.

@@ -1,0 +1,48 @@
+ÓRBITA SPACE — FASE 26.0 — OTIMIZAÇÃO PARA CELULARES E TABLETS
+Base: Fase 25.0 aprovada. Sem módulos acadêmicos novos.
+Checklist de validação manual. Marque somente após testar no dispositivo.
+
+A — Navegação personalizável (9)
+[ ] 01. O aplicativo abre no computador, celular e tablet; perfis e dados preservados.
+[ ] 02. Configurações > Celular e tablet abre a configuração móvel.
+[ ] 03. Início e Mais continuam disponíveis na barra adaptativa.
+[ ] 04. É possível escolher três atalhos diferentes entre as áreas propostas.
+[ ] 05. Escolher atalhos duplicados exibe aviso sem modificar preferências.
+[ ] 06. As três áreas escolhidas abrem os módulos originais, sem duplicações.
+[ ] 07. A barra do tablet pode ficar na esquerda, direita ou parte inferior.
+[ ] 08. Rotação do tablet/celular adapta o layout sem travar menu ou conteúdo.
+[ ] 09. Restaurar padrão recupera os atalhos e a posição iniciais.
+
+B — Uso móvel e acessibilidade (9)
+[ ] 10. Cabeçalho compacto funciona em telas estreitas; pode ser desativado.
+[ ] 11. Seletor de semestre abre/fecha e identifica a escolha vigente.
+[ ] 12. Cronômetro, pesquisa, ajuda, criar rápido, notificações e perfil permanecem acessíveis.
+[ ] 13. Menu completo abre e fecha inclusive com barra lateral direita.
+[ ] 14. Teclado virtual não encobre a barra de edição e a navegação reaparece ao fechar.
+[ ] 15. Pinça/zoom nativos e gestos de rolagem continuam disponíveis.
+[ ] 16. Tabelas largas mostram indicação de rolagem e continuam acessíveis pelo teclado.
+[ ] 17. Em orientação horizontal e em tela dividida, conteúdo e controles permanecem alcançáveis.
+[ ] 18. Temas, acessibilidade, tamanho de texto e personalização da Fase 25 continuam.
+
+C — Estudo, revisão e leitura (8)
+[ ] 19. Modo foco de estação de estudos recolhe a barra quando configurado.
+[ ] 20. Modo foco de flashcards recolhe a barra; menu completo permanece no cabeçalho.
+[ ] 21. Ao sair do foco, a barra volta; sessões e tempo não são duplicados.
+[ ] 22. Botões de revelar e avaliar flashcards são confortáveis ao toque.
+[ ] 23. Agenda aceita salto direto para data válida e mantém calendário/tarefas.
+[ ] 24. No leitor PDF, modo leitura oferece Anterior/Próxima e página atual.
+[ ] 25. Limites de página são respeitados; progresso e anotações permanecem.
+[ ] 26. PDFs continuam disponíveis online e offline; retornar aos controles restaura ferramentas.
+
+D — Segurança e regressão (9)
+[ ] 27. Preferências móveis persistem após recarregar o mesmo perfil.
+[ ] 28. Outro perfil não herda essas preferências; PIN e Drive distintos continuam.
+[ ] 29. Desktop mantém suas preferências de menu e layout.
+[ ] 30. Atualização 26.0 prepara e ativa sem interromper a versão anterior.
+[ ] 31. Aplicativo e apresentação pública reabrem sem internet após preparo.
+[ ] 32. Backups completos e restauração com dados fictícios preservam os registros.
+[ ] 33. Sincronização Google Drive mantém envio/recebimento e PDFs individuais.
+[ ] 34. Lembretes, notificações e Web Push previamente configurados continuam.
+[ ] 35. Demais módulos acadêmicos, pesquisa global e recursos anteriores permanecem.
+
+Resultados técnicos: tests/RESULTADOS_26.txt.

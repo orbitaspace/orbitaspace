@@ -632,3 +632,29 @@ o arquivo de verificação Google e quaisquer configurações privadas
 que estejam apenas no repositório. Não apagar o armazenamento local.
 Use a Central de atualizações dentro de Configurações; feche outras
 janelas da plataforma, inclusive a apresentação, antes de ativar.
+
+FASE 26.0 — OTIMIZAÇÃO PARA CELULARES E TABLETS
+Base: Fase 25.0 aprovada. Configurações > Celular e tablet.
+Configure três atalhos entre as áreas existentes (Início e Mais fixos);
+não cria novas áreas nem oculta o menu completo. O tablet adaptativo pode
+usar barra inferior, trilho esquerdo ou direito; celulares estreitos usam
+a barra inferior, e a navegação desktop permanece. Em tela touch com
+ponteiro primário coarse até 1180 px o layout adaptativo é utilizado.
+Cabeçalho compacto tem seletor de semestre recolhível, mantendo
+cronômetro, pesquisa, ajuda, notificações, criação e perfil. Preferência
+opcional de recolher barra no foco da estação e revisão de flashcards.
+A barra pode recolher ao detectar teclado virtual, sem interceptar
+pinça/zoom. Tabelas com excesso de largura recebem indicação de rolagem;
+agenda permite salto direto por data; revisão tem botões maiores.
+Modo leitura do PDF oferece navegação inferior com limites de página,
+usando os métodos existentes. A proteção de anotações e progresso
+permanece. Sem alterações de banco, schema, backup, sincronização ou PDF.
+Preferências locais por perfil, sem transferência automática de UI.
+Ver CHECKLIST_26.txt e tests/RESULTADOS_26.txt.
+Cache 260-v1, anterior 250-v1, PDF.js local 3.11.174, 125 hashes.
+Antes de atualizar, backup ZIP completo, finalize edições e sessões,
+pause sincronização, preserve arquivo de verificação Google, publique
+arquivos completos, prepare/ative pelo módulo Configurações.
+Fase 26 entregue tecnicamente com validação física pendente. Próximas:
+27 (melhorias acadêmicas integradas às áreas existentes) e 28 (segurança,
+confiabilidade e otimização), mais todas as pendências históricas.

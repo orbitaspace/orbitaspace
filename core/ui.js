@@ -1,13 +1,14 @@
     const UI = {
+      desktopNavigation() {return typeof Mobile26!=='undefined'?Mobile26.isDesktop():matchMedia('(min-width: 961px)').matches;},
       toggleNavigation() {
-        if (matchMedia('(min-width: 961px)').matches) {
+        if (this.desktopNavigation()) {
           const collapsed = document.body.classList.toggle('nav-collapsed');
           try { (globalThis.Profile23?.local??localStorage).setItem('orbita_nav_collapsed', String(collapsed)); } catch (_) {}
           this.syncNavigation();
         } else this.toggleSidebar(!document.getElementById('sidebar').classList.contains('open'));
       },
       syncNavigation() {
-        const desktop = matchMedia('(min-width: 961px)').matches;
+        const desktop = this.desktopNavigation();
         const sb = document.getElementById('sidebar');
         const open = sb.classList.contains('open');
         const expanded = desktop ? !document.body.classList.contains('nav-collapsed') : open;
@@ -21,12 +22,12 @@
           btn.classList.toggle('active', active);
           if (active) btn.setAttribute('aria-current','page'); else btn.removeAttribute('aria-current');
         });
-        document.getElementById('navMore').classList.toggle('active', !['dashboard','contents','planner','library'].includes(State.currentView));
+        document.getElementById('navMore').classList.toggle('active', !(typeof Mobile26!=='undefined'?Mobile26.shortcutViews():['dashboard','contents','planner','library']).includes(State.currentView));
         if(typeof Interface17!=='undefined')Interface17.sync(State.currentView);
       },
       initNavigation() {
         try { document.body.classList.toggle('nav-collapsed',(globalThis.Profile23?.local??localStorage).getItem('orbita_nav_collapsed')==='true'); } catch (_) {}
-        const mq = matchMedia('(min-width: 961px)');
+        const mq = matchMedia(typeof Mobile26!=='undefined'?Mobile26.desktopQuery:'(min-width: 961px)');
         mq.addEventListener('change',()=>this.toggleSidebar(false));
         document.addEventListener('keydown',e=>{if(!e.defaultPrevented && !e.isComposing && e.key==='Escape' && !document.getElementById('genericModal')?.classList.contains('active') && document.getElementById('sidebar').classList.contains('open'))this.toggleSidebar(false);});
         this.syncNavigation();
@@ -35,7 +36,7 @@
         const sb = document.getElementById('sidebar');
         const bd = document.getElementById('drawerBackdrop');
         const wasOpen = sb.classList.contains('open');
-        open = !!open && !matchMedia('(min-width: 961px)').matches;
+        open = !!open && !this.desktopNavigation();
         if(open && !wasOpen) this.navReturnFocus = document.activeElement;
         sb.classList.toggle('open',open);
         bd.classList.toggle('open',open);
@@ -89,6 +90,7 @@
         });
         root.querySelectorAll('button[title],select[title],input[title]').forEach(el=>{if(!el.hasAttribute('aria-label') && !el.textContent.trim())el.setAttribute('aria-label',el.title);});
         if(typeof Interface17!=='undefined')Interface17.enhance(root);
+        if(typeof Mobile26!=='undefined')Mobile26.enhanceTables(root);
       },
       modalFields() {
         return Array.from(document.querySelectorAll('#modalBody input,#modalBody textarea,#modalBody select')).filter(el=>!el.dataset?.uiFilter).map(el=>el.type==='file'?Array.from(el.files||[]).map(f=>f.name+':'+f.size):el.type==='checkbox'||el.type==='radio'?el.checked:el.value);
@@ -174,6 +176,7 @@
         sel.innerHTML = `<option value="ALL">Todos os Semestres (${State.semesters.length})</option>` +
           State.semesters.map(s => `<option value="${s.id}">${Utils.escapeHTML(s.name)}</option>`).join('');
         sel.value = currentVal;
+        if(typeof Mobile26!=='undefined')Mobile26.syncContext();
 
         const today = Utils.todayISO();
         const dueReviews = State.contents.filter(c => c.nextReviewDate && c.nextReviewDate <= today).length;

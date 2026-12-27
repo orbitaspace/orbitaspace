@@ -750,7 +750,7 @@ ${typeof Dashboard16!=='undefined'?Dashboard16.projects():`<section class="card"
         const cfg = State.config || {};
         const isSynced = GoogleDrive.connected();
         return `
-          <div class="grid-2 companion-grid settings-grid">${typeof Experience25!=='undefined'?Experience25.settingsPanels():''}${globalThis.Profile23?.panel()||''}
+          <div class="grid-2 companion-grid settings-grid">${typeof Experience25!=='undefined'?Experience25.settingsPanels():''}${typeof Mobile26!=='undefined'?Mobile26.settingsPanel():''}${globalThis.Profile23?.panel()||''}
             <div class="card" style="grid-column:1/-1;display:flex;flex-direction:column;gap:12px;">
               <h3 class="card-title">Dispositivo e conectividade</h3>
               <p id="deviceStatus" role="status">${DeviceIntegration.summary()}</p>

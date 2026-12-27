@@ -83,6 +83,7 @@
                 </div>
                 <aside id="pdfStudioPanel" class="pdf-studio-panel" hidden></aside>
               </div>
+              <div class="m26-reader-pagination" role="group" aria-label="Navegação de páginas em modo leitura"><button type="button" class="btn btn-secondary" id="m26PdfPrev" onclick="PDFReader.prevPage()">‹ Anterior</button><span id="m26PdfPage" aria-live="polite">Página ${this.pageNum}</span><button type="button" class="btn btn-secondary" id="m26PdfNext" onclick="PDFReader.nextPage()">Próxima ›</button></div>
             </div>
           `,
           footerHTML: `<button class="btn btn-secondary" onclick="UI.requestCloseModal()">Fechar Leitor</button>`
@@ -141,6 +142,7 @@
         if(persist)this.pendingPage=clamped;
         const input = document.getElementById('pdfPageInput');
         if (input) input.value = clamped;
+        if(typeof Mobile26!=='undefined')Mobile26.readerState();
         const previous=this.renderTask;
         if(previous){previous.cancel();try{await previous.promise;}catch(e){}}
         try {
@@ -166,7 +168,7 @@
       },
 
       setStatus(message){const el=document.getElementById("pdfStatus");if(el)el.textContent=message;},
-      toggleReadingMode(button){this.readingMode=!this.readingMode;document.getElementById("genericModalBox").classList.toggle("pdf-reading-mode",this.readingMode);button.setAttribute("aria-pressed",String(this.readingMode));button.textContent=this.readingMode?"Mostrar controles":"Modo leitura";},
+      toggleReadingMode(button){this.readingMode=!this.readingMode;document.getElementById("genericModalBox").classList.toggle("pdf-reading-mode",this.readingMode);button.setAttribute("aria-pressed",String(this.readingMode));button.textContent=this.readingMode?"Mostrar controles":"Modo leitura";if(typeof Mobile26!=='undefined')Mobile26.readerState();},
       fitPage(){this.fitWidth=true;return this.renderPage(this.pageNum,false);},
 
       async persistReadingProgress(page, total) {
@@ -204,6 +206,7 @@
           } else {
             if(!this.currentBook)return;
             this.pageNum=Math.max(1,Math.min(n,this.currentBook.totalPages||n));
+            if(typeof Mobile26!=='undefined')Mobile26.readerState();
             const frame=document.querySelector('#pdfRenderArea iframe');if(frame)frame.src=this.currentObjectUrl+'#page='+this.pageNum;
             if(typeof ReaderStudio==='undefined'||ReaderStudio.compatible!==false)this.persistReadingProgress(this.pageNum, this.currentBook.totalPages).catch(()=>UI.toast("Não foi possível salvar o progresso.","warning"));
             if(typeof ReaderStudio==='undefined'||ReaderStudio.compatible!==false)UI.toast(`Progresso salvo na página ${this.pageNum}.`, 'success');

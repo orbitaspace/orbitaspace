@@ -62,6 +62,7 @@
         if(typeof Interface17!=='undefined')Interface17.init();
         if(typeof Usability24!=='undefined')Usability24.init();
         if(typeof Experience25!=='undefined')Experience25.init();
+        if(typeof Mobile26!=='undefined')Mobile26.init();
         UI.initMobileViewport();
         UI.enhanceControls(document);
         document.addEventListener("keydown",e=>UI.modalKey(e));
@@ -125,6 +126,7 @@
         if(typeof Usability24!=='undefined')Usability24.enhance(container);
         UI.enhanceControls(container);
         if(typeof Experience25!=='undefined')Experience25.enhance(container);
+        if(typeof Mobile26!=='undefined')Mobile26.syncView();
         if(typeof OrbitaPWA!=='undefined')OrbitaPWA.syncControls?.();
         if(typeof Equations!=="undefined")Equations.renderText(container);
         if(typeof Alerts!=='undefined')Alerts.refresh();
