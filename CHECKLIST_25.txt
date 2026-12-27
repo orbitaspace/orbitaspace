@@ -1,0 +1,49 @@
+ÓRBITA SPACE — FASE 25.0 – EXPERIÊNCIA PÚBLICA E ACESSIBILIDADE
+Base: Fase 24.0 aprovada. Atualização integrada, sem novos módulos acadêmicos.
+Marque após testar no seu dispositivo. Não são resultados previamente aprovados.
+
+A — Configurações e interface (8)
+[ ] 01. O menu lateral apresenta Configurações; os módulos anteriores permanecem.
+[ ] 02. Central de Ajuda não fica mais na parte inferior do menu.
+[ ] 03. Em Configurações, a Central de Ajuda abre os guias por área.
+[ ] 04. O indicador online/offline aparece em Aplicativo e atualizações.
+[ ] 05. Atualizações exibe a versão 25.0; a central abre normalmente.
+[ ] 06. Instalar aplicativo / Aplicativo instalado abre a função correta.
+[ ] 07. Claro e Escuro estão em Aparência e acessibilidade; o tema é aplicado e mantido.
+[ ] 08. Personalizar menu e painel continuam disponíveis em Configurações.
+
+B — Experiência inicial (8)
+[ ] 09. Tela de perfis continua exibindo nome, foto e bloqueio opcional.
+[ ] 10. Conheça a Órbita Space abre a apresentação sem entrar num perfil.
+[ ] 11. Demonstração: marcar tarefas atualiza o progresso.
+[ ] 12. Demonstração: revelar, ocultar e avançar flashcards.
+[ ] 13. Demonstração: alterar páginas lidas e reiniciar exemplos.
+[ ] 14. Sair da demonstração não adiciona nenhum dado acadêmico real.
+[ ] 15. Tour inicial e configuração guiada podem ser pulados ou reabertos.
+[ ] 16. Configuração guiada permite salvar nível, curso, meta, objetivos e preferências
+        optativas; perfil, foto, demais campos e dados anteriores permanecem.
+
+C — Acessibilidade e ajuda (8)
+[ ] 17. Contraste reforçado pode ser ativado, desativado e restaurado.
+[ ] 18. Diferenciação de estados muda paleta e símbolos de etiquetas.
+[ ] 19. Leitura confortável melhora espaçamento de textos.
+[ ] 20. Tamanho do texto e redução de animações da Fase 24 continuam.
+[ ] 21. Guias têm leitura em voz alta e parada; com voz local disponível,
+        ler instruções funciona; sem voz local, aparece aviso explicativo.
+[ ] 22. Cabeçalho mantém atalho de ajuda contextual (?).
+[ ] 23. Preferências permanecem após recarregar e não afetam outro perfil.
+[ ] 24. Interface utilizável via teclado e toque, em claro e escuro.
+
+D — Feedback, proteção e regressão (10)
+[ ] 25. Sugestão ou relato permite revisar e copiar/baixar mensagem.
+[ ] 26. Dados de diagnóstico só aparecem se marcados; nenhum envio automático.
+[ ] 27. Layout funciona no computador, celular e tablet.
+[ ] 28. Nova versão preparada sem interromper a atualização anterior.
+[ ] 29. Site reabre offline; apresentação e demonstração também.
+[ ] 30. PDFs locais abrem online e offline com PDF.js 3.11.174.
+[ ] 31. Backup JSON/ZIP e restauração preservam os dados (usar dados fictícios).
+[ ] 32. Drive e sincronização bidirecional permanecem funcionando.
+[ ] 33. Web Push e calendário mantêm o comportamento previamente configurado.
+[ ] 34. Demais áreas acadêmicas e preferências da Fase 24 continuam funcionando.
+
+Testes automáticos: veja tests/RESULTADOS_25.txt.

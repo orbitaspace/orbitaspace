@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
 const src=fs.readFileSync('core/usability24.js','utf8'),html=fs.readFileSync('index.html','utf8'),css=fs.readFileSync('styles/main.css','utf8');
 const standard=['dashboard','planner','station','contents','curriculum','flashcards','exercises','mastery','knowledgeMap','library','notebook','projects','research','writing','tools','reports','grades','attendance','automation','settings'];
-const ids=Array.from(html.match(/<nav class="nav-scroll nav17"[\s\S]*?<\/nav>/)[0].matchAll(/<button[^>]+data-view="([^"]+)"/g),m=>m[1]);assert.deepEqual(ids,standard);assert(html.includes('core/usability24.js?v=240'));assert(css.includes('[data-theme=dark][data-appearance24=oled]'));
+const ids=Array.from(html.match(/<nav class="nav-scroll nav17"[\s\S]*?<\/nav>/)[0].matchAll(/<button[^>]+data-view="([^"]+)"/g),m=>m[1]);assert.deepEqual(ids,standard);assert(html.includes('core/usability24.js?v=250'));assert(css.includes('[data-theme=dark][data-appearance24=oled]'));
 function context(data=new Map(),gate=true){
  const calls=[],warnings=[],elements={},root={dataset:{},getAttribute:()=> 'light'},media={matches:false,addEventListener(_,cb){this.change=cb}},group=()=>({children:[],append(node){if(node.parentElement)node.parentElement.children=node.parentElement.children.filter(n=>n!==node);this.children.push(node);node.parentElement=this}});
  const groups={normal:group(),favorites:group()},nodes=standard.map(view=>{const n={dataset:{view}};groups.normal.append(n);return n});
@@ -68,5 +68,6 @@ function context(data=new Map(),gate=true){
  // Cancel/reset never mutates academic data or sync profile.
  const raw=data.get('orbita_ui24_preferences');u.openSettings('layout');u.resetSection();u.cancel();assert.equal(data.get('orbita_ui24_preferences'),raw);
  assert(![...data.keys()].some(k=>k.includes('sync')||k.includes('pin')));
+ const guided=context();guided.u.init();assert(guided.u.applySetup('auto',['library','planner']));const gp=guided.u.read();assert.equal(gp.appearance.theme,'auto');assert(gp.nav.hidden.includes('writing'));assert(!gp.nav.hidden.includes('dashboard'));assert(!gp.nav.hidden.includes('settings'));assert(!gp.nav.hidden.includes('library'));assert(guided.u.navVisible('writing','escrita'));assert(guided.u.applySetup('',null));assert.equal(guided.u.read().appearance.theme,'auto');assert.equal(guided.u.read().nav.hidden.join(','),gp.nav.hidden.join(','));assert.equal(locked.u.applySetup('dark',[]),false);
  console.log('PASS: validated personalization, settings draft and history, pinned original nav controls, hidden searchable routes, isolated preferences and MRU, theme, command forms, conflict-safe writing structure undo/redo (VM with mocked DOM).');
 })().catch(e=>{console.error(e);process.exitCode=1});

@@ -48,7 +48,7 @@
         writing: 'Escrita científica',
         reports: 'Relatórios',
         automation: 'Automação acadêmica',
-        settings: 'Privacidade, G. Drive & Backup'
+        settings: 'Configurações'
       },
 
       async init() {
@@ -61,6 +61,7 @@
         UI.initNavigation();
         if(typeof Interface17!=='undefined')Interface17.init();
         if(typeof Usability24!=='undefined')Usability24.init();
+        if(typeof Experience25!=='undefined')Experience25.init();
         UI.initMobileViewport();
         UI.enhanceControls(document);
         document.addEventListener("keydown",e=>UI.modalKey(e));
@@ -123,6 +124,8 @@
         try{container.innerHTML = renderer();
         if(typeof Usability24!=='undefined')Usability24.enhance(container);
         UI.enhanceControls(container);
+        if(typeof Experience25!=='undefined')Experience25.enhance(container);
+        if(typeof OrbitaPWA!=='undefined')OrbitaPWA.syncControls?.();
         if(typeof Equations!=="undefined")Equations.renderText(container);
         if(typeof Alerts!=='undefined')Alerts.refresh();
         if(typeof CalendarPopups!=='undefined')void CalendarPopups.refresh();

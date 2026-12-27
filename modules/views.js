@@ -8,7 +8,7 @@
         const row=(label,value)=>`<div class="profile-detail"><span>${label}</span><strong>${esc(value||'Não informado')}</strong></div>`;
         return `<section class="aurora-hero profile-hero"><span class="profile-avatar profile-avatar-large" aria-hidden="true">${Views.profileAvatar()}</span><div><p class="aurora-eyebrow">MEU ESPAÇO</p><h2>${esc(Views.studentName())}</h2><p>${esc(c.courseName||'Seu curso')} · ${esc(c.institution||'Sua instituição')}</p></div><button class="btn btn-primary" onclick="Actions.openProfile()">Editar perfil</button></section>
         <div class="profile-grid">${globalThis.Profile23?.panel()||''}<section class="card u24-profile-config"><h2 class="card-title">Personalização</h2><p>Escolha os cartões do painel, atalhos do menu, tema e tamanho do texto deste perfil.</p><div class="learning-actions"><button class="btn btn-secondary" onclick="Usability24.openSettings('layout')">Painel Geral</button><button class="btn btn-secondary" onclick="Usability24.openSettings('nav')">Menu lateral</button><button class="btn btn-secondary" onclick="Usability24.openSettings('appearance')">Aparência</button></div></section><section class="card"><h2 class="card-title">Identidade pessoal</h2>${row('Nome completo',p.fullName)}${row('Nome preferido',p.preferredName)}<p class="profile-hint">A foto é opcional e pode ser removida a qualquer momento.</p></section>
-        <section class="card"><h2 class="card-title">Formação universitária</h2>${row('Instituição',c.institution)}${row('Curso',c.courseName)}${row('Modalidade',p.modality)}${row('Turno',p.shift)}${row('Período',p.period)}${row('Ingresso',p.entry)}${row('Previsão de conclusão',p.graduation)}<button class="btn btn-secondary" onclick="App.navigate('curriculum')">Gerenciar grade e semestres</button></section>
+        <section class="card"><h2 class="card-title">Formação universitária</h2>${row('Instituição',c.institution)}${row('Curso',c.courseName)}${row('Nível de ensino',p.educationLevel)}${row('Modalidade',p.modality)}${row('Turno',p.shift)}${row('Período',p.period)}${row('Ingresso',p.entry)}${row('Previsão de conclusão',p.graduation)}<button class="btn btn-secondary" onclick="App.navigate('curriculum')">Gerenciar grade e semestres</button></section>
         <section class="card"><h2 class="card-title">Objetivos acadêmicos</h2>${row('Meta diária',`${c.dailyStudyHours||4} h`)}${row('Objetivos',p.goals)}<button class="btn btn-secondary" onclick="App.navigate('planner')">Ver planejamento</button></section>
         <section class="card"><h2 class="card-title">Privacidade e armazenamento</h2><p>Seu perfil é salvo neste dispositivo e incluído nos backups acadêmicos e na sincronização do Drive, quando conectada. Não é uma conta pública.</p><button class="btn btn-secondary" onclick="App.navigate('settings')">Privacidade e backup</button></section></div>`;
       },
@@ -750,7 +750,7 @@ ${typeof Dashboard16!=='undefined'?Dashboard16.projects():`<section class="card"
         const cfg = State.config || {};
         const isSynced = GoogleDrive.connected();
         return `
-          <div class="grid-2 companion-grid settings-grid">${globalThis.Profile23?.panel()||''}
+          <div class="grid-2 companion-grid settings-grid">${typeof Experience25!=='undefined'?Experience25.settingsPanels():''}${globalThis.Profile23?.panel()||''}
             <div class="card" style="grid-column:1/-1;display:flex;flex-direction:column;gap:12px;">
               <h3 class="card-title">Dispositivo e conectividade</h3>
               <p id="deviceStatus" role="status">${DeviceIntegration.summary()}</p>
@@ -850,7 +850,7 @@ ${typeof Dashboard16!=='undefined'?Dashboard16.projects():`<section class="card"
                   <button class="btn btn-secondary btn-sm" onclick="BackupManager.runIntegrityCheck()">🔍 Verificar Integridade</button>
                   <button class="btn btn-danger btn-sm" onclick="BackupManager.confirmResetAll()">🗑️ Resetar Tudo</button>
                 </div>
-                <button class="btn btn-secondary" onclick="DetachedPDFs.panel()">📁 PDFs desvinculados</button><button class="btn btn-secondary" onclick="OrbitaPWA.updateInfo()">Central de atualizações</button><div id="integrityReportBox" style="margin-top:10px;"></div>
+                <button class="btn btn-secondary" onclick="DetachedPDFs.panel()">📁 PDFs desvinculados</button><div id="integrityReportBox" style="margin-top:10px;"></div>
               </div>
             </div>
           </div>

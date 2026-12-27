@@ -24,7 +24,8 @@ try:
         page.get_by_role('button',name='Voltar',exact=True).click()
         assert 'Etapa 1 de 8' in page.locator('.p231-progress').inner_text()
         page.get_by_role('button',name='Pular tour').click()
-        page.locator('.p231-help-nav').click()
+        page.locator('#sidebarNav [data-view=settings]').click()
+        page.get_by_role('button',name='Central de Ajuda',exact=True).click()
         page.get_by_role('button',name='Rever ou continuar o tour inicial').click()
         page.set_viewport_size({'width':390,'height':844})
         for _ in range(7):

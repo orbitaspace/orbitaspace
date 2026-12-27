@@ -1682,3 +1682,32 @@ body.profile-locked{overflow:auto;background:var(--bg-app)}
 @media(max-width:1250px){.u24-dash-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.u24-dash-grid>[data-panel24]{grid-column:span 1}.u24-dash-grid>[data-panel24][data-span24="12"],.u24-dash-grid>[data-panel24][data-span24="8"]{grid-column:span 2}}
 @media(max-width:960px){.u24-create-access span{display:none}.u24-create-access{padding:8px;justify-content:center}}
 @media(max-width:650px){.u24-dash-grid{grid-template-columns:minmax(0,1fr);gap:12px}.u24-dash-grid>[data-panel24]{grid-column:1!important}.u24-dash-grid .aurora-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.u24-order-row{flex-wrap:wrap;padding:8px}.u24-order-row>strong{flex:1}.u24-row-tools{justify-content:flex-start;width:100%;padding-left:24px}.u24-width{width:78px}.u24-check{font-size:.75rem}.u24-create-access{min-width:38px;min-height:40px}.u24-bar-actions{width:100%}.u24-bar-actions .btn{flex:1}}
+
+/* 25: consolidated settings and optional accessibility. */
+.e25-settings{display:flex;flex-direction:column;gap:14px;min-width:0}
+.e25-settings .card-title{font-size:1.08rem;margin:0}
+.e25-settings-list{display:grid;gap:7px}
+.e25-setting{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;text-align:left;text-decoration:none;color:var(--text-primary);border:1px solid var(--border-color);background:var(--bg-surface-2);padding:10px 13px;border-radius:10px;font-size:.88rem;font-weight:600;overflow-wrap:anywhere}
+.e25-setting::after{content:'›';font-size:1.3em;color:var(--text-secondary);flex-shrink:0}
+.e25-setting:hover{border-color:var(--primary);background:var(--primary-soft)}
+.e25-theme.aurora-theme{margin:0;align-self:flex-start;max-width:100%;width:auto}
+.e25-muted{color:var(--text-secondary);font-size:.85rem}
+.e25-form{display:grid;gap:16px}.e25-form fieldset{border:1px solid var(--border-color);border-radius:12px;padding:14px;display:grid;gap:12px;min-width:0}
+.e25-form legend{font-weight:700;padding:0 5px}.e25-form label:not(.e25-check):not(.e25-a11y-row){display:grid;gap:5px;min-width:0}
+.e25-check{display:flex;gap:10px;align-items:center;min-height:36px;overflow-wrap:anywhere}
+.e25-module-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}.e25-module-group>strong{grid-column:1/-1}
+.e25-form fieldset:disabled{opacity:.6}
+.e25-a11y-row{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--border-color);border-radius:12px}
+.e25-a11y-row span{display:grid;gap:4px}.e25-a11y-row small{color:var(--text-secondary)}
+[data-a11y-contrast=true]{--text-primary:#080808!important;--text-secondary:#222!important;--text-muted:#383838!important;--border-color:#777!important;--border-strong:#444!important}
+[data-theme=dark][data-a11y-contrast=true]{--text-primary:#fff!important;--text-secondary:#efefef!important;--text-muted:#d8d8d8!important;--border-color:#999!important;--border-strong:#ddd!important}
+[data-a11y-contrast=true] :is(button,a,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid var(--text-primary)!important;outline-offset:3px!important}
+[data-a11y-contrast=true] :is(.content-container,.modal-body) a:not(.btn){text-decoration:underline;text-underline-offset:3px}
+[data-a11y-distinction=true]{--success:#005b91!important;--danger:#a33808!important;--warning:#735900!important;--info:#5635ac!important;--success-soft:#e1efff!important;--danger-soft:#fff0e1!important;--warning-soft:#fff6d7!important}
+[data-theme=dark][data-a11y-distinction=true]{--success:#9bd9ff!important;--danger:#ffbd8d!important;--warning:#ffe286!important;--info:#d2baff!important;--success-soft:#17334b!important;--danger-soft:#492c16!important;--warning-soft:#443711!important}
+[data-a11y-distinction=true] .badge-success::before{content:'✓ ';font-weight:800}
+[data-a11y-distinction=true] .badge-danger::before{content:'! ';font-weight:800}
+[data-a11y-distinction=true] .badge-warning::before{content:'◷ ';font-weight:800}
+[data-a11y-spacing=true] :is(.content-container,.modal-body) :is(p,li,label,.form-label,.guide17-body,.profile-detail){line-height:1.8;letter-spacing:.018em}
+[data-a11y-spacing=true] :is(.content-container,.modal-body) p+p{margin-top:.65em}
+@media(max-width:650px){.e25-module-group,.e25-form .form-grid{grid-template-columns:minmax(0,1fr)}.e25-settings{gap:10px}.e25-setting{min-height:48px}}

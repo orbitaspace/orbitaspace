@@ -1,0 +1,55 @@
+FASE 25.0 — Resultados técnicos (26/12/2026)
+Base: Orbita24.zip, SHA-256
+de0903cacfdceb2037eddf2a943558d5fe2f4fdb9cb9a7f6fdedd5493debd042
+
+EXECUTADOS E APROVADOS
+- 63/63 suítes Node.js independentes (62 anteriores atualizadas para a
+  nova referência de versão e localização + 1 específica da Fase 25).
+  Abrangem testes unitários, simulações de DOM/IndexedDB/Service Worker
+  e integrações locais conforme os próprios arquivos de teste.
+- 137 arquivos JS/CJS (exceto JavaScript de terceiros dentro de vendor):
+  node --check sem erro. 15 arquivos Python analisados por AST.
+- 124 hashes SHA-256 do Service Worker conferidos contra arquivos reais.
+- Instalação, cache, rejeição de conteúdo incorreto, recuperação, ativação
+  protegida, cache anterior da versão 24 e acesso offline à nova
+  apresentação verificados em Service Worker simulado.
+- Caminhos locais HTML e IDs estáticos únicos verificados em index.html,
+  apresentacao.html, privacidade.html e termos.html.
+- PDF.js e worker permanecem na versão local 3.11.174. Sem referência
+  3.11.274 nos pontos de carregamento e Service Worker.
+- 258 caminhos de arquivos da base mantidos. Nenhum módulo acadêmico
+  removido. Vinte rotas de menu preservadas.
+- Novo teste: localização dos cinco controles, estado de PWA reidratado
+  após render, acessibilidade e armazenamento isolados por perfil,
+  configuração guiada, rejeição de conflito, preservação de campos,
+  seleção explícita de menu, voz local, privacidade de feedback,
+  demonstração interativa, estados reiniciáveis e sem persistência.
+
+NÃO APROVADOS / NÃO EXECUTADOS
+- Tentativa de teste real com Playwright falhou antes de abrir a página:
+  /usr/bin/chromium: exec: /usr/lib/chromium/chromium: not found.
+  Nenhum requisito visual, responsivo ou de acessibilidade foi validado
+  em navegador real nesta entrega. Foi incluído test_experience25_browser.py
+  para execução futura com Chromium funcional.
+- Testes físicos em iPhone, tablet e computador; voz do sistema;
+  autorização Google Drive e sincronização entre dispositivos reais;
+  Web Push e instalação real do PWA não foram executados neste ambiente.
+- Não foi publicada a versão no GitHub nem alterada a análise OAuth.
+
+Observações e limites
+- Demonstração pública é um ambiente interativo fictício, separado dos
+  perfis, e não uma cópia integral do aplicativo.
+- Feedback: revisão, cópia e download local. O link para Issues é opcional,
+  pode estar desativado e pode ser público. Não pressupõe suporte ativo
+  ou envio imediato. Não foram adicionados telemetria, IA ou serviços pagos.
+- Voz depende de voz local de português disponibilizada pelo navegador/SO.
+  Não há fallback de voz online. Não se declara certificação WCAG.
+- Aparência, menu e acessibilidade são locais por perfil e dispositivo;
+  curso, nível, objetivos e meta usam os registros acadêmicos existentes.
+  O salvamento acadêmico detecta conflito; preferências do navegador
+  podem falhar separadamente, com mensagem explícita ao usuário.
+- O botão ? contextual do cabeçalho e troca de perfil permanecem;
+  personalizar menu foi transferido para Configurações. Acessos
+  equivalentes em Meu Espaço permanecem. O título da área de privacidade,
+  Drive e backup passa a ser Configurações. Não altera função ou base.
+- Todas as pendências anteriores permanecem no LEIA-ME e nos registros.

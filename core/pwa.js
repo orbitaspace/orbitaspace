@@ -4,8 +4,8 @@ const OrbitaPWA = (() => {
   let offlineText = 'Verificando recursos…';
   let registration;
   let sequence = 0;
-  const VERSION = '24.0';
-  let updateText = 'Verificando versão…', checking = false, applying = false;
+  const VERSION = '25.0';
+  let updateText = 'Versão '+VERSION, checking = false, applying = false;
   function showUpdate(text) {
     updateText=text;
     const button=document.getElementById('updateStatus');
@@ -74,7 +74,7 @@ const OrbitaPWA = (() => {
         const channel=new MessageChannel();
         const finish=value=>{clearTimeout(timer);channel.port1.close();resolve(value);};
         const timer=setTimeout(()=>finish(false),15000);
-        channel.port1.onmessage=e=>finish(e.data?.version==='24.0'&&e.data.ready===true);
+        channel.port1.onmessage=e=>finish(e.data?.version==='25.0'&&e.data.ready===true);
         try {controller.postMessage({type:'ORB_OFFLINE_STATUS'},[channel.port2]);} catch {finish(false);}
       });
     }
@@ -122,12 +122,12 @@ const OrbitaPWA = (() => {
       try { await prompt.prompt(); await prompt.userChoice; refresh(); return; }
       catch (error) { console.warn('Instalação PWA:', error); }
     }
-    UI.openModal({title:'Instalar Órbita Space',bodyHTML: `<p>${standalone() ? 'Você está utilizando o aplicativo em modo independente.' : 'Instale pelo menu do navegador, quando disponível.'}</p><p><strong>Windows:</strong> Chrome ou Edge → menu → Instalar aplicativo (ou ícone de instalação na barra de endereço).</p><p><strong>Android:</strong> Chrome → menu ⋮ → Instalar aplicativo ou Adicionar à tela inicial.</p><p><strong>iPhone/iPad:</strong> Safari → Compartilhar → Adicionar à Tela de Início. Ative Abrir como app, se disponível.</p><p>O armazenamento pode ser separado do navegador, especialmente no iOS. Confira seus dados antes de importar backups ou sincronizar.</p><p>Service Worker: ${registrationStatus}. Consulte o indicador de disponibilidade offline no menu lateral.</p>`});
+    UI.openModal({title:'Instalar Órbita Space',bodyHTML: `<p>${standalone() ? 'Você está utilizando o aplicativo em modo independente.' : 'Instale pelo menu do navegador, quando disponível.'}</p><p><strong>Windows:</strong> Chrome ou Edge → menu → Instalar aplicativo (ou ícone de instalação na barra de endereço).</p><p><strong>Android:</strong> Chrome → menu ⋮ → Instalar aplicativo ou Adicionar à tela inicial.</p><p><strong>iPhone/iPad:</strong> Safari → Compartilhar → Adicionar à Tela de Início. Ative Abrir como app, se disponível.</p><p>O armazenamento pode ser separado do navegador, especialmente no iOS. Confira seus dados antes de importar backups ou sincronizar.</p><p>Service Worker: ${registrationStatus}. Consulte o indicador de disponibilidade offline em Configurações.</p>`});
   }
   if (window.isSecureContext && 'serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js', {scope:'./'}).then(reg => { registration=reg; registrationStatus = 'registrado'; checkOffline(); watch(reg.installing); updateState(); reg.addEventListener('updatefound',()=>watch(reg.installing)); }).catch(error => { registrationStatus = 'falha no registro'; console.warn('Service Worker:',error); });
   } else registrationStatus = 'indisponível neste contexto';
   refresh();
   displayOffline();
-  return {install,offlineInfo,retryOffline,updateInfo,checkUpdate,applyUpdate,get updateWaiting(){return !!registration?.waiting;},get offlineReady(){return offlineReady;}};
+  return {syncControls(){displayOffline();showUpdate(updateText);refresh();},install,offlineInfo,retryOffline,updateInfo,checkUpdate,applyUpdate,get updateWaiting(){return !!registration?.waiting;},get offlineReady(){return offlineReady;}};
 })();

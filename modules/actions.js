@@ -16,7 +16,7 @@
         e.preventDefault();const form=e.currentTarget;if(!form.reportValidity()||this.profileSaving)return;
         const get=k=>document.getElementById('pf_'+k), val=k=>get(k).value.trim();
         const fields=['fullName','preferredName','modality','shift','period','entry','graduation','goals'];
-        const p=Object.fromEntries(fields.map(k=>[k,val(k)]));const institution=val('institution'),courseName=val('courseName'),dailyStudyHours=Number(val('hours'));
+        const p={...(State.profile||{}),...Object.fromEntries(fields.map(k=>[k,val(k)]))};const institution=val('institution'),courseName=val('courseName'),dailyStudyHours=Number(val('hours'));
         if(p.entry&&p.graduation&&p.entry>p.graduation)return UI.toast('A conclusão não pode anteceder o ingresso.','warning');
         if(!institution||!courseName)return UI.toast('Informe instituição e curso.','warning');
         const file=get('photo').files[0],remove=get('remove').checked,button=get('save');this.profileSaving=true;button.disabled=true;

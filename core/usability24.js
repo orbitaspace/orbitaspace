@@ -223,5 +223,10 @@ const Usability24=(()=>{
   hook(Actions,'openProjectModal','project',{after:(_,id)=>State.projects.some(x=>x.id===id)});
   for(const k of ['add','move','remove']){const fn=ScientificWriting[k];if(typeof fn==='function')ScientificWriting[k]=function(...args){return captureWriting(fn,this,args)}}
  }
- return {init,enhance,record,navVisible,onBaseTheme,openSettings,tab,setAppearance,visibility,width,pin,move,dragStart,dragOver,drop,dragEnd,resetSection,cancel,saveDialog,historyStep,clearRecent,resume,quick,run,writingStep,normalize,reorder,cleanRecent,defaults,commands,read};
+ function applySetup(theme,selected){
+  if(!started)return false;const next=clone(prefs);if(["base","light","dark","oled","auto"].includes(theme))next.appearance.theme=theme;
+  if(Array.isArray(selected)){next.nav.hidden=navKeys.filter(k=>!protectedNav.includes(k)&&!selected.includes(k));}
+  if(!commit(next))return false;applyAll();return true;
+ }
+ return {applySetup,init,enhance,record,navVisible,onBaseTheme,openSettings,tab,setAppearance,visibility,width,pin,move,dragStart,dragOver,drop,dragEnd,resetSection,cancel,saveDialog,historyStep,clearRecent,resume,quick,run,writingStep,normalize,reorder,cleanRecent,defaults,commands,read};
 })();

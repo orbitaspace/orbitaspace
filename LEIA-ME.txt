@@ -594,7 +594,7 @@ quando aplicável. Não remova o arquivo de verificação Google ao atualizar.
 Leia CHECKLIST_24.txt e tests/RESULTADOS_24.txt.
 
 ROADMAP DE CONTINUIDADE
-As propostas 25 (experiência pública/acessibilidade), 26 (mobile/tablet),
+Na Fase 24, as propostas 25 (experiência pública/acessibilidade), 26 (mobile/tablet),
 27 (recursos acadêmicos integrados a áreas existentes) e 28 (segurança,
 confiabilidade e otimização) permanecem planejadas. Evitar novas áreas
 independentes: implementar inicialmente como melhorias de módulos
@@ -603,3 +603,32 @@ personalização individual dos subcartões, melhorias de acessibilidade
 em todas as áreas, configurações mais avançadas de navegação móvel e
 sincronização de preferências de interface são pendências a avaliar.
 Todos os checklists e pendências anteriores continuam preservados.
+
+FASE 25.0 — EXPERIÊNCIA PÚBLICA E ACESSIBILIDADE
+Base: Orbita24.zip aprovado. Nenhuma nova área acadêmica.
+No menu lateral, Configurações (antiga área Privacidade, G. Drive & Backup)
+concentra os recursos deslocados: Central de Ajuda, disponibilidade
+online/offline, atualizações, instalação e tema claro/escuro. Personalizar
+menu também está em Configurações. O atalho contextual ? do cabeçalho,
+troca de perfil, Meu Espaço, backup e Drive permanecem disponíveis.
+A configuração guiada permite escolher nível acadêmico, objetivos, curso,
+instituição, meta diária, tema e visibilidade opcional das áreas; não
+cria dados de exemplo. Alterações acadêmicas preservam os campos existentes.
+O perfil salva o nível de ensino junto aos demais registros acadêmicos.
+Na entrada, Conheça a Órbita Space e Experimentar demonstração abrem
+apresentacao.html, com exemplos fictícios que nunca são salvos.
+Preferências de contraste, diferenciação de estados e leitura confortável
+são por perfil local; leitura de instruções usa somente voz local em
+português quando disponível. Não equivale a certificação de acessibilidade.
+Feedback fica no grupo Ajuda e primeiros passos, com prévia, cópia e
+download. Não há envio automático. Issues do repositório é link voluntário
+(e sua disponibilidade depende das configurações do repositório).
+Continuam o roadmap 26 (mobile/tablet), 27 (melhorias acadêmicas integradas)
+e 28 (segurança, confiabilidade e otimização), sem novas áreas desnecessárias,
+além de TODAS as pendências das fases anteriores.
+Ver CHECKLIST_25.txt e tests/RESULTADOS_25.txt para critérios e limitações.
+Antes de publicar: backup completo, pausar sincronização, preservar
+o arquivo de verificação Google e quaisquer configurações privadas
+que estejam apenas no repositório. Não apagar o armazenamento local.
+Use a Central de atualizações dentro de Configurações; feche outras
+janelas da plataforma, inclusive a apresentação, antes de ativar.
