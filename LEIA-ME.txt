@@ -658,3 +658,26 @@ arquivos completos, prepare/ative pelo módulo Configurações.
 Fase 26 entregue tecnicamente com validação física pendente. Próximas:
 27 (melhorias acadêmicas integradas às áreas existentes) e 28 (segurança,
 confiabilidade e otimização), mais todas as pendências históricas.
+
+FASE 27.0 — APRIMORAMENTOS ACADÊMICOS INTEGRADOS E FEEDBACK
+Base: Fase 26.0 aprovada. Nenhum módulo de navegação adicional.
+Central de conteúdos: busca (acentos ignorados), disciplina, situação,
+referências, roteiro e ordenação. Painel Geral > Prioridades abre a
+lista de prazos/revisões que já venceram ou vencem hoje. Conteúdo >
+Visão geral: roteiro editável com modelo opcional e marcação persistida,
+indicadores derivados dos registros existentes, próxima ação por regras
+e atalhos para estudo, questão, prática, agenda, revisão e materiais.
+Roteiro não modifica domínio, status, tempos ou datas automaticamente.
+Gravações usam o registro de conteúdo e a transação de proteção vigente,
+sem mudança de esquema ou segundo contador de produtividade.
+Configurações > Ajuda e primeiros passos > Enviar sugestão ou reclamação:
+reclamações/sugestões para iimunizz002@gmail.com, prévia, escolha de Gmail
+ou cliente de e-mail, copiar/baixar. Envio direto por Google Apps Script
+opcional, preparado e desativado até configuração do desenvolvedor.
+Ver CONFIGURAR_FEEDBACK_27.txt. Não altere o OAuth do Drive. Preserve
+feedback-endpoint.json configurado nas próximas atualizações.
+Cache 270-v1; mantém versão 260-v1; PDF.js 3.11.174 local, 127 hashes.
+Configuração de endpoint mutável não integra o cache imutável.
+CHECKLIST_27.txt e tests/RESULTADOS_27.txt registram validação real.
+Próxima: 28 (segurança, confiabilidade e otimização), mantendo todas
+as pendências históricas e roadmap anteriores.

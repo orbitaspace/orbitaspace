@@ -1,0 +1,23 @@
+const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
+const today='2026-12-26',subs=[{id:'s1',name:'Física',topics:[{id:'t1',title:'Óptica'}]},{id:'s2',name:'Biologia'}],rows=[
+ {id:'a',title:'Refração',subjectId:'s1',topicId:'t1',status:'studying',dueDate:'2026-12-25',studyChecklist:[{id:'k1',text:'Ler capítulo',done:true}]},
+ {id:'b',title:'Células',subjectId:'s2',status:'completed',dueDate:'2026-12-01',nextReviewDate:today,bookIds:['book','book']},
+ {id:'c',title:'Ondas',subjectId:'s1',status:'pending',dueDate:'2026-02-30'},
+ {id:'d',title:'Luz',subjectId:'s1',status:'pending',dueDate:today,externalMaterials:[{title:'Aula'}]}];
+let counter=0,modal,record=structuredClone(rows[0]),writes=0,nav='',toast='',opens=[];
+const enc=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const el={a27Steps:{value:''}},ctx=vm.createContext({Utils:{escapeHTML:enc,todayISO:()=>today,uuid:()=>String(++counter)},structuredClone,document:{getElementById:id=>el[id]},confirm:()=>true,UI:{openModal:v=>modal=v,toast:v=>toast=v},State:{contents:rows,subjects:subs,notes:[{id:'n',contentId:'a'}],exerciseRecords:[{id:'exq_1',contentId:'a'},{id:'other',contentId:'a'}],studySessions:[{id:'r',contentId:'a'}],books:[],getAllTopicsFlat:()=>subs[0].topics,getSubjectById:id=>subs.find(s=>s.id===id)},ContentLearning:{get:()=>record,busy:false,change:async(fn,base)=>{if(JSON.stringify(base)!==JSON.stringify(record)){toast='conflict';return}fn(record);writes++},select:v=>opens.push(v),plan:v=>opens.push(v),review:()=>opens.push('schedule')},App:{navigate:v=>nav=v,renderCurrentView(){}},Flashcards:{cards:()=>[{id:'fc',deckId:'deck'}],decks:()=>[{id:'deck',contentId:'a'}],active:()=>true},StudyLedger:{analyze:r=>({rows:r,ms:60000,unverified:0})},Stopwatch:{formatTime:()=> '00:01:00'},StudyStation:{open:v=>opens.push(v)},ReviewCenter:{open:v=>opens.push(v)},Exercises:{draft:null,recover(){},edit:(...v)=>opens.push(v.join(':')),selected:new Set(['a'])}});
+const a=vm.runInContext(fs.readFileSync('modules/academic27.js','utf8')+'\nAcademic27',ctx),ids=r=>Array.from(r,v=>v.id),f=(p)=>ids(a.filter(rows,subs,p,today));
+(async()=>{
+ assert.deepEqual(f({status:'urgent'}),['a','d','b']);assert.deepEqual(f({status:'late'}),['a']);assert.deepEqual(f({status:'due'}),['b']);
+ assert.deepEqual(f({query:'fisica optica capitulo'}),['a']);assert.deepEqual(f({subject:'s2'}),['b']);assert.equal(f({subject:'old'}).length,4);assert.deepEqual(f({status:'noMaterials'}),['a','c']);assert.equal(a.materialCount(rows[1]),1);assert(!a.validDay('2026-02-30'));assert(a.validDay(today));
+ assert.deepEqual(ids(rows),['a','b','c','d']);assert.deepEqual(Array.from(a.parseChecklist('Ler capítulo\nPraticar',rows[0].studyChecklist),x=>[x.id,x.done]),[['k1',true],['1',false]]);
+ assert.throws(()=>a.parseChecklist('Óptica\noptica',[]));assert.throws(()=>a.parseChecklist('x'.repeat(181),[]));assert.throws(()=>a.parseChecklist(Array(31).fill('x').join('\n'),[]));
+ assert.equal(a.evidence(record).notes,1);assert.equal(a.evidence(record).qs,1);assert.equal(a.evidence(record).cards,1);assert.equal(a.evidence(record).ms,60000);assert.equal(a.recommendation(record,a.evidence(record),today).action,'plan');
+ assert(a.panel(record).includes('Roteiro de estudo'));a.editChecklist();assert(modal.bodyHTML.includes('Ler capítulo'));
+ el.a27Steps.value='Ler capítulo\nResolver questões';await a.saveChecklist({preventDefault(){},currentTarget:{reportValidity:()=>true}});assert.equal(writes,1);assert.equal(record.studyChecklist.length,2);assert.equal(record.studyChecklist[0].done,true);assert.equal(record.status,'studying');
+ await a.toggleStep('wrong','k1');assert.equal(writes,1);await a.toggleStep('a','wrong');assert.equal(writes,1);await a.toggleStep('a','k1');assert.equal(record.studyChecklist[0].done,false);
+ a.editChecklist();record.title='alterado em outra janela';el.a27Steps.value='Outra etapa';await a.saveChecklist({preventDefault(){},currentTarget:{reportValidity:()=>true}});assert.equal(toast,'conflict');assert.equal(writes,2);
+ a.action('question');assert(opens.includes(':a'));a.action('practice');assert.equal(nav,'exercises');assert.equal(ctx.Exercises.content,'a');ctx.Exercises.draft={id:'ongoing'};ctx.Exercises.content='b';a.action('practice');assert.equal(ctx.Exercises.content,'b');a.priorities();assert.equal(nav,'contents');
+ console.log('PASS: filtros, datas, ordenação, evidências, roteiro, marcações, conflitos simulados, ações e preservação da prática em curso.');
+})().catch(e=>{console.error(e);process.exitCode=1});

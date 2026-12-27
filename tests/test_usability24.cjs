@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
 const src=fs.readFileSync('core/usability24.js','utf8'),html=fs.readFileSync('index.html','utf8'),css=fs.readFileSync('styles/main.css','utf8');
 const standard=['dashboard','planner','station','contents','curriculum','flashcards','exercises','mastery','knowledgeMap','library','notebook','projects','research','writing','tools','reports','grades','attendance','automation','settings'];
-const ids=Array.from(html.match(/<nav class="nav-scroll nav17"[\s\S]*?<\/nav>/)[0].matchAll(/<button[^>]+data-view="([^"]+)"/g),m=>m[1]);assert.deepEqual(ids,standard);assert(html.includes('core/usability24.js?v=260'));assert(css.includes('[data-theme=dark][data-appearance24=oled]'));
+const ids=Array.from(html.match(/<nav class="nav-scroll nav17"[\s\S]*?<\/nav>/)[0].matchAll(/<button[^>]+data-view="([^"]+)"/g),m=>m[1]);assert.deepEqual(ids,standard);assert(html.includes('core/usability24.js?v=270'));assert(css.includes('[data-theme=dark][data-appearance24=oled]'));
 function context(data=new Map(),gate=true){
  const calls=[],warnings=[],elements={},root={dataset:{},getAttribute:()=> 'light'},media={matches:false,addEventListener(_,cb){this.change=cb}},group=()=>({children:[],append(node){if(node.parentElement)node.parentElement.children=node.parentElement.children.filter(n=>n!==node);this.children.push(node);node.parentElement=this}});
  const groups={normal:group(),favorites:group()},nodes=standard.map(view=>{const n={dataset:{view}};groups.normal.append(n);return n});

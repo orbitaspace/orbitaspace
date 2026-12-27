@@ -97,7 +97,7 @@
             ].map(([label,value,sub,icon,target])=>`<button class="kpi-card aurora-metric" onclick="App.navigate('${target}')"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${icon}</svg><div><div class="kpi-label">${label}</div><div class="kpi-value">${value}</div><div class="kpi-sub">${sub}</div></div></button>`).join('')}
           </div>
           <div class="aurora-overview">
-            <section class="card aurora-progress" data-panel24="progress"><div class="card-header"><h2 class="card-title">Progresso acadêmico</h2><button class="btn btn-secondary btn-sm" onclick="App.navigate('contents')">Ver conteúdos</button></div><div class="aurora-progress-body"><div class="aurora-ring" style="--pct:${progressPct}%"><div><strong>${progressPct}%</strong><small>concluído</small></div></div><div><strong>${completedContents} de ${contents.length}</strong><p>Conteúdos concluídos</p><div class="progress-track"><div class="progress-fill" style="width:${progressPct}%"></div></div><p>${dueReviews.length} revisão(ões) pendente(s) · Meta diária: ${State.config?.dailyStudyHours || 4}h</p></div></div></section>
+            <section class="card aurora-progress" data-panel24="progress"><div class="card-header"><h2 class="card-title">Progresso acadêmico</h2><button class="btn btn-secondary btn-sm" onclick="App.navigate('contents')">Ver conteúdos</button>${typeof Academic27!=='undefined'?'<button class="btn btn-secondary btn-sm" onclick="Academic27.priorities()">Prioridades</button>':''}</div><div class="aurora-progress-body"><div class="aurora-ring" style="--pct:${progressPct}%"><div><strong>${progressPct}%</strong><small>concluído</small></div></div><div><strong>${completedContents} de ${contents.length}</strong><p>Conteúdos concluídos</p><div class="progress-track"><div class="progress-fill" style="width:${progressPct}%"></div></div><p>${dueReviews.length} revisão(ões) pendente(s) · Meta diária: ${State.config?.dailyStudyHours || 4}h</p></div></div></section>
             <section class="card" data-panel24="commitments"><div class="card-header"><h2 class="card-title">Próximos compromissos</h2><button class="btn btn-secondary btn-sm" onclick="App.navigate('planner')">Agenda</button></div>${deadlineItems.slice(0,3).map(item=>`<div class="aurora-list-row"><div><strong>${Utils.escapeHTML(item.title)}</strong><small>${Utils.formatDate(item.dueDate)} · ${Utils.escapeHTML(item.category)}</small></div><button class="btn btn-secondary btn-sm" onclick="App.navigate('${item.navTarget}')">Abrir</button></div>`).join('') || '<p class="aurora-empty">Nenhum compromisso com prazo.</p>'}</section>
             <section class="card" data-panel24="calendar"><div class="card-header"><h2 class="card-title">Calendário</h2></div>${Views.auroraCalendar(today,deadlineItems)}<small class="aurora-empty">Dias destacados: prazos cadastrados.</small></section>
           </div>
@@ -331,7 +331,8 @@ ${typeof Dashboard16!=='undefined'?Dashboard16.projects():`<section class="card"
       contents() {
         const subjects = State.getFilteredSubjects();
         const subjectIds = new Set(subjects.map(s => s.id));
-        const items = State.contents.filter(c => subjectIds.has(c.subjectId));
+        const allItems = State.contents.filter(c => subjectIds.has(c.subjectId));
+        const items = typeof Academic27!=='undefined'?Academic27.filter(allItems,subjects):allItems;
 
         return `
           <div class="academic-heading" style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap;">
@@ -342,7 +343,8 @@ ${typeof Dashboard16!=='undefined'?Dashboard16.projects():`<section class="card"
             <button class="btn btn-primary" onclick="Actions.openContentModal()">+ Novo Conteúdo</button>
           </div>
 
-          ${items.length === 0 ? `<div class="empty-state"><h3>Nenhum conteúdo cadastrado</h3></div>` : `
+          ${typeof Academic27!=='undefined'?Academic27.toolbar(allItems,subjects,items.length):''}
+          ${items.length === 0 ? `<div class="empty-state"><h3>${allItems.length?'Nenhum conteúdo corresponde aos filtros':'Nenhum conteúdo cadastrado'}</h3>${allItems.length&&typeof Academic27!=='undefined'?'<button class="btn btn-secondary" onclick="Academic27.resetFilters()">Limpar filtros</button>':''}</div>` : `
             <div class="grid-3 academic-grid">
               ${items.map(item => {
                 const sub = State.getSubjectById(item.subjectId);

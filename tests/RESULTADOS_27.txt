@@ -1,0 +1,28 @@
+FASE 27.0 — RESULTADOS TÉCNICOS
+Base: Orbita26.zip (SHA-256 2a415855d7b4fed2472a5f87c0f88b28f39ec38f639f943aa3707503d02a3428).
+66/66 suítes Node/CJS concluídas com código de saída zero.
+Inclui test_academic27.cjs, test_feedback27.cjs, test_offline.cjs
+e as 63 outras suítes de regressão. O teste de cache inicialmente
+detectou ausência do fallback 24.0, corrigido; suíte completa reexecutada
+e aprovada. Após ajustar o texto do botão, os testes de experiência e
+offline foram executados novamente e passaram.
+143 arquivos próprios JS/CJS verificados sintaticamente (Node), mais
+1 Code.gs; 17 roteiros Python analisados sintaticamente; 5 HTML
+verificados quanto a IDs e referências locais. 127 hashes conferidos.
+271 caminhos da base mantidos. PDF.js 3.11.174 mantido.
+test_academic27: filtro real das funções, roteiro, marcações e conflitos
+com mocks, indicadores e integração de ações. O motor de transação
+existente também foi exercitado nas suítes de regressão.
+test_feedback27: destinatário fixo, codificação, confirmação, endpoint,
+POST e falhas; Apps Script com MailApp/Lock/Properties simulados.
+Nenhum e-mail foi enviado de verdade; implantação não efetuada.
+test_offline: instalação/reparo/corrupção, recursos novos, cache antigo
+incluindo 26.0, isolamento de configuração pública mutável e dados
+privados, notificações simuladas, PDF.js e worker locais.
+Teste browser: tests/test_academic27_browser.py foi iniciado, mas o
+executável Chromium do ambiente não abriu (código 127, binário ausente).
+Não houve validação visual ou funcional no navegador nesta execução.
+Pendente: teste real de instalação/atualização PWA, celular/tablet,
+PDF com arquivos reais, backups, integração bidirecional e entrega
+de e-mail. Envio direto requer ativação e autorização do desenvolvedor.
+Os testes automatizados não substituem as verificações manuais.

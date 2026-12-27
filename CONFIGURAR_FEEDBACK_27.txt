@@ -1,0 +1,62 @@
+ÓRBITA SPACE — FEEDBACK AO DESENVOLVEDOR (FASE 27)
+Destinatário fixo: iimunizz002@gmail.com
+
+1. O QUE JÁ FUNCIONA SEM CONFIGURAÇÃO
+Configurações > Ajuda e primeiros passos > Enviar sugestão ou reclamação.
+Escolha o tipo (inclusive Reclamação), assunto e descrição, opcionalmente
+e-mail para resposta. Revise o texto e selecione Abrir Gmail ou Abrir
+aplicativo de e-mail. O destinatário e a mensagem estarão preenchidos;
+a pessoa confirma o envio no seu serviço. A opção Copiar mensagem
+funciona como alternativa quando o navegador limitar links longos.
+Sem internet, pode copiar ou baixar o texto e enviar depois.
+A conta de contato do Google OAuth não cria um serviço de e-mail.
+
+2. COMO HABILITAR O ENVIO DIRETO (OPCIONAL)
+O GitHub Pages serve arquivos estáticos. Para receber sem abrir Gmail
+ou cliente de e-mail, configure uma vez o relay de Google Apps Script:
+a) Entre em https://script.google.com/home com a conta do desenvolvedor.
+b) Crie um projeto chamado Órbita Space — Feedback.
+c) Cole integralmente o conteúdo de feedback-server/Code.gs em Code.gs.
+   Salve. Não execute doPost manualmente; ele recebe a mensagem do site.
+d) Implantar > Nova implantação > Aplicativo da Web.
+   Executar como: Eu (conta do desenvolvedor).
+   Quem tem acesso: Qualquer pessoa (se a conta permitir).
+   Autorize o envio de e-mail solicitado pelo MailApp. O código não
+   solicita acesso à caixa de entrada ou ao Google Drive. Não altere
+   o ID OAuth, as credenciais, o escopo Drive ou o projeto já existente.
+e) Copie o URL de implantação final, terminado em /exec; não use /dev.
+f) Abra o arquivo feedback-endpoint.json na raiz da plataforma. Troque
+   somente o valor vazio de endpoint pelo URL copiado, por exemplo:
+   {"endpoint":"https://script.google.com/macros/s/SEU_ID_DE_IMPLANTACAO/exec"}
+   Salve como JSON UTF-8. Não inclua senhas, chaves privadas ou tokens.
+g) Publique esse arquivo no GitHub Pages junto com a versão 27.0.
+   Em futuras atualizações preserve o endpoint já configurado.
+   Este arquivo é lido da rede só ao abrir a prévia e está fora dos
+   hashes imutáveis do Service Worker INTENCIONALMENTE. Não altere o SW.
+h) Abra a plataforma, prepare uma reclamação fictícia e confirme
+   "Enviar diretamente ao desenvolvedor". Uma nova página mostrará
+   o resultado real do serviço. Confira a caixa de entrada e spam do
+   destinatário. Não presuma que a aceitação do Google garante entrega.
+
+O site não captura dados acadêmicos ou de perfil automaticamente.
+Diagnóstico e e-mail para resposta são opcionais e aparecem na prévia.
+A confirmação é obrigatória. A mensagem não é automaticamente enviada
+nem armazenada em uma fila de rede local. O relay usa somente o endereço
+fixo do desenvolvedor, reserva o identificador antes do envio, limita
+tentativas a 25 por dia UTC e 3 por minuto, além da cota MailApp, e
+bloqueia repetições do mesmo protocolo no dia. O armazenamento do relay
+guarda contadores e identificadores, não o corpo das mensagens. A página
+de resultado não replica conteúdo recebido. O prazo de deduplicação é o
+dia UTC; não há garantia de entrega ou de repetição entre dias.
+Endpoint público pode receber chamadas externas hostis. Os limites e
+validações mitigam o abuso, não o impedem. Se houver spam, desative a
+implantação e volte ao Gmail/mailto, deixando endpoint vazio.
+Se a conta não permitir acesso público, mantenha os métodos de e-mail.
+O Apps Script está incluído como código, NÃO foi implantado nesta entrega.
+A autorização, o envio real e a chegada à caixa de entrada devem ser
+validados pelo responsável da conta. O uso está sujeito às cotas do Google.
+
+Documentação oficial:
+https://developers.google.com/apps-script/guides/web
+https://developers.google.com/apps-script/reference/mail/mail-app
+https://developers.google.com/apps-script/guides/services/quotas

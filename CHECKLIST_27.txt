@@ -1,0 +1,52 @@
+ÓRBITA SPACE · FASE 27.0 — CHECKLIST SIMPLIFICADO
+Base aprovada: 26.0. Teste com dados fictícios; mantenha backup ZIP.
+A: teste automatizado (VM/arquivos/simulações); M: validação manual real.
+A marca A não equivale a validar visualmente em dispositivo ou serviço.
+
+A — CONTEÚDOS (8)
+[ ] 01 Busca por título, disciplina, tópico e etapas, sem exigir acentos.
+[ ] 02 Filtragem por disciplina e situação.
+[ ] 03 Prazos vencidos e revisões até hoje, sem marcar concluídos atrasados.
+[ ] 04 Filtro sem referências ou roteiro e limpeza.
+[ ] 05 Ordenação e contagem dos registros filtrados.
+[ ] 06 Prioridades no Painel Geral abre o filtro existente.
+[ ] 07 Estados vazios dão opção de limpar.
+[ ] 08 Troca de semestre não mantém disciplina de outro semestre.
+
+B — ROTEIRO E INTEGRAÇÕES (9)
+[ ] 09 Criar, editar e aplicar modelo de passos.
+[ ] 10 Marcar/desmarcar e conservar marcações ao reordenar.
+[ ] 11 Rejeitar duplicados, textos longos e quantidades excessivas.
+[ ] 12 Confirmar remoção de etapas.
+[ ] 13 Alteração simultânea é rejeitada pela proteção existente.
+[ ] 14 Roteiro não altera domínio, status e datas automaticamente.
+[ ] 15 Indicadores são derivados de materiais, fichamentos, cartões, questões e sessões existentes.
+[ ] 16 Próxima ação e atalhos para estação, planejamento, revisão, materiais e resumo.
+[ ] 17 Questão vinculada, banco filtrado e proteção de tentativa em curso.
+
+C — FEEDBACK (10)
+[ ] 18 Reclamação e sugestão com destinatário fixo.
+[ ] 19 Prévia correta de caracteres especiais e diagnóstico opcional.
+[ ] 20 E-mail de resposta opcional; nada enviado antes da confirmação.
+[ ] 21 Cliente de e-mail e Gmail preenchem o endereço e a mensagem.
+[ ] 22 Copiar e baixar mensagem; opção offline.
+[ ] 23 Sem endpoint ou sem internet, envio direto indisponível.
+[ ] 24 Implantação Apps Script configurada conforme guia (M, opcional).
+[ ] 25 POST envia somente mensagem revisada ao destinatário fixo (A simulado; M real).
+[ ] 26 Limites, protocolo e bloqueio de duplicação (A simulado).
+[ ] 27 Recebimento real na caixa de entrada/spam (M; não executado).
+
+D — CONSERVAÇÃO E ENTREGA (9)
+[ ] 28 Backup ZIP completo antes da atualização.
+[ ] 29 ZIP extrai, arquivos anteriores permanecem e versão 27 instala.
+[ ] 30 Service Worker verifica 127 hashes, preserva cache 26.0.
+[ ] 31 PDF.js 3.11.174 e trabalhador offline; referências coerentes.
+[ ] 32 Perfil, PIN, notificações e demais módulos existentes.
+[ ] 33 Roteiro em backup e sincronização bidirecional no dispositivo (M).
+[ ] 34 PDF real online/offline, restauração e recuperação (M).
+[ ] 35 Temas, layout e navegação no computador, celular e tablet (M).
+[ ] 36 Funcionamento offline após ativar versão (A simulado; M real).
+
+Veja tests/RESULTADOS_27.txt para os testes técnicos efetuados.
+Marque somente após testar cada critério em uso real. Endpoint de envio
+direto não habilitado por padrão. Não há teste de entrega real de e-mail.
